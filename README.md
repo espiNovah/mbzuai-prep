@@ -2,7 +2,7 @@
 
 A free, unofficial study site for the **MBZUAI MSc Computer Science online screening exam**: eight short lessons, 46 practice questions with worked answers, and a timed mock exam that scores you against a 75% target. The design is based on [Project Mímir](https://github.com/espiNovah/project-mimir).
 
-**Start practising:** https://espinovah.github.io/mbzuai-screening-prep/
+**Start practising:** https://espinovah.github.io/mbzuai-prep/
 
 ## The exam in one table
 
@@ -46,8 +46,8 @@ content/
 The site loads its content with `fetch`, so it needs a local web server. Opening `index.html` directly won't work.
 
 ```bash
-git clone https://github.com/espiNovah/mbzuai-screening-prep.git
-cd mbzuai-screening-prep
+git clone https://github.com/espiNovah/mbzuai-prep.git
+cd mbzuai-prep
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
