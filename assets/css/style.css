@@ -11,13 +11,16 @@
   --soft-line: #dcd8cc;
   --shadow: #111111;
   --code-bg: #efece4;
-  --accent: #ffd84d;
+  /* Brand colours, inspired by mbzuai.ac.ae: blue #326891 and gold #E5C687. */
+  --brand: #326891;
+  --on-brand: #ffffff;
+  --accent: #E5C687;
   --on-accent: #111111;
   /* status colours, used sparingly */
   --green: #8fe3a8;
   --red: #ff7a6b;
-  --blue: #8ec5ff;
-  --link: #1546c7;
+  --blue: #a9c6de;
+  --link: #326891;
   --font: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Archivo", "Arial Black", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
@@ -40,11 +43,12 @@
   --soft-line: #3a3a40;
   --shadow: #000000;
   --code-bg: #1d1d21;
-  --accent: #ffd23f;
+  --accent: #E5C687;
+  --brand-text: #7fa9cc; /* lighter tint of #326891 so text stays readable on dark */
   --green: #7ddc9b;
   --red: #ff6f60;
-  --blue: #7db8ff;
-  --link: #8ec5ff;
+  --blue: #4f86b0;
+  --link: #7fa9cc;
   color-scheme: dark;
 }
 
@@ -114,7 +118,7 @@ main:focus, main:focus-visible { outline: none; }
 .footer a:hover { color: var(--ink); }
 
 /* ---------- Shared pieces ---------- */
-.eyebrow { font: 500 .8125rem/1.2 var(--mono); letter-spacing: .02em; color: var(--muted); }
+.eyebrow { font: 500 .8125rem/1.2 var(--mono); letter-spacing: .02em; color: var(--brand-text, var(--brand)); }
 .lead { color: var(--muted); font-size: clamp(1.0625rem, 2vw, 1.25rem); line-height: 1.55; max-width: 58ch; margin: 18px 0 0; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -434,3 +438,9 @@ main:focus, main:focus-visible { outline: none; }
 .supplement h2 { font-size: 1.0625rem; font-weight: 800; }
 .supplement p { margin: 6px 0 0; color: var(--muted); font-size: .9688rem; line-height: 1.6; max-width: 75ch; }
 .section-intro { color: var(--muted); margin: 12px 0 8px; max-width: 70ch; }
+
+/* Brand blue accents */
+.topbar { border-bottom-color: var(--brand); }
+.supplement { border-left-color: var(--brand); }
+.supplement h2 { color: var(--brand-text, var(--brand)); }
+.section-title { border-bottom-color: var(--brand); }
