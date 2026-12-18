@@ -11,10 +11,10 @@
   --soft-line: #dcd8cc;
   --shadow: #111111;
   --code-bg: #efece4;
-  /* Brand colours, inspired by mbzuai.ac.ae: blue #326891 and gold #E5C687. */
+  /* Brand colours, inspired by mbzuai.ac.ae: blue #326891 and orange #E97451. */
   --brand: #326891;
   --on-brand: #ffffff;
-  --accent: #E5C687;
+  --accent: #E97451;
   --on-accent: #111111;
   /* status colours, used sparingly */
   --green: #8fe3a8;
@@ -43,7 +43,7 @@
   --soft-line: #3a3a40;
   --shadow: #000000;
   --code-bg: #1d1d21;
-  --accent: #E5C687;
+  --accent: #E97451;
   --brand-text: #7fa9cc; /* lighter tint of #326891 so text stays readable on dark */
   --green: #7ddc9b;
   --red: #ff6f60;
