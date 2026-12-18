@@ -428,3 +428,9 @@ main:focus, main:focus-visible { outline: none; }
 .katex-display > .katex { font-size: 1.2em; }
 .prose td .katex, .option .katex { font-size: 1.02em; }
 .in-words { color: var(--muted); font-style: italic; }
+
+/* ---------- Supplement notice ---------- */
+.supplement { margin: 0 0 clamp(48px, 7vw, 72px); padding: 16px 20px; border: 1px solid var(--soft-line); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); }
+.supplement h2 { font-size: 1.0625rem; font-weight: 800; }
+.supplement p { margin: 6px 0 0; color: var(--muted); font-size: .9688rem; line-height: 1.6; max-width: 75ch; }
+.section-intro { color: var(--muted); margin: 12px 0 8px; max-width: 70ch; }

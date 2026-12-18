@@ -6,13 +6,13 @@ MBZUAI points applicants to four Coursera courses, about 40+ hours of video in t
 
 This section contains a general overview of topics that you will learn in this lesson.
 
-- Which lesson replaces which Coursera course, and what to skip or drill.
+- Which lesson covers which Coursera course, and what to skip or drill.
 - A day-by-day plan for the last four days.
 - How to use the exam simulation to measure progress.
 
 ### Coursera crash-course mapping
 
-| Coursera course | Exam-relevant topics in it | Replaced by | Skip or drill |
+| Coursera course | Exam-relevant topics in it | Covered in | Skip or drill |
 | --- | --- | --- | --- |
 | [Mathematics for Machine Learning: Linear Algebra](https://www.coursera.org/learn/linear-algebra-machine-learning) (Imperial College) | Vectors, dot product and projection; matrices and transformations; determinants and inverses; basis change; eigenvalues and eigenvectors | [02 · Linear Algebra](#/lessons/linear-algebra) | **Drill.** Skip the PageRank and Gram–Schmidt coding labs. |
 | [An Intuitive Introduction to Probability](https://www.coursera.org/learn/introductiontoprobability) (University of Zurich) | Basic and conditional probability, Bayes, discrete random variables, expectation and variance, the Normal distribution | [03 · Probability & Statistics](#/lessons/probability) | **Drill.** Skip the long applied case studies. |

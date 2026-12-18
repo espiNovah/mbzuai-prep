@@ -1,8 +1,10 @@
 # MBZUAI Screening Prep
 
-A free, unofficial **crash course** for the **MBZUAI MSc Computer Science online screening exam**: 9 lessons that replace the four recommended Coursera courses, about 100 practice MCQs with worked answers, and a **real exam simulation** (40 random questions in 60 minutes) with flagging and a question navigator.
+A free, unofficial **crash course** for the **MBZUAI MSc Computer Science online screening exam**: 9 lessons that condense the four Coursera courses MBZUAI recommends, about 100 practice MCQs with worked answers, and a **real exam simulation** (40 random questions in 60 minutes) with flagging and a question navigator.
 
 **Start practising:** https://espinovah.github.io/mbzuai-prep/
+
+> **A supplement, not a replacement.** This guide is not affiliated with or endorsed by MBZUAI, and it does not replace MBZUAI's official resources. Treat your invitation email, the [MBZUAI graduate admissions pages](https://mbzuai.ac.ae/admissions/graduate-masters-admissions), the official demo exam and the recommended Coursera courses as your primary sources, and follow them wherever they differ from this guide.
 
 ## The exam in one table
 
@@ -25,7 +27,7 @@ A free, unofficial **crash course** for the **MBZUAI MSc Computer Science online
 | 05 · Python & Programming Logic | Tracing, strings, lists, dicts, tuples, sets, scope, truthiness, exceptions, bitwise operators |
 | 06 · Data Structures & Algorithms | Big-O, linked lists in code, sorting traces, binary search, trees, BFS and DFS |
 | 07 · OOP, Logic, ML & CS Theory | MRO, truth tables, quantifiers, basic ML, P vs NP, databases, OS and architecture |
-| 08 · Study Plan & Coursera Mapping | A four-day plan, and which lesson replaces which Coursera course |
+| 08 · Study Plan & Coursera Mapping | A four-day plan, and which lesson covers which Coursera course |
 | 09 · Exam-Day Strategy | The Inspera antivirus warning, two-pass flagging, pacing, proctoring |
 | Mock exams | Real exam simulation (40 questions, 60 min), the full bank, and one quiz per topic, each scored with explanations and per-topic results |
 

@@ -58,7 +58,7 @@
     {
       "id": "study-plan",
       "title": "Study Plan & Coursera Mapping",
-      "description": "A four-day plan, and which Coursera modules each lesson replaces.",
+      "description": "A four-day plan, and which Coursera modules each lesson covers.",
       "file": "lessons/08_study_plan.md"
     },
     {

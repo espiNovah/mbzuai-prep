@@ -2,6 +2,8 @@
 
 The MBZUAI screening exam is a 60-minute, AI-proctored online test of roughly 30–40 multiple-choice questions, taken after you apply. For the MSc in Computer Science, it covers math (linear algebra and probability) and programming (Python, data structures, algorithms, recursion, OOP, control flow and logic). There is no negative marking.
 
+> **A supplement, not a replacement.** This guide is unofficial. It does not replace MBZUAI's own materials: your invitation email, the admissions pages, the official demo exam and the recommended Coursera courses come first. Where they differ from anything here, follow MBZUAI.
+
 ### Lesson overview
 
 This section contains a general overview of topics that you will learn in this lesson.
