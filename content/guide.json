@@ -1,0 +1,13 @@
+{
+  "title": "MBZUAI Screening Prep",
+  "lessons": [
+    { "id": "the-exam", "title": "The Exam", "description": "Format, rules, setup, and what is known and unknown about scoring.", "file": "lessons/01_the_exam.md" },
+    { "id": "linear-algebra", "title": "Linear Algebra", "description": "Matrices, determinants, rank, inverses, eigenvalues and linear systems.", "file": "lessons/02_linear_algebra.md", "topic": "Linear algebra" },
+    { "id": "probability", "title": "Probability & Statistics", "description": "Counting, conditional probability, Bayes, expectation, variance and distributions.", "file": "lessons/03_probability.md", "topic": "Probability" },
+    { "id": "python", "title": "Python & Programming Logic", "description": "Tracing loops, slicing, mutability, default arguments and recursion.", "file": "lessons/04_python.md", "topic": "Python" },
+    { "id": "dsa", "title": "Data Structures & Algorithms", "description": "Big-O, stacks, queues, hash tables, trees, sorting, search and recurrences.", "file": "lessons/05_dsa.md", "topic": "DSA" },
+    { "id": "oop-logic-ml", "title": "OOP, Logic & Basic ML", "description": "Inheritance, De Morgan, implication, regression and gradient descent.", "file": "lessons/06_oop_logic_ml.md", "topic": "OOP, logic & ML" },
+    { "id": "study-plan", "title": "Four-Day Study Plan", "description": "What to do each day before the exam, and how to compress it.", "file": "lessons/07_study_plan.md" },
+    { "id": "exam-day", "title": "Exam-Day Strategy", "description": "Pacing, elimination, tracing code and protecting the proctoring.", "file": "lessons/08_exam_day.md" }
+  ]
+}
