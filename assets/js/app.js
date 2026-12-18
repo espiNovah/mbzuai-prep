@@ -39,8 +39,6 @@
     main.querySelectorAll("[data-lesson]").forEach((row) => {
       if (completed.has(row.dataset.lesson)) row.querySelector(".dot").classList.add("done");
     });
-    const b = main.querySelector("#bestScore");
-    if (b && best.all != null) b.textContent = `${best.all}%`;
   }
 
   // ---------- lesson ----------
