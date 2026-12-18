@@ -16,7 +16,7 @@
  {
   "topic": "OOP, logic & CS",
   "sample": true,
-  "q": "In gradient descent, the derivative of the loss is taken with respect to:",
+  "q": "In gradient descent, the derivative of the loss $L$ is taken with respect to:",
   "options": [
    "The input",
    "The activation value",
@@ -24,34 +24,34 @@
    "None of these"
   ],
   "answer": 2,
-  "explain": "Update rule: w ← w − η · ∂L/∂w.",
+  "explain": "**Update rule:** $w \\leftarrow w - \\eta \\, \\frac{\\partial L}{\\partial w}$. *In words: nudge each weight $w$ a small step ($\\eta$) downhill on the loss.* The weights are what we change, so we need the slope of $L$ with respect to the weights.",
   "fixed": true
  },
  {
   "topic": "Linear algebra",
   "sample": true,
-  "q": "Find α, β, γ with 2sinα − cosβ + 3tanγ = 3, 4sinα + 2cosβ − 2tanγ = 2 and 6sinα − 3cosβ + tanγ = 9.",
+  "q": "Find $\\alpha, \\beta, \\gamma$ with $2\\sin\\alpha - \\cos\\beta + 3\\tan\\gamma = 3$, $4\\sin\\alpha + 2\\cos\\beta - 2\\tan\\gamma = 2$ and $6\\sin\\alpha - 3\\cos\\beta + \\tan\\gamma = 9$.",
   "options": [
-   "(π/2, 0, π/4)",
-   "(π, π/2, 0)",
-   "(π/2, π, π/4)",
-   "(π/2, π, 0)"
+   "$(\\tfrac{\\pi}{2}, 0, \\tfrac{\\pi}{4})$",
+   "$(\\pi, \\tfrac{\\pi}{2}, 0)$",
+   "$(\\tfrac{\\pi}{2}, \\pi, \\tfrac{\\pi}{4})$",
+   "$(\\tfrac{\\pi}{2}, \\pi, 0)$"
   ],
   "answer": 3,
-  "explain": "Let x = sinα, y = cosβ, z = tanγ. Solving gives x = 1, y = −1, z = 0, so α = π/2, β = π, γ = 0. Plugging in the options is faster."
+  "explain": "**Step 1 — Rename.** Let $x = \\sin\\alpha$, $y = \\cos\\beta$, $z = \\tan\\gamma$. Solving the linear system gives $x = 1$, $y = -1$, $z = 0$. **Step 2 — Back to angles.** $\\sin\\alpha = 1 \\Rightarrow \\alpha = \\tfrac{\\pi}{2}$; $\\cos\\beta = -1 \\Rightarrow \\beta = \\pi$; $\\tan\\gamma = 0 \\Rightarrow \\gamma = 0$. **Shortcut:** plugging in the options is faster. Check equation 1: $2(1) - (-1) + 3(0) = 3$."
  },
  {
   "topic": "Probability",
   "sample": true,
-  "q": "A bag holds 6 red and 2 blue balls. Two are drawn without replacement. What is P(second ball is red)?",
+  "q": "A bag holds 6 red and 2 blue balls. Two are drawn without replacement. What is $P(\\text{second ball is red})$?",
   "options": [
-   "3/4",
-   "5/8",
-   "1/4",
-   "3/8"
+   "$\\tfrac{3}{4}$",
+   "$\\tfrac{5}{8}$",
+   "$\\tfrac{1}{4}$",
+   "$\\tfrac{3}{8}$"
   ],
   "answer": 0,
-  "explain": "(6/8)(5/7) + (2/8)(6/7) = 42/56 = 3/4. By symmetry, the second draw is as likely to be red as the first. Copies of the samples that say 5/8 are wrong."
+  "explain": "**Step 1 — Red then red:** $\\tfrac{6}{8} \\cdot \\tfrac{5}{7} = \\tfrac{30}{56}$. **Step 2 — Blue then red:** $\\tfrac{2}{8} \\cdot \\tfrac{6}{7} = \\tfrac{12}{56}$. **Step 3 — Add:** $\\tfrac{30}{56} + \\tfrac{12}{56} = \\tfrac{42}{56} = \\tfrac{3}{4}$. Shortcut: if you know nothing about the first ball, the second draw is just as likely to be red as the first, $\\tfrac{6}{8} = \\tfrac{3}{4}$. Copies of the samples that say 5/8 are wrong."
  },
  {
   "topic": "DSA",
@@ -82,19 +82,19 @@
  },
  {
   "topic": "Linear algebra",
-  "q": "A is 3×4 and B is 4×2. What is the shape of AB?",
+  "q": "$A$ is $3 \\times 4$ and $B$ is $4 \\times 2$. What is the shape of $AB$?",
   "options": [
-   "3×2",
-   "4×4",
-   "2×3",
+   "$3 \\times 2$",
+   "$4 \\times 4$",
+   "$2 \\times 3$",
    "Undefined"
   ],
   "answer": 0,
-  "explain": "The inner sizes must match, and the outer sizes give the shape."
+  "explain": "$(3 \\times \\underline{4})(\\underline{4} \\times 2)$: the inner sizes (4 and 4) match, so $AB$ exists, and the outer sizes give the shape, $3 \\times 2$."
  },
  {
   "topic": "Linear algebra",
-  "q": "det [[2, 1], [4, 3]] = ?",
+  "q": "$\\det\\begin{bmatrix} 2 & 1 \\\\ 4 & 3 \\end{bmatrix} = ?$",
   "options": [
    "10",
    "2",
@@ -102,11 +102,11 @@
    "1"
   ],
   "answer": 1,
-  "explain": "2·3 − 1·4 = 2."
+  "explain": "For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ the determinant is $ad - bc$ (main diagonal minus the other diagonal): $2 \\cdot 3 - 1 \\cdot 4 = 6 - 4 = 2$."
  },
  {
   "topic": "Linear algebra",
-  "q": "A is 3×3 with det(A) = 2. What is det(2A)?",
+  "q": "$A$ is $3 \\times 3$ with $\\det(A) = 2$. What is $\\det(2A)$?",
   "options": [
    "4",
    "8",
@@ -114,11 +114,11 @@
    "32"
   ],
   "answer": 2,
-  "explain": "det(cA) = cⁿ det(A) = 2³ · 2 = 16."
+  "explain": "$\\det(cA) = c^n \\det(A)$, because each of the $n$ rows is multiplied by $c$. Here $n = 3$: $2^3 \\cdot 2 = 8 \\cdot 2 = 16$. Answering 4 forgets the power."
  },
  {
   "topic": "Linear algebra",
-  "q": "What are the eigenvalues of [[2, 1], [1, 2]]?",
+  "q": "What are the eigenvalues of $\\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$?",
   "options": [
    "1 and 3",
    "2 and 2",
@@ -126,11 +126,11 @@
    "−1 and 3"
   ],
   "answer": 0,
-  "explain": "The trace is 4 (the sum) and the det is 3 (the product), so the eigenvalues are 1 and 3."
+  "explain": "Step 1: trace $= 2 + 2 = 4$ (the sum of the eigenvalues) and $\\det = 2 \\cdot 2 - 1 \\cdot 1 = 3$ (their product). Step 2: two numbers with sum 4 and product 3 are 1 and 3."
  },
  {
   "topic": "Linear algebra",
-  "q": "What is the rank of [[1, 2, 3], [2, 4, 6], [1, 0, 1]]?",
+  "q": "What is the rank of $\\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 1 & 0 & 1 \\end{bmatrix}$?",
   "options": [
    "1",
    "2",
@@ -138,35 +138,35 @@
    "0"
   ],
   "answer": 1,
-  "explain": "Row 2 is 2 × row 1, and row 3 is independent of row 1."
+  "explain": "Rank = number of independent rows. Row 2 is $2 \\times$ row 1, so it adds nothing new. Row 3 is not a multiple of row 1, so it adds a second direction. Rank $= 2$."
  },
  {
   "topic": "Linear algebra",
-  "q": "What is the inverse of [[4, 7], [2, 6]]?",
+  "q": "What is the inverse of $\\begin{bmatrix} 4 & 7 \\\\ 2 & 6 \\end{bmatrix}$?",
   "options": [
-   "(1/10)[[6, −7], [−2, 4]]",
-   "(1/10)[[6, 7], [2, 4]]",
-   "(1/38)[[6, −7], [−2, 4]]",
+   "$\\tfrac{1}{10}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$",
+   "$\\tfrac{1}{10}\\begin{bmatrix} 6 & 7 \\\\ 2 & 4 \\end{bmatrix}$",
+   "$\\tfrac{1}{38}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$",
    "It does not exist"
   ],
   "answer": 0,
-  "explain": "The inverse is (1/(ad − bc))[[d, −b], [−c, a]], and ad − bc = 24 − 14 = 10."
+  "explain": "Step 1: $\\det = ad - bc = 4 \\cdot 6 - 7 \\cdot 2 = 24 - 14 = 10$ (not 0, so the inverse exists). Step 2: swap the diagonal, negate the off-diagonal, divide by det: $\\tfrac{1}{10}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$. 38 comes from adding $24 + 14$ by mistake."
  },
  {
   "topic": "Linear algebra",
-  "q": "u = (1, 2, 2) and v = (2, −2, 1). Which is true?",
+  "q": "$u = (1, 2, 2)$ and $v = (2, -2, 1)$. Which is true?",
   "options": [
-   "u · v = 0 and ‖u‖ = 3",
-   "u · v = 2",
-   "‖u‖ = 5",
-   "u and v are parallel"
+   "$u \\cdot v = 0$ and $\\lVert u \\rVert = 3$",
+   "$u \\cdot v = 2$",
+   "$\\lVert u \\rVert = 5$",
+   "$u$ and $v$ are parallel"
   ],
   "answer": 0,
-  "explain": "2 − 4 + 2 = 0, so they are orthogonal, and √(1 + 4 + 4) = 3."
+  "explain": "Dot product: $1 \\cdot 2 + 2 \\cdot (-2) + 2 \\cdot 1 = 2 - 4 + 2 = 0$, so they are perpendicular (not parallel). Length: $\\lVert u \\rVert = \\sqrt{1 + 4 + 4} = \\sqrt9 = 3$."
  },
  {
   "topic": "Linear algebra",
-  "q": "Solve x + y + z = 6, 2x − y + z = 3 and x + 2y − z = 2.",
+  "q": "Solve $x + y + z = 6$, $2x - y + z = 3$ and $x + 2y - z = 2$.",
   "options": [
    "(1, 2, 3)",
    "(2, 1, 3)",
@@ -174,11 +174,11 @@
    "(1, 3, 2)"
   ],
   "answer": 0,
-  "explain": "Plug in the options. Only (1, 2, 3) satisfies all three equations."
+  "explain": "Plug in the options. $(1, 2, 3)$: $1 + 2 + 3 = 6$, $2 - 2 + 3 = 3$, $1 + 4 - 3 = 2$. All three hold; every other option fails at least one equation."
  },
  {
   "topic": "Linear algebra",
-  "q": "A has eigenvalues 1, 2 and 3. What are the eigenvalues of A², and what is det(A)?",
+  "q": "$A$ has eigenvalues 1, 2 and 3. What are the eigenvalues of $A^2$, and what is $\\det(A)$?",
   "options": [
    "1, 4, 9 and 6",
    "2, 4, 6 and 6",
@@ -186,23 +186,23 @@
    "1, 2, 3 and 6"
   ],
   "answer": 0,
-  "explain": "Aᵏ has eigenvalues λᵏ, and det is the product of the eigenvalues."
+  "explain": "$A^k$ has eigenvalues $\\lambda^k$: $1^2, 2^2, 3^2 = 1, 4, 9$. The determinant is the product of the eigenvalues: $1 \\cdot 2 \\cdot 3 = 6$."
  },
  {
   "topic": "Probability",
-  "q": "Two fair dice are rolled. What is P(sum = 7)?",
+  "q": "Two fair dice are rolled. What is $P(\\text{sum} = 7)$?",
   "options": [
-   "1/6",
-   "1/12",
-   "7/36",
-   "5/36"
+   "$\\tfrac{1}{6}$",
+   "$\\tfrac{1}{12}$",
+   "$\\tfrac{7}{36}$",
+   "$\\tfrac{5}{36}$"
   ],
   "answer": 0,
-  "explain": "6 of the 36 outcomes sum to 7."
+  "explain": "There are $6 \\times 6 = 36$ equally likely outcomes. Six of them sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So $P = \\tfrac{6}{36} = \\tfrac{1}{6}$."
  },
  {
   "topic": "Probability",
-  "q": "A disease affects 1% of people. A test detects 99% of cases and has a 5% false-positive rate. What is P(disease | positive)?",
+  "q": "A disease affects 1% of people. A test detects 99% of cases and has a 5% false-positive rate. What is $P(\\text{disease} \\mid \\text{positive})$?",
   "options": [
    "99%",
    "About 50%",
@@ -210,35 +210,35 @@
    "5%"
   ],
   "answer": 2,
-  "explain": "0.0099 / (0.0099 + 0.0495) = 1/6 ≈ 16.7%."
+  "explain": "Imagine 10,000 people. **Step 1:** 100 are sick, and 99 of them test positive. **Step 2:** 9,900 are healthy, and 5% of them, 495, also test positive. **Step 3:** of the $99 + 495 = 594$ positives, 99 are sick: $\\tfrac{99}{594} = \\tfrac{1}{6} \\approx 16.7\\%$. As probabilities: $\\frac{0.0099}{0.0099 + 0.0495} = \\tfrac{1}{6}$. 99% is the test's sensitivity, not the answer."
  },
  {
   "topic": "Probability",
-  "q": "Three fair coins are tossed. What is P(at least one head)?",
+  "q": "Three fair coins are tossed. What is $P(\\text{at least one head})$?",
   "options": [
-   "1/2",
-   "3/4",
-   "7/8",
-   "3/8"
+   "$\\tfrac{1}{2}$",
+   "$\\tfrac{3}{4}$",
+   "$\\tfrac{7}{8}$",
+   "$\\tfrac{3}{8}$"
   ],
   "answer": 2,
-  "explain": "1 − (1/2)³ = 7/8."
+  "explain": "Use the opposite event. $P(\\text{no heads}) = \\left(\\tfrac{1}{2}\\right)^3 = \\tfrac{1}{8}$ (only TTT). So $P(\\text{at least one head}) = 1 - \\tfrac{1}{8} = \\tfrac{7}{8}$."
  },
  {
   "topic": "Probability",
-  "q": "A fair coin is tossed three times. What is P(exactly two heads)?",
+  "q": "A fair coin is tossed three times. What is $P(\\text{exactly two heads})$?",
   "options": [
-   "1/4",
-   "3/8",
-   "1/2",
-   "2/3"
+   "$\\tfrac{1}{4}$",
+   "$\\tfrac{3}{8}$",
+   "$\\tfrac{1}{2}$",
+   "$\\tfrac{2}{3}$"
   ],
   "answer": 1,
-  "explain": "C(3, 2) / 2³ = 3/8."
+  "explain": "There are $2^3 = 8$ outcomes. Choose which 2 tosses are heads: $\\binom{3}{2} = 3$ (HHT, HTH, THH). So $P = \\tfrac{3}{8}$."
  },
  {
   "topic": "Probability",
-  "q": "X ~ Binomial(10, 0.3). What are E[X] and Var(X)?",
+  "q": "$X \\sim \\text{Binomial}(10, 0.3)$. What are $E[X]$ and $\\operatorname{Var}(X)$?",
   "options": [
    "3 and 2.1",
    "3 and 0.21",
@@ -246,11 +246,11 @@
    "7 and 2.1"
   ],
   "answer": 0,
-  "explain": "E = np = 3, and Var = np(1 − p) = 2.1."
+  "explain": "For a Binomial, mean $= np = 10 \\times 0.3 = 3$ (the expected number of successes), and variance $= np(1-p) = 10 \\times 0.3 \\times 0.7 = 2.1$."
  },
  {
   "topic": "Probability",
-  "q": "Var(X) = 4. What is Var(3X + 2)?",
+  "q": "$\\operatorname{Var}(X) = 4$. What is $\\operatorname{Var}(3X + 2)$?",
   "options": [
    "14",
    "12",
@@ -258,7 +258,7 @@
    "38"
   ],
   "answer": 2,
-  "explain": "The constant drops out, and the scale is squared: 9 × 4 = 36."
+  "explain": "Adding 2 shifts every value equally, so the spread does not change: drop it. Multiplying by 3 scales the variance by $3^2 = 9$. So $\\operatorname{Var}(3X + 2) = 9 \\times 4 = 36$."
  },
  {
   "topic": "Probability",
@@ -270,11 +270,11 @@
    "20"
   ],
   "answer": 0,
-  "explain": "C(4, 2) · C(5, 1) = 6 · 5 = 30."
+  "explain": "**Step 1 — Pick the 2 women:** $\\binom{4}{2} = 6$ ways. **Step 2 — Pick 1 man for the last seat:** $\\binom{5}{1} = 5$ ways. **Step 3 — Multiply:** $6 \\times 5 = 30$."
  },
  {
   "topic": "Probability",
-  "q": "A and B are independent, with P(A) = 0.5 and P(B) = 0.4. What is P(A ∪ B)?",
+  "q": "A and B are independent, with $P(A) = 0.5$ and $P(B) = 0.4$. What is $P(A \\cup B)$ (A or B)?",
   "options": [
    "0.9",
    "0.7",
@@ -282,7 +282,7 @@
    "0.6"
   ],
   "answer": 1,
-  "explain": "0.5 + 0.4 − 0.5 · 0.4 = 0.7."
+  "explain": "Independent, so the overlap is $P(A \\cap B) = 0.5 \\times 0.4 = 0.2$. Add both and remove the overlap counted twice: $0.5 + 0.4 - 0.2 = 0.7$."
  },
  {
   "topic": "Python",
@@ -572,19 +572,19 @@
  },
  {
   "topic": "Linear algebra",
-  "q": "What is the vector projection of u = (2, 3) onto v = (1, 2)?",
+  "q": "What is the vector projection of $u = (2, 3)$ onto $v = (1, 2)$?",
   "options": [
-   "(8/√5)(1, 2)",
-   "(8/5)(1, 2)",
-   "(8/13)(2, 3)",
-   "8/√5"
+   "$\\tfrac{8}{\\sqrt5}(1, 2)$",
+   "$\\tfrac85(1, 2)$",
+   "$\\tfrac{8}{13}(2, 3)$",
+   "$\\tfrac{8}{\\sqrt5}$"
   ],
   "answer": 1,
-  "explain": "u·v = 2 + 6 = 8 and v·v = 1 + 4 = 5, so proj = (8/5)(1, 2) = (1.6, 3.2). Dividing by ‖v‖ = √5 instead of ‖v‖² is the classic slip; 8/√5 is the scalar projection, not the vector."
+  "explain": "Use $\\dfrac{u \\cdot v}{v \\cdot v}\\, v$. Step 1: $u \\cdot v = 2 + 6 = 8$. Step 2: $v \\cdot v = 1 + 4 = 5$. Step 3: $\\tfrac85(1, 2) = (1.6, 3.2)$. Dividing by $\\lVert v \\rVert = \\sqrt5$ instead of $\\lVert v \\rVert^2 = 5$ is the classic slip; $\\tfrac{8}{\\sqrt5}$ is the scalar projection (a number), not the vector."
  },
  {
   "topic": "Linear algebra",
-  "q": "Using cofactor expansion, what is det [[1, 2, 0], [3, 1, 2], [0, 1, 4]]?",
+  "q": "Using cofactor expansion, what is $\\det\\begin{bmatrix} 1 & 2 & 0 \\\\ 3 & 1 & 2 \\\\ 0 & 1 & 4 \\end{bmatrix}$?",
   "options": [
    "26",
    "22",
@@ -592,11 +592,11 @@
    "−22"
   ],
   "answer": 3,
-  "explain": "Along row 1: 1·(1·4 − 2·1) − 2·(3·4 − 2·0) + 0 = 2 − 24 = −22. Forgetting the minus sign on the middle cofactor gives 26."
+  "explain": "Expand along row 1 with signs $+, -, +$. First: $+1 \\cdot (1 \\cdot 4 - 2 \\cdot 1) = 2$. Second: $-2 \\cdot (3 \\cdot 4 - 2 \\cdot 0) = -24$. Third: $0$. Total $2 - 24 = -22$. Forgetting the minus sign on the middle term gives $2 + 24 = 26$."
  },
  {
   "topic": "Linear algebra",
-  "q": "A is a 5×7 matrix with rank 4. What is the dimension of its nullspace?",
+  "q": "$A$ is a $5 \\times 7$ matrix with rank 4. What is the dimension of its nullspace?",
   "options": [
    "3",
    "1",
@@ -604,11 +604,11 @@
    "2"
   ],
   "answer": 0,
-  "explain": "Rank–Nullity: rank + nullity = number of columns. 4 + nullity = 7, so nullity = 3. Using rows (5 − 4 = 1) is the trap."
+  "explain": "Rank–Nullity: rank + nullity = number of columns. $4 + \\text{nullity} = 7$, so nullity $= 3$. Using rows ($5 - 4 = 1$) is the trap."
  },
  {
   "topic": "Linear algebra",
-  "q": "The augmented matrix of a system in x, y, z reduces to [[1, 0, 2 | 3], [0, 1, −1 | 1], [0, 0, 0 | 0]]. How many solutions are there?",
+  "q": "The augmented matrix of a system in $x, y, z$ reduces to $\\left[\\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\\\ 0 & 1 & -1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right]$. How many solutions are there?",
   "options": [
    "No solution",
    "Exactly one",
@@ -616,11 +616,11 @@
    "Infinitely many, with two free variables"
   ],
   "answer": 2,
-  "explain": "The zero row is 0 = 0, so the system is consistent. 2 pivots and 3 unknowns leave 1 free variable (z): x = 3 − 2z, y = 1 + z."
+  "explain": "The zero row says $0 = 0$, so nothing contradicts (consistent). 2 pivots and 3 unknowns leave $3 - 2 = 1$ free variable ($z$): $x = 3 - 2z$, $y = 1 + z$."
  },
  {
   "topic": "Linear algebra",
-  "q": "Rotating the vector (3, 1) by 90° anticlockwise about the origin gives:",
+  "q": "Rotating the vector $(3, 1)$ by $90^\\circ$ anticlockwise about the origin gives:",
   "options": [
    "(−1, 3)",
    "(1, −3)",
@@ -628,11 +628,11 @@
    "(3, −1)"
   ],
   "answer": 0,
-  "explain": "R(90°) = [[0, −1], [1, 0]], so (x, y) → (−y, x) = (−1, 3). (1, −3) is the clockwise rotation."
+  "explain": "$R(90^\\circ) = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$, so $(x, y) \\to (-y, x) = (-1, 3)$. $(1, -3)$ is the clockwise rotation."
  },
  {
   "topic": "Linear algebra",
-  "q": "A = PDP⁻¹ with D = diag(2, −1). What is trace(A³)?",
+  "q": "$A = PDP^{-1}$ with $D = \\operatorname{diag}(2, -1)$. What is $\\text{trace}(A^3)$?",
   "options": [
    "1",
    "9",
@@ -640,23 +640,23 @@
    "7"
   ],
   "answer": 3,
-  "explain": "A³ = PD³P⁻¹ has eigenvalues 2³ = 8 and (−1)³ = −1. Trace = sum of eigenvalues = 8 − 1 = 7. Cubing the trace (1³ = 1) or dropping the sign (9) are the traps."
+  "explain": "$A^3 = PD^3P^{-1}$, so the eigenvalues are $2^3 = 8$ and $(-1)^3 = -1$. Trace = sum of eigenvalues $= 8 - 1 = 7$. Cubing the trace ($1^3 = 1$) or dropping the sign ($9$) are the traps."
  },
  {
   "topic": "Linear algebra",
-  "q": "N is a non-zero 3×3 matrix with N³ = 0 (nilpotent). Which statement must be true?",
+  "q": "$N$ is a non-zero $3 \\times 3$ matrix with $N^3 = 0$ (nilpotent). Which statement must be true?",
   "options": [
-   "N is invertible",
-   "det(I + N) = 1",
-   "trace(N) can be any real number",
-   "N has 1 as an eigenvalue"
+   "$N$ is invertible",
+   "$\\det(I + N) = 1$",
+   "$\\text{trace}(N)$ can be any real number",
+   "$N$ has 1 as an eigenvalue"
   ],
   "answer": 1,
-  "explain": "Nilpotent means every eigenvalue is 0, so det N = 0 (not invertible) and trace N = 0. I + N has eigenvalues 1, 1, 1, so det(I + N) = 1."
+  "explain": "Nilpotent means every eigenvalue is 0. So $\\det N = 0$ (not invertible) and $\\text{trace}\\, N = 0$. Adding $I$ shifts each eigenvalue by 1, so $I + N$ has eigenvalues $1, 1, 1$ and $\\det(I + N) = 1 \\cdot 1 \\cdot 1 = 1$."
  },
  {
   "topic": "Linear algebra",
-  "q": "Which vector is an eigenvector of A = [[2, 3], [1, 4]]?",
+  "q": "Which vector is an eigenvector of $A = \\begin{bmatrix} 2 & 3 \\\\ 1 & 4 \\end{bmatrix}$?",
   "options": [
    "(1, −1)",
    "(1, 3)",
@@ -664,23 +664,23 @@
    "(2, 1)"
   ],
   "answer": 2,
-  "explain": "A(3, −1) = (6 − 3, 3 − 4) = (3, −1) = 1·(3, −1), so λ = 1. (trace 6, det 5 give λ = 1 and 5; the λ = 5 eigenvector is (1, 1).) The other options are not mapped to multiples of themselves."
+  "explain": "Test each option: is $Av$ a multiple of $v$? $A(3, -1) = (6 - 3,\\ 3 - 4) = (3, -1) = 1 \\cdot (3, -1)$, so yes, with $\\lambda = 1$. (Trace 6, det 5 give $\\lambda = 1$ and $5$; the $\\lambda = 5$ eigenvector is $(1, 1)$.) The other options are not mapped to multiples of themselves."
  },
  {
   "topic": "Probability",
-  "q": "20% of emails are spam. A filter flags 90% of spam emails and 10% of non-spam emails. An email is flagged. What is P(it is spam)?",
+  "q": "20% of emails are spam. A filter flags 90% of spam emails and 10% of non-spam emails. An email is flagged. What is $P(\\text{spam} \\mid \\text{flagged})$?",
   "options": [
    "90%",
-   "9/13 ≈ 69%",
+   "$\\tfrac{9}{13} \\approx 69\\%$",
    "18%",
    "26%"
   ],
   "answer": 1,
-  "explain": "Imagine 1,000 emails: 200 spam, 180 flagged; 800 non-spam, 80 flagged. Flagged total = 260, so P(spam | flagged) = 180/260 = 9/13 ≈ 69%. 90% is P(flagged | spam), 18% is P(spam and flagged), 26% is P(flagged)."
+  "explain": "Imagine 1,000 emails. **Step 1:** 200 are spam, and 90% of them, 180, are flagged. **Step 2:** 800 are not spam, and 10% of them, 80, are flagged. **Step 3:** of the $180 + 80 = 260$ flagged, 180 are spam: $\\tfrac{180}{260} = \\tfrac{9}{13} \\approx 69\\%$. 90% is $P(\\text{flagged} \\mid \\text{spam})$, 18% is $P(\\text{spam and flagged})$, 26% is $P(\\text{flagged})$."
  },
  {
   "topic": "Probability",
-  "q": "A shop buys 50% of its parts from supplier X, 30% from Y and 20% from Z. Their defect rates are 1%, 2% and 5%. What is P(a random part is defective)?",
+  "q": "A shop buys 50% of its parts from supplier X, 30% from Y and 20% from Z. Their defect rates are 1%, 2% and 5%. What is $P(\\text{a random part is defective})$?",
   "options": [
    "0.027",
    "0.050",
@@ -688,11 +688,11 @@
    "0.021"
   ],
   "answer": 3,
-  "explain": "Law of Total Probability: 0.5(0.01) + 0.3(0.02) + 0.2(0.05) = 0.005 + 0.006 + 0.010 = 0.021. 0.027 is the plain average of the three rates, which ignores the weights."
+  "explain": "Law of Total Probability: weight each defect rate by the supplier's share, then add. $0.5(0.01) + 0.3(0.02) + 0.2(0.05) = 0.005 + 0.006 + 0.010 = 0.021$. Picture 1,000 parts: 5 + 6 + 10 = 21 are defective. 0.027 is the plain average of the three rates, which ignores the weights."
  },
  {
   "topic": "Probability",
-  "q": "X takes values 0, 1, 2 with probabilities 0.25, 0.5, 0.25. What is Var(X)?",
+  "q": "X takes values 0, 1, 2 with probabilities 0.25, 0.5, 0.25. What is $\\operatorname{Var}(X)$?",
   "options": [
    "0.5",
    "1.5",
@@ -700,19 +700,19 @@
    "0.25"
   ],
   "answer": 0,
-  "explain": "E[X] = 0.5 + 0.5 = 1. E[X²] = 1(0.5) + 4(0.25) = 1.5. Var(X) = 1.5 − 1² = 0.5. 1.5 is E[X²], and 1 is E[X]."
+  "explain": "**Step 1 — Mean:** $E[X] = 0(0.25) + 1(0.5) + 2(0.25) = 0.5 + 0.5 = 1$. **Step 2 — Average of the squares:** $E[X^2] = 0(0.25) + 1(0.5) + 4(0.25) = 1.5$. **Step 3 — Variance:** $E[X^2] - (E[X])^2 = 1.5 - 1^2 = 0.5$. 1.5 is $E[X^2]$, and 1 is $E[X]$."
  },
  {
   "topic": "Probability",
-  "q": "A student guesses all 5 questions of a quiz, each with 4 options. What is P(exactly 2 correct)?",
+  "q": "A student guesses all 5 questions of a quiz, each with 4 options. What is $P(\\text{exactly 2 correct})$?",
   "options": [
-   "27/1024",
-   "5/8",
-   "135/512",
-   "2/5"
+   "$\\tfrac{27}{1024}$",
+   "$\\tfrac{5}{8}$",
+   "$\\tfrac{135}{512}$",
+   "$\\tfrac{2}{5}$"
   ],
   "answer": 2,
-  "explain": "Binomial(5, 1/4): C(5,2)(1/4)²(3/4)³ = 10 · (1/16) · (27/64) = 270/1024 = 135/512 ≈ 0.264. 27/1024 forgets the C(5,2) orderings."
+  "explain": "Each guess is right with chance $\\tfrac{1}{4}$, so this is Binomial(5, 1/4). **Step 1 — Which 2 are right:** $\\binom{5}{2} = 10$. **Step 2 — One such pattern:** $\\left(\\tfrac{1}{4}\\right)^2\\left(\\tfrac{3}{4}\\right)^3 = \\tfrac{1}{16} \\cdot \\tfrac{27}{64}$. **Step 3 — Multiply:** $10 \\cdot \\tfrac{1}{16} \\cdot \\tfrac{27}{64} = \\tfrac{270}{1024} = \\tfrac{135}{512} \\approx 0.264$. 27/1024 forgets the $\\binom{5}{2}$ orderings."
  },
  {
   "topic": "Probability",
@@ -724,11 +724,11 @@
    "1.5"
   ],
   "answer": 3,
-  "explain": "σ = √64 = 8. Z = (62 − 50)/8 = 12/8 = 1.5. Dividing by the variance gives 12/64 = 0.1875, a classic mistake."
+  "explain": "The Z-score counts standard deviations from the mean. **Step 1:** $\\sigma = \\sqrt{64} = 8$. **Step 2:** $Z = \\frac{62 - 50}{8} = \\frac{12}{8} = 1.5$. Dividing by the variance gives $\\tfrac{12}{64} = 0.1875$, a classic mistake."
  },
  {
   "topic": "Probability",
-  "q": "IQ scores are Normal with μ = 100 and σ = 15. Using the 68–95–99.7 rule, about what fraction score above 130?",
+  "q": "IQ scores are Normal with $\\mu = 100$ and $\\sigma = 15$. Using the 68–95–99.7 rule, about what fraction score above 130?",
   "options": [
    "5%",
    "2.5%",
@@ -736,91 +736,91 @@
    "47.5%"
   ],
   "answer": 1,
-  "explain": "Z = (130 − 100)/15 = 2. About 95% lie within ±2σ, so 5% lie outside, split equally: P(Z > 2) ≈ 2.5%. 5% counts both tails."
+  "explain": "**Step 1:** $Z = \\frac{130 - 100}{15} = 2$, so 130 is two SDs above the mean. **Step 2:** about 95% lie within ±2σ, so 5% lie outside. **Step 3:** that 5% is split equally between the two tails, so $P(Z > 2) \\approx 2.5\\%$. 5% counts both tails."
  },
  {
   "topic": "Probability",
-  "q": "Events A and B are mutually exclusive with P(A) = 0.4 and P(B) = 0.3. Which statement is true?",
+  "q": "Events A and B are mutually exclusive (cannot both happen) with $P(A) = 0.4$ and $P(B) = 0.3$. Which statement is true?",
   "options": [
-   "P(A ∩ B) = 0, so A and B are not independent",
-   "P(A ∩ B) = 0.12, so A and B are independent",
-   "P(A ∪ B) = 0.58",
-   "P(A | B) = 0.4"
+   "$P(A \\cap B) = 0$, so A and B are not independent",
+   "$P(A \\cap B) = 0.12$, so A and B are independent",
+   "$P(A \\cup B) = 0.58$",
+   "$P(A \\mid B) = 0.4$"
   ],
   "answer": 0,
-  "explain": "Mutually exclusive means P(A ∩ B) = 0, but P(A)P(B) = 0.12 ≠ 0, so they are dependent. P(A ∪ B) = 0.4 + 0.3 = 0.7 (0.58 uses the independent formula), and P(A | B) = 0/0.3 = 0."
+  "explain": "Mutually exclusive means $P(A \\cap B) = 0$. Independence would need $P(A \\cap B) = P(A)P(B) = 0.12 \\neq 0$, so they are dependent: knowing A happened tells you B did not. $P(A \\cup B) = 0.4 + 0.3 = 0.7$ (0.58 uses the independent formula), and $P(A \\mid B) = \\tfrac{0}{0.3} = 0$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "What is lim (4x² − 3x)/(2x² + 7) as x → ∞?",
+  "q": "What is $\\displaystyle \\lim_{x \\to \\infty} \\frac{4x^2 - 3x}{2x^2 + 7}$?",
   "options": [
-   "0",
-   "2",
-   "−3/7",
-   "∞"
+   "$0$",
+   "$2$",
+   "$-\\tfrac{3}{7}$",
+   "$\\infty$"
   ],
   "answer": 1,
-  "explain": "Same degree on top and bottom, so the limit is the ratio of leading coefficients: 4/2 = 2."
+  "explain": "**Step 1 — Compare the top powers.** Both top and bottom are degree 2. **Step 2 — Ratio of leading coefficients.** $\\frac{4}{2} = 2$. *Why: dividing by $x^2$ leaves $\\frac{4 - 3/x}{2 + 7/x^2}$, and the small terms vanish.*"
  },
  {
   "topic": "Calculus & trig",
-  "q": "What is lim sin(5x)/(2x) as x → 0?",
+  "q": "What is $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$?",
   "options": [
-   "1",
-   "0",
-   "5/2",
-   "2/5"
+   "$1$",
+   "$0$",
+   "$\\tfrac{5}{2}$",
+   "$\\tfrac{2}{5}$"
   ],
   "answer": 2,
-  "explain": "Write it as (5/2) · sin(5x)/(5x). The second factor → 1, so the limit is 5/2."
+  "explain": "**Step 1 — Make the special limit appear.** $\\frac{\\sin(5x)}{2x} = \\frac{5}{2} \\cdot \\frac{\\sin(5x)}{5x}$. **Step 2 — Use $\\frac{\\sin u}{u} \\to 1$.** The limit is $\\frac{5}{2} \\cdot 1 = \\frac{5}{2}$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "If f(x) = (2x + 1)⁴, what is f′(0)?",
+  "q": "If $f(x) = (2x + 1)^4$, what is $f'(0)$?",
   "options": [
-   "8",
-   "4",
-   "2",
-   "1"
+   "$8$",
+   "$4$",
+   "$2$",
+   "$1$"
   ],
   "answer": 0,
-  "explain": "Chain rule: f′(x) = 4(2x + 1)³ · 2 = 8(2x + 1)³. At x = 0 this is 8. Forgetting the inner factor 2 gives 4."
+  "explain": "**Chain rule** (*outside derivative times inside derivative*): $f'(x) = 4(2x + 1)^3 \\cdot 2 = 8(2x + 1)^3$. **At $x = 0$:** $8 \\cdot 1^3 = 8$. Forgetting the inner factor $2$ gives $4$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "If g(x) = x² ln x, what is g′(e)?",
+  "q": "If $g(x) = x^2 \\ln x$, what is $g'(e)$?",
   "options": [
-   "2e",
-   "e",
-   "e² + 1",
-   "3e"
+   "$2e$",
+   "$e$",
+   "$e^2 + 1$",
+   "$3e$"
   ],
   "answer": 3,
-  "explain": "Product rule: g′(x) = 2x ln x + x² · (1/x) = 2x ln x + x. At x = e: 2e · 1 + e = 3e."
+  "explain": "**Product rule** $u'v + uv'$ with $u = x^2$, $v = \\ln x$: $g'(x) = 2x \\ln x + x^2 \\cdot \\frac{1}{x} = 2x \\ln x + x$. **At $x = e$** ($\\ln e = 1$): $2e \\cdot 1 + e = 3e$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "What is d/dx sin(x²)?",
+  "q": "What is $\\frac{d}{dx}\\sin(x^2)$?",
   "options": [
-   "cos(x²)",
-   "2x cos(x²)",
-   "−2x cos(x²)",
-   "cos(2x)"
+   "$\\cos(x^2)$",
+   "$2x\\cos(x^2)$",
+   "$-2x\\cos(x^2)$",
+   "$\\cos(2x)$"
   ],
   "answer": 1,
-  "explain": "Chain rule: the outer derivative is cos(x²), times the inner derivative 2x, which gives 2x cos(x²)."
+  "explain": "**Chain rule:** outside derivative $\\cos(x^2)$ (inside left alone), times inside derivative $2x$, gives $2x\\cos(x^2)$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "Where does f(x) = 2x³ − 6x + 1 have a local maximum?",
+  "q": "Where does $f(x) = 2x^3 - 6x + 1$ have a local maximum?",
   "options": [
-   "x = −1",
-   "x = 1",
-   "x = 0",
-   "x = 3"
+   "$x = -1$",
+   "$x = 1$",
+   "$x = 0$",
+   "$x = 3$"
   ],
   "answer": 0,
-  "explain": "f′(x) = 6x² − 6 = 0 gives x = ±1. f″(x) = 12x: f″(−1) = −12 < 0 (max), and f″(1) = 12 > 0 (min)."
+  "explain": "**Step 1 — Slope zero.** $f'(x) = 6x^2 - 6 = 0$ gives $x = \\pm 1$. **Step 2 — Bend.** $f''(x) = 12x$. $f''(-1) = -12 < 0$ (bends down: max). $f''(1) = 12 > 0$ (bends up: min)."
  },
  {
   "topic": "Calculus & trig",
@@ -832,67 +832,67 @@
    "450 m²"
   ],
   "answer": 3,
-  "explain": "With 2x + y = 60, A = x(60 − 2x). A′ = 60 − 4x = 0 gives x = 15 and y = 30, so A = 450 m². A″ = −4 < 0, so it is a max. 225 m² is the four-sided square."
+  "explain": "**Step 1 — Constraint.** Two sides $x$ and one side $y$: $2x + y = 60$, so $y = 60 - 2x$. **Step 2 — Area.** $A = x(60 - 2x)$. **Step 3 — Slope zero.** $A' = 60 - 4x = 0$ gives $x = 15$, $y = 30$. $A'' = -4 < 0$, so a max. **Answer:** $A = 15 \\cdot 30 = 450$ m². $225$ m² is the four-sided square."
  },
  {
   "topic": "Calculus & trig",
-  "q": "For f(x, y) = x²y + y³, what is ∇f at (1, 2)?",
+  "q": "For $f(x, y) = x^2 y + y^3$, what is $\\nabla f$ at $(1, 2)$?",
   "options": [
-   "(2, 12)",
-   "(4, 12)",
-   "(4, 13)",
-   "(13, 4)"
+   "$(2, 12)$",
+   "$(4, 12)$",
+   "$(4, 13)$",
+   "$(13, 4)$"
   ],
   "answer": 2,
-  "explain": "∂f/∂x = 2xy = 4 and ∂f/∂y = x² + 3y² = 1 + 12 = 13, so ∇f = (4, 13)."
+  "explain": "**Step 1 — $\\frac{\\partial f}{\\partial x}$** ($y$ frozen): $2xy = 2 \\cdot 1 \\cdot 2 = 4$. **Step 2 — $\\frac{\\partial f}{\\partial y}$** ($x$ frozen): $x^2 + 3y^2 = 1 + 12 = 13$. **Answer:** $\\nabla f = (4, 13)$, in the order $(x, y)$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "Gradient descent on L(w) = w² − 4w starts at w = 5 with learning rate η = 0.1. What is w after one step?",
+  "q": "Gradient descent on $L(w) = w^2 - 4w$ starts at $w = 5$ with learning rate $\\eta = 0.1$. What is $w$ after one step?",
   "options": [
-   "4.4",
-   "5.6",
-   "4.0",
-   "2.0"
+   "$4.4$",
+   "$5.6$",
+   "$4.0$",
+   "$2.0$"
   ],
   "answer": 0,
-  "explain": "L′(w) = 2w − 4, so L′(5) = 6. Then w ← 5 − 0.1 · 6 = 4.4. Adding the gradient gives 5.6 (ascent). The minimum itself is at 2."
+  "explain": "**Step 1 — Slope.** $L'(w) = 2w - 4$, so $L'(5) = 6$. **Step 2 — Step downhill.** $w \\leftarrow 5 - 0.1 \\cdot 6 = 5 - 0.6 = 4.4$. Adding the gradient gives $5.6$ (ascent). The minimum itself is at $2$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "What is ∫ from 0 to 3 of (2x + 1) dx?",
+  "q": "What is $\\displaystyle \\int_0^3 (2x + 1)\\,dx$?",
   "options": [
-   "7",
-   "9",
-   "12",
-   "2"
+   "$7$",
+   "$9$",
+   "$12$",
+   "$2$"
   ],
   "answer": 2,
-  "explain": "The antiderivative is x² + x. At 3 it is 9 + 3 = 12, and at 0 it is 0, so the answer is 12. 7 is the integrand at x = 3, not the integral."
+  "explain": "**Step 1 — Antiderivative.** $x^2 + x$. **Step 2 — Top minus bottom.** At $3$: $9 + 3 = 12$. At $0$: $0$. So the answer is $12 - 0 = 12$. $7$ is the integrand at $x = 3$, not the integral."
  },
  {
   "topic": "Calculus & trig",
-  "q": "What is sin(π/3) · cos(π/6) + tan(π/4)?",
+  "q": "What is $\\sin\\frac{\\pi}{3} \\cdot \\cos\\frac{\\pi}{6} + \\tan\\frac{\\pi}{4}$?",
   "options": [
-   "1",
-   "3/2",
-   "√3/2 + 1",
-   "7/4"
+   "$1$",
+   "$\\tfrac{3}{2}$",
+   "$\\tfrac{\\sqrt{3}}{2} + 1$",
+   "$\\tfrac{7}{4}$"
   ],
   "answer": 3,
-  "explain": "sin(π/3) = cos(π/6) = √3/2, so their product is 3/4. tan(π/4) = 1. The total is 3/4 + 1 = 7/4."
+  "explain": "**Step 1 — Table values.** $\\sin\\frac{\\pi}{3} = \\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$ and $\\tan\\frac{\\pi}{4} = 1$. **Step 2 — Multiply.** $\\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{3}{4}$. **Step 3 — Add.** $\\frac{3}{4} + 1 = \\frac{7}{4}$."
  },
  {
   "topic": "Calculus & trig",
-  "q": "What is 225° in radians?",
+  "q": "What is $225^\\circ$ in radians?",
   "options": [
-   "3π/4",
-   "5π/4",
-   "4π/5",
-   "5π/2"
+   "$\\tfrac{3\\pi}{4}$",
+   "$\\tfrac{5\\pi}{4}$",
+   "$\\tfrac{4\\pi}{5}$",
+   "$\\tfrac{5\\pi}{2}$"
   ],
   "answer": 1,
-  "explain": "Multiply by π/180: 225π/180 = 5π/4."
+  "explain": "Multiply by $\\frac{\\pi}{180}$: $\\frac{225\\pi}{180} = \\frac{5\\pi}{4}$ (divide top and bottom by 45). *Check: $\\pi + \\frac{\\pi}{4} = 180^\\circ + 45^\\circ = 225^\\circ$.*"
  },
  {
   "topic": "Python",

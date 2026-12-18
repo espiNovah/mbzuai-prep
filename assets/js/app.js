@@ -25,6 +25,31 @@
   const code = (s) => `<pre><code class="language-python">${esc(s)}</code></pre>`;
   const topics = () => [...new Set(questions.map((q) => q.topic))];
 
+  // ---------- math (KaTeX) ----------
+  // Write $...$ for inline math and $$...$$ for a display formula. Math is pulled out before Markdown
+  // runs (so _ and \\ survive), then typeset with KaTeX. Code blocks and inline code are never touched.
+  const MATH_RE = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
+  function tex(src, display) {
+    if (!window.katex) return esc(display ? `$$${src}$$` : `$${src}$`);
+    try { return katex.renderToString(src.trim(), { displayMode: display, throwOnError: false, strict: "ignore" }); }
+    catch (e) { return esc(src); }
+  }
+  function protectMath(md) {
+    const store = [];
+    const parts = md.split(/(```[\s\S]*?```|`[^`\n]*`)/g);
+    const out = parts.map((part, i) => (i % 2 ? part : part.replace(MATH_RE, (m, d, t) => {
+      store.push(d != null ? { src: d, display: true } : { src: t, display: false });
+      return `@@MATH${store.length - 1}@@`;
+    }))).join("");
+    return { md: out, restore: (html) => html.replace(/@@MATH(\d+)@@/g, (m, i) => tex(store[i].src, store[i].display)) };
+  }
+  // For plain strings (quiz text): escape the text, typeset the math.
+  const mathText = (s, after = (x) => x) => {
+    let out = "", last = 0;
+    String(s).replace(MATH_RE, (m, d, t, at) => { out += after(esc(s.slice(last, at))) + tex(d ?? t, d != null); last = at + m.length; return m; });
+    return out + after(esc(String(s).slice(last)));
+  };
+
   // ---------- matrices ----------
   // Math text writes matrices row by row, e.g. [[2, 1], [4, 3]] or an augmented [[1, 0, 2|3], [0, 1, −1|1]].
   // In math topics, draw each rectangular one as a bracketed grid. Code is never touched.
@@ -47,7 +72,7 @@
   // For rendered lesson HTML: replace inside text nodes only, skipping code.
   function drawMatrices(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (n.parentElement.closest("pre, code") || !/\[\[/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+      acceptNode: (n) => (n.parentElement.closest("pre, code, .katex") || !/\[\[/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -107,7 +132,8 @@
     } catch (e) {
       return showError(`Couldn't load ${lesson.file}. If you opened index.html directly from your disk, run a local server instead (see the README).`);
     }
-    const html = DOMPurify.sanitize(marked.parse(md), { ADD_ATTR: ["target"] });
+    const math = protectMath(md);
+    const html = math.restore(DOMPurify.sanitize(marked.parse(math.md), { ADD_ATTR: ["target"] }));
     const prev = lessons[idx - 1], next = lessons[idx + 1];
     const isDone = completed.has(id);
     main.innerHTML = `
@@ -247,7 +273,7 @@
 
     function renderCard() {
       const q = set[cur];
-      const fmt = (t) => (MATRIX_TOPICS.has(q.topic) ? withMatrices(esc(t)) : esc(t));
+      const fmt = (t) => mathText(t, MATRIX_TOPICS.has(q.topic) ? withMatrices : undefined);
       const picked = answers[cur];
       let feedback = "";
       if (done) {

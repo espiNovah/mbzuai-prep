@@ -1,6 +1,6 @@
 ### Introduction
 
-Calculus and trigonometry are not a listed exam section, but they show up inside other questions. One public sample is a linear system whose unknowns are sin α, cos β and tan γ, and the basic-ML sample asks what gradient descent differentiates. This lesson gives you the hand-calculation toolkit for both.
+Calculus and trigonometry are not a listed exam section, but they show up inside other questions. One public sample is a linear system whose unknowns are $\sin\alpha$, $\cos\beta$ and $\tan\gamma$, and the basic-ML sample asks what gradient descent differentiates. This lesson gives you the hand-calculation toolkit for both.
 
 ### Lesson overview
 
@@ -17,71 +17,99 @@ This section contains a general overview of topics that you will learn in this l
 
 #### In 30 seconds
 
-A limit asks what value f(x) approaches as x gets close to a point (or grows without bound). First try plugging the point in. If you get a number, that is the answer. If you get 0/0, simplify (factor and cancel) or use L'Hôpital. As x → ∞, only the highest powers matter.
+A limit asks: as $x$ creeps closer and closer to some point, what value does $f(x)$ settle towards? You never need $x$ to actually reach the point.
+
+The notation $\lim_{x \to 2} f(x)$ reads "the limit of $f(x)$ as $x$ goes to 2". $x \to \infty$ means "as $x$ grows without end".
+
+Recipe: first just plug the point in. If you get a number, that is the answer. If you get $\tfrac{0}{0}$, simplify (factor and cancel) or use L'Hôpital. As $x \to \infty$, only the highest powers matter.
 
 #### Rules and formulas
 
 | Situation | What to do | Result |
 | --- | --- | --- |
-| x → ∞, fraction of polynomials | Divide top and bottom by the highest power of x | Same degree: ratio of leading coefficients. Top lower: 0. Top higher: ±∞ |
-| Plug in gives 0/0 | Factor and cancel the common factor | Then plug in |
-| lim sin x / x as x → 0 | Special limit (x in radians) | 1 |
-| lim sin(kx) / x as x → 0 | Write as k · sin(kx)/(kx) | k |
-| lim (1 + 1/n)ⁿ as n → ∞ | Definition of e | e ≈ 2.718 |
-| lim (1 + a/n)ⁿ as n → ∞ | Generalisation | eᵃ |
-| L'Hôpital (0/0 or ∞/∞ only) | lim f/g = lim f′/g′ | Differentiate top and bottom separately |
+| $x \to \infty$, fraction of polynomials | Divide top and bottom by the highest power of $x$ | Same degree: ratio of leading coefficients. Top lower: $0$. Top higher: $\pm\infty$ |
+| Plug in gives $\tfrac{0}{0}$ | Factor and cancel the common factor | Then plug in |
+| $\lim_{x \to 0} \frac{\sin x}{x}$ | Special limit ($x$ in radians) | $1$ |
+| $\lim_{x \to 0} \frac{\sin(kx)}{x}$ | Write as $k \cdot \frac{\sin(kx)}{kx}$ | $k$ |
+| $\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n$ | Definition of $e$ | $e \approx 2.718$ |
+| $\lim_{n \to \infty} \left(1 + \frac{a}{n}\right)^n$ | Generalisation | $e^a$ |
+| L'Hôpital ($\tfrac{0}{0}$ or $\tfrac{\infty}{\infty}$ only) | $\lim \frac{f}{g} = \lim \frac{f'}{g'}$ | Differentiate top and bottom separately |
+
+The most useful special limit:
+
+$$
+\lim_{x \to 0} \frac{\sin x}{x} = 1
+$$
+
+*In words: for tiny angles (in radians), $\sin x$ and $x$ are almost the same number, so their ratio is 1.*
 
 #### Worked example
 
-**Example 1.** lim (3x² + 5x) / (6x² − 1) as x → ∞.
+**Example 1.** $\displaystyle \lim_{x \to \infty} \frac{3x^2 + 5x}{6x^2 - 1}$
 
-1. Divide top and bottom by x²: (3 + 5/x) / (6 − 1/x²).
-2. As x → ∞, 5/x → 0 and 1/x² → 0.
-3. The limit is 3/6 = **1/2**.
+**Step 1 — Divide top and bottom by the highest power, $x^2$.**
 
-**Example 2.** lim (x² − 4) / (x − 2) as x → 2.
+$$
+\frac{3x^2 + 5x}{6x^2 - 1} = \frac{3 + \frac{5}{x}}{6 - \frac{1}{x^2}}
+$$
 
-1. Plugging in gives (4 − 4)/(2 − 2) = 0/0, so simplify.
-2. Factor the top: x² − 4 = (x − 2)(x + 2).
-3. Cancel (x − 2): the expression becomes x + 2.
-4. Plug in x = 2: 2 + 2 = **4**.
-5. Check with L'Hôpital: derivative of the top is 2x, of the bottom is 1, so the limit is 2·2/1 = 4.
+**Step 2 — Let $x$ grow.** $\frac{5}{x} \to 0$ and $\frac{1}{x^2} \to 0$, because a fixed number divided by a huge number is tiny.
+
+**Step 3 — Read off the answer.** $\frac{3}{6} = \mathbf{\tfrac{1}{2}}$.
+
+**Example 2.** $\displaystyle \lim_{x \to 2} \frac{x^2 - 4}{x - 2}$
+
+**Step 1 — Try plugging in.** $\frac{4 - 4}{2 - 2} = \frac{0}{0}$. That is not an answer, so simplify.
+
+**Step 2 — Factor the top.** $x^2 - 4 = (x - 2)(x + 2)$.
+
+**Step 3 — Cancel $(x - 2)$.** The expression becomes $x + 2$. *Why allowed: near $x = 2$ (but not at it), $x - 2 \neq 0$, so cancelling is fine.*
+
+**Step 4 — Plug in now.** $2 + 2 = \mathbf{4}$.
+
+**Check with L'Hôpital.** Derivative of the top is $2x$, of the bottom is $1$, so the limit is $\frac{2 \cdot 2}{1} = 4$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- sin x / x → 1 only as x → 0. As x → ∞ it goes to 0.
-- sin(5x)/(2x) is not 1. Rewrite as (5/2) · sin(5x)/(5x), so the limit is 5/2.
-- Use L'Hôpital only on 0/0 or ∞/∞. Differentiate top and bottom separately, not with the quotient rule.
-- (1 + 1/n)ⁿ → e, not 1. "1 to the power ∞" is not 1.
+- $\frac{\sin x}{x} \to 1$ only as $x \to 0$. As $x \to \infty$ it goes to $0$.
+- $\frac{\sin(5x)}{2x}$ is not $1$. Rewrite as $\frac{5}{2} \cdot \frac{\sin(5x)}{5x}$, so the limit is $\frac{5}{2}$.
+- Use L'Hôpital only on $\tfrac{0}{0}$ or $\tfrac{\infty}{\infty}$. Differentiate top and bottom separately, not with the quotient rule.
+- $\left(1 + \frac{1}{n}\right)^n \to e$, not $1$. "1 to the power $\infty$" is not 1.
 - Same-degree shortcut: just read the leading coefficients.
 
 </div>
 
 #### Quick self-check
 
-1. lim sin(3x) / x as x → 0?
+1. $\displaystyle \lim_{x \to 0} \frac{\sin(3x)}{x}$?
 
 <details><summary>Show answer</summary>
 
-sin(3x)/x = 3 · sin(3x)/(3x). The second factor → 1, so the limit is **3**.
+**Step 1 — Make the special limit appear.** $\frac{\sin(3x)}{x} = 3 \cdot \frac{\sin(3x)}{3x}$.
+
+**Step 2 — Use $\frac{\sin u}{u} \to 1$.** The second factor $\to 1$, so the limit is $3 \cdot 1 = \mathbf{3}$.
 
 </details>
 
-2. lim (1 + 2/n)ⁿ as n → ∞?
+2. $\displaystyle \lim_{n \to \infty} \left(1 + \frac{2}{n}\right)^n$?
 
 <details><summary>Show answer</summary>
 
-Use (1 + a/n)ⁿ → eᵃ with a = 2. The limit is **e²** ≈ 7.389.
+Use $\left(1 + \frac{a}{n}\right)^n \to e^a$ with $a = 2$. The limit is $\mathbf{e^2} \approx 7.389$.
 
 </details>
 
-3. lim (x² − x − 6) / (x − 3) as x → 3?
+3. $\displaystyle \lim_{x \to 3} \frac{x^2 - x - 6}{x - 3}$?
 
 <details><summary>Show answer</summary>
 
-Plug in: (9 − 3 − 6)/0 = 0/0. Factor: x² − x − 6 = (x − 3)(x + 2). Cancel to get x + 2, then plug in: 3 + 2 = **5**.
+**Step 1 — Plug in.** $\frac{9 - 3 - 6}{0} = \frac{0}{0}$, so simplify.
+
+**Step 2 — Factor and cancel.** $x^2 - x - 6 = (x - 3)(x + 2)$, leaving $x + 2$.
+
+**Step 3 — Plug in.** $3 + 2 = \mathbf{5}$.
 
 </details>
 
@@ -89,77 +117,109 @@ Plug in: (9 − 3 − 6)/0 = 0/0. Factor: x² − x − 6 = (x − 3)(x + 2). Ca
 
 #### In 30 seconds
 
-The derivative f′(x) is the slope of f at x, the rate of change. Learn the table below by heart. Most exam derivatives are one rule from the table plus the chain rule: differentiate the outside, keep the inside, then multiply by the derivative of the inside.
+The derivative tells you how steep a function is at a point: its slope, or rate of change. If $f(t)$ is your position, the derivative is your speed.
+
+Notation: $f'(x)$ ("f prime of x") and $\frac{d}{dx}f(x)$ ("the derivative of $f$ with respect to $x$") mean the same thing. $f''(x)$ is the derivative of the derivative.
+
+Learn the table below by heart. Most exam derivatives are one rule from the table plus the chain rule.
 
 #### Rules and formulas
 
 | Function | Derivative |
 | --- | --- |
-| c (constant) | 0 |
-| xⁿ | n·xⁿ⁻¹ |
-| eˣ | eˣ |
-| eᵏˣ | k·eᵏˣ |
-| ln x | 1/x |
-| sin x | cos x |
-| cos x | −sin x |
-| tan x | 1/cos²x = sec²x |
-| Product u·v | u′v + uv′ |
-| Quotient u/v | (u′v − uv′) / v² |
-| Chain f(g(x)) | f′(g(x)) · g′(x) |
-| Sigmoid σ(x) = 1/(1 + e⁻ˣ) | σ(x)(1 − σ(x)) |
+| $c$ (constant) | $0$ |
+| $x^n$ | $n x^{n-1}$ |
+| $e^x$ | $e^x$ |
+| $e^{kx}$ | $k e^{kx}$ |
+| $\ln x$ | $\frac{1}{x}$ |
+| $\sin x$ | $\cos x$ |
+| $\cos x$ | $-\sin x$ |
+| $\tan x$ | $\frac{1}{\cos^2 x} = \sec^2 x$ |
+| Product $u \cdot v$ | $u'v + uv'$ |
+| Quotient $\frac{u}{v}$ | $\frac{u'v - uv'}{v^2}$ |
+| Chain $f(g(x))$ | $f'(g(x)) \cdot g'(x)$ |
+| Sigmoid $\sigma(x) = \frac{1}{1 + e^{-x}}$ | $\sigma(x)\,(1 - \sigma(x))$ |
+
+The chain rule, the one you will use most:
+
+$$
+\frac{d}{dx} f(g(x)) = f'(g(x)) \cdot g'(x)
+$$
+
+*In words: derivative of the outside (leave the inside alone), times derivative of the inside.*
+
+The product rule:
+
+$$
+(uv)' = u'v + uv'
+$$
+
+*In words: differentiate the first and keep the second, plus keep the first and differentiate the second.*
 
 #### Worked example
 
-**Example 1 (chain rule).** f(x) = (3x² + 1)⁵. Find f′(1).
+**Example 1 (chain rule).** $f(x) = (3x^2 + 1)^5$. Find $f'(1)$.
 
-1. Outside: u⁵ with u = 3x² + 1. Its derivative is 5u⁴.
-2. Inside: u = 3x² + 1, so u′ = 6x.
-3. Multiply: f′(x) = 5(3x² + 1)⁴ · 6x = 30x(3x² + 1)⁴.
-4. At x = 1: 3·1 + 1 = 4, and 4⁴ = 256.
-5. f′(1) = 30 · 1 · 256 = **7680**.
+**Step 1 — Split into outside and inside.** Outside: $u^5$, with inside $u = 3x^2 + 1$.
 
-**Example 2 (product rule).** g(x) = x²·eˣ. Find g′(1).
+**Step 2 — Differentiate each.** Outside: $5u^4$. Inside: $u' = 6x$.
 
-1. u = x², u′ = 2x. v = eˣ, v′ = eˣ.
-2. g′(x) = 2x·eˣ + x²·eˣ = eˣ(x² + 2x).
-3. At x = 1: e¹(1 + 2) = **3e** ≈ 8.155.
+**Step 3 — Multiply.**
+
+$$
+f'(x) = 5(3x^2 + 1)^4 \cdot 6x = 30x(3x^2 + 1)^4
+$$
+
+**Step 4 — Plug in $x = 1$.** Inside: $3 \cdot 1 + 1 = 4$, and $4^4 = 256$. So $f'(1) = 30 \cdot 1 \cdot 256 = \mathbf{7680}$.
+
+**Example 2 (product rule).** $g(x) = x^2 e^x$. Find $g'(1)$.
+
+**Step 1 — Name the two factors.** $u = x^2$, $u' = 2x$. $v = e^x$, $v' = e^x$.
+
+**Step 2 — Apply $u'v + uv'$.** $g'(x) = 2x e^x + x^2 e^x = e^x(x^2 + 2x)$.
+
+**Step 3 — Plug in $x = 1$.** $e^1(1 + 2) = \mathbf{3e} \approx 8.155$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- The most common mistake is forgetting the inner derivative: d/dx sin(x²) = 2x·cos(x²), not cos(x²).
-- d/dx cos x = −sin x. The minus sign is easy to drop.
-- (uv)′ is not u′v′. Use u′v + uv′.
-- Quotient rule: the top is u′v − uv′ (u′ first). Getting the order wrong flips the sign.
-- d/dx ln(g(x)) = g′(x)/g(x). For example, d/dx ln(x² + 1) = 2x/(x² + 1).
-- d/dx eˣ = eˣ, but d/dx xⁿ = n·xⁿ⁻¹. Do not apply the power rule to eˣ.
+- The most common mistake is forgetting the inner derivative: $\frac{d}{dx}\sin(x^2) = 2x\cos(x^2)$, not $\cos(x^2)$.
+- $\frac{d}{dx}\cos x = -\sin x$. The minus sign is easy to drop.
+- $(uv)'$ is not $u'v'$. Use $u'v + uv'$.
+- Quotient rule: the top is $u'v - uv'$ ($u'$ first). Getting the order wrong flips the sign.
+- $\frac{d}{dx}\ln(g(x)) = \frac{g'(x)}{g(x)}$. For example, $\frac{d}{dx}\ln(x^2 + 1) = \frac{2x}{x^2 + 1}$.
+- $\frac{d}{dx}e^x = e^x$, but $\frac{d}{dx}x^n = n x^{n-1}$. Do not apply the power rule to $e^x$.
 
 </div>
 
 #### Quick self-check
 
-1. d/dx ln(x² + 1) at x = 1?
+1. $\frac{d}{dx}\ln(x^2 + 1)$ at $x = 1$?
 
 <details><summary>Show answer</summary>
 
-Chain rule: 2x/(x² + 1). At x = 1: 2/(1 + 1) = **1**.
+**Step 1 — Chain rule.** Outside $\ln u$ gives $\frac{1}{u}$, inside gives $2x$, so the derivative is $\frac{2x}{x^2 + 1}$.
+
+**Step 2 — Plug in $x = 1$.** $\frac{2}{1 + 1} = \mathbf{1}$.
 
 </details>
 
-2. d/dx (x·sin x) at x = π?
+2. $\frac{d}{dx}(x \sin x)$ at $x = \pi$?
 
 <details><summary>Show answer</summary>
 
-Product rule: sin x + x·cos x. At x = π: sin π + π·cos π = 0 + π·(−1) = **−π**.
+**Step 1 — Product rule.** $\sin x + x\cos x$.
+
+**Step 2 — Plug in $x = \pi$.** $\sin\pi + \pi\cos\pi = 0 + \pi \cdot (-1) = \mathbf{-\pi}$.
 
 </details>
 
-3. d/dx e³ˣ?
+3. $\frac{d}{dx}e^{3x}$?
 
 <details><summary>Show answer</summary>
 
-Outside eᵘ gives eᵘ. Inside u = 3x gives 3. So the answer is **3e³ˣ**.
+Outside $e^u$ gives $e^u$. Inside $u = 3x$ gives $3$. So the answer is $\mathbf{3e^{3x}}$.
 
 </details>
 
@@ -167,55 +227,70 @@ Outside eᵘ gives eᵘ. Inside u = 3x gives 3. So the answer is **3e³ˣ**.
 
 #### In 30 seconds
 
-At a smooth maximum or minimum the slope is zero. Solve f′(x) = 0 to find the critical points, then use the sign of f″ to classify each one. In a word problem, first write the quantity as a function of one variable, using the constraint.
+Picture walking over a hill. At the very top the ground is flat: the slope is zero. Same at the bottom of a valley. So to find a smooth maximum or minimum, solve $f'(x) = 0$. Those $x$ values are the critical points.
+
+Then ask which kind each one is. $f''$ tells you how the curve bends: bending down like a cap ($f'' < 0$) is a top, bending up like a cup ($f'' > 0$) is a bottom.
+
+In a word problem, first use the constraint to write the quantity as a function of one variable.
 
 #### Rules and formulas
 
 | Step | What to do |
 | --- | --- |
-| 1 | Find f′(x) and solve f′(x) = 0 |
-| 2 | Compute f″(x) at each critical point |
-| f″ < 0 | Local maximum (curve bends down) |
-| f″ > 0 | Local minimum (curve bends up) |
-| f″ = 0 | Test fails. Check the sign of f′ on each side. |
-| Closed interval [a, b] | Also check f(a) and f(b). The global max or min may be at an endpoint. |
+| 1 | Find $f'(x)$ and solve $f'(x) = 0$ |
+| 2 | Compute $f''(x)$ at each critical point |
+| $f'' < 0$ | Local maximum (curve bends down) |
+| $f'' > 0$ | Local minimum (curve bends up) |
+| $f'' = 0$ | Test fails. Check the sign of $f'$ on each side. |
+| Closed interval $[a, b]$ | Also check $f(a)$ and $f(b)$. The global max or min may be at an endpoint. |
 
 #### Worked example
 
 **Example 1 (fence word problem).** You have 40 m of fence for a rectangle. What is the largest area?
 
-1. Let the sides be x and y. The perimeter is 2x + 2y = 40, so y = 20 − x.
-2. Area: A(x) = x(20 − x) = 20x − x².
-3. A′(x) = 20 − 2x. Set it to 0: x = 10.
-4. A″(x) = −2 < 0, so this is a maximum.
-5. y = 20 − 10 = 10. The best shape is a 10 × 10 square, with A = **100 m²**.
+**Step 1 — Use the constraint to remove one variable.** Sides $x$ and $y$. Perimeter $2x + 2y = 40$, so $y = 20 - x$.
 
-**Example 2 (classify critical points).** f(x) = x³ − 3x² + 1.
+**Step 2 — Write the area in one variable.** $A(x) = x(20 - x) = 20x - x^2$.
 
-1. f′(x) = 3x² − 6x = 3x(x − 2). Critical points: x = 0 and x = 2.
-2. f″(x) = 6x − 6.
-3. At x = 0: f″(0) = −6 < 0, so this is a local max. f(0) = 1.
-4. At x = 2: f″(2) = 12 − 6 = 6 > 0, so this is a local min. f(2) = 8 − 12 + 1 = −3.
+**Step 3 — Set the slope to zero.** $A'(x) = 20 - 2x = 0$, so $x = 10$.
+
+**Step 4 — Check it is a max.** $A''(x) = -2 < 0$ (bends down), so yes.
+
+**Step 5 — Answer.** $y = 20 - 10 = 10$. A $10 \times 10$ square, with $A = \mathbf{100\ m^2}$.
+
+**Example 2 (classify critical points).** $f(x) = x^3 - 3x^2 + 1$.
+
+**Step 1 — Find where the slope is zero.** $f'(x) = 3x^2 - 6x = 3x(x - 2) = 0$, so $x = 0$ or $x = 2$.
+
+**Step 2 — Second derivative.** $f''(x) = 6x - 6$.
+
+**Step 3 — Classify $x = 0$.** $f''(0) = -6 < 0$, so a local max, with $f(0) = 1$.
+
+**Step 4 — Classify $x = 2$.** $f''(2) = 12 - 6 = 6 > 0$, so a local min, with $f(2) = 8 - 12 + 1 = -3$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- Fence against a wall (only 3 sides fenced): 2x + y = 40 gives A = x(40 − 2x), so x = 10, y = 20 and A = 200, not 100.
-- Fixed perimeter: the best rectangle is a square. Fixed sum a + b: the product ab is largest when a = b.
-- f″ = 0 tells you nothing. For x⁴ at 0 it is a minimum, for x³ it is neither.
-- Read the question: "the x where the max occurs" and "the max value" are different options.
-- For a parabola ax² + bx + c, the vertex is at x = −b/(2a). A max if a < 0, a min if a > 0.
+- Fence against a wall (only 3 sides fenced): $2x + y = 40$ gives $A = x(40 - 2x)$, so $x = 10$, $y = 20$ and $A = 200$, not $100$.
+- Fixed perimeter: the best rectangle is a square. Fixed sum $a + b$: the product $ab$ is largest when $a = b$.
+- $f'' = 0$ tells you nothing. For $x^4$ at $0$ it is a minimum, for $x^3$ it is neither.
+- Read the question: "the $x$ where the max occurs" and "the max value" are different options.
+- For a parabola $ax^2 + bx + c$, the vertex is at $x = -\frac{b}{2a}$. A max if $a < 0$, a min if $a > 0$.
 
 </div>
 
 #### Quick self-check
 
-1. Minimum value of f(x) = x² − 6x + 10?
+1. Minimum value of $f(x) = x^2 - 6x + 10$?
 
 <details><summary>Show answer</summary>
 
-f′(x) = 2x − 6 = 0 gives x = 3. f″ = 2 > 0, so it is a minimum. f(3) = 9 − 18 + 10 = **1**.
+**Step 1 — Slope zero.** $f'(x) = 2x - 6 = 0$ gives $x = 3$.
+
+**Step 2 — Check.** $f'' = 2 > 0$, so it is a minimum.
+
+**Step 3 — Value.** $f(3) = 9 - 18 + 10 = \mathbf{1}$.
 
 </details>
 
@@ -223,15 +298,19 @@ f′(x) = 2x − 6 = 0 gives x = 3. f″ = 2 > 0, so it is a minimum. f(3) = 9 �
 
 <details><summary>Show answer</summary>
 
-P(x) = x(10 − x). P′ = 10 − 2x = 0 gives x = 5. P″ = −2 < 0, so it is a max. P = 5 · 5 = **25**.
+**Step 1 — One variable.** $P(x) = x(10 - x)$.
+
+**Step 2 — Slope zero.** $P' = 10 - 2x = 0$ gives $x = 5$. $P'' = -2 < 0$, so a max.
+
+**Step 3 — Value.** $P = 5 \cdot 5 = \mathbf{25}$.
 
 </details>
 
-3. For f(x) = x⁴, what does the second-derivative test say at x = 0?
+3. For $f(x) = x^4$, what does the second-derivative test say at $x = 0$?
 
 <details><summary>Show answer</summary>
 
-f′ = 4x³ = 0 at x = 0. f″ = 12x² = 0 there, so the **test is inconclusive**. f′ < 0 to the left and f′ > 0 to the right, so x = 0 is in fact a minimum.
+$f' = 4x^3 = 0$ at $x = 0$. $f'' = 12x^2 = 0$ there, so the **test is inconclusive**. Look at the slope instead: $f' < 0$ to the left and $f' > 0$ to the right (down, then up), so $x = 0$ is in fact a minimum.
 
 </details>
 
@@ -239,83 +318,119 @@ f′ = 4x³ = 0 at x = 0. f″ = 12x² = 0 there, so the **test is inconclusive*
 
 #### In 30 seconds
 
-A partial derivative ∂f/∂x treats every other variable as a constant. The gradient ∇f collects all the partials into a vector that points uphill, in the direction of steepest increase. Gradient descent steps the opposite way to reduce a loss. The Hessian (the matrix of second partials) classifies critical points.
+Now $f$ depends on several inputs, like height on a map depending on east ($x$) and north ($y$).
+
+- A **partial derivative** $\frac{\partial f}{\partial x}$ is the slope if you walk only east: treat every other variable as a fixed number. The curly $\partial$ just means "partial".
+- The **gradient** $\nabla f$ (say "grad f") lists all the partials as a vector. It points uphill, in the steepest direction.
+- **Gradient descent** steps the opposite way, downhill, to make a loss smaller.
+- The **Hessian** is the table of second partials. It says whether a flat point is a bottom, a top or a saddle.
 
 #### Rules and formulas
 
-- Partial: ∂f/∂x means differentiate in x and treat y as a number.
-- Gradient: ∇f = (∂f/∂x, ∂f/∂y).
-- Critical point: ∇f = (0, 0).
-- Hessian H = [[fxx, fxy], [fxy, fyy]]. Then D = fxx·fyy − fxy² (the determinant of H).
+Gradient (one entry per variable):
 
-| D and fxx | Verdict |
+$$
+\nabla f = \left( \frac{\partial f}{\partial x},\ \frac{\partial f}{\partial y} \right)
+$$
+
+*In words: the slope in each direction, collected into one arrow that points uphill.*
+
+A critical point (flat spot) is where $\nabla f = (0, 0)$.
+
+Hessian and its determinant (write $f_{xx}$ for $\frac{\partial^2 f}{\partial x^2}$, $f_{xy}$ for the mixed partial):
+
+$$
+H = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy} \end{bmatrix}, \qquad D = f_{xx} f_{yy} - f_{xy}^2
+$$
+
+*In words: $D$ is "diagonal product minus the off-diagonal squared".*
+
+| $D$ and $f_{xx}$ | Verdict |
 | --- | --- |
-| D > 0, fxx > 0 | Local minimum |
-| D > 0, fxx < 0 | Local maximum |
-| D < 0 | Saddle point |
-| D = 0 | Test inconclusive |
+| $D > 0$, $f_{xx} > 0$ | Local minimum |
+| $D > 0$, $f_{xx} < 0$ | Local maximum |
+| $D < 0$ | Saddle point |
+| $D = 0$ | Test inconclusive |
 
-- Gradient descent: **w ← w − η∇L(w)**, where η is the learning rate. In ML, the derivative is taken **with respect to the weights (parameters)**, not the inputs.
+Gradient descent update ($\eta$, "eta", is the learning rate, the step size):
+
+$$
+w \leftarrow w - \eta \, \nabla L(w)
+$$
+
+*In words: new weights = old weights minus a small step in the uphill direction, which means a step downhill.* In ML, the derivative is taken **with respect to the weights (parameters)**, not the inputs.
 
 #### Worked example
 
-**Example 1 (gradient).** f(x, y) = x²y + 3y². Find ∇f at (1, 2).
+**Example 1 (gradient).** $f(x, y) = x^2 y + 3y^2$. Find $\nabla f$ at $(1, 2)$.
 
-1. ∂f/∂x: y is a constant, so ∂f/∂x = 2xy.
-2. ∂f/∂y: x is a constant, so ∂f/∂y = x² + 6y.
-3. At (1, 2): ∂f/∂x = 2·1·2 = 4, and ∂f/∂y = 1 + 12 = 13.
-4. ∇f(1, 2) = **(4, 13)**.
+**Step 1 — $\frac{\partial f}{\partial x}$, with $y$ frozen.** $x^2 y \to 2xy$, and $3y^2$ has no $x$, so it gives $0$. Result: $2xy$.
 
-**Example 2 (one gradient-descent step).** L(w₁, w₂) = w₁² + 3w₂². Start at w = (2, 1), with η = 0.1.
+**Step 2 — $\frac{\partial f}{\partial y}$, with $x$ frozen.** $x^2 y \to x^2$, and $3y^2 \to 6y$. Result: $x^2 + 6y$.
 
-1. ∇L = (2w₁, 6w₂).
-2. At (2, 1): ∇L = (4, 6).
-3. η∇L = 0.1 · (4, 6) = (0.4, 0.6).
-4. New w = (2 − 0.4, 1 − 0.6) = **(1.6, 0.4)**.
-5. Check: L went from 4 + 3 = 7 to 2.56 + 3·0.16 = 2.56 + 0.48 = 3.04. The loss fell, as it should.
+**Step 3 — Plug in $(1, 2)$.** $2 \cdot 1 \cdot 2 = 4$ and $1 + 12 = 13$, so $\nabla f(1, 2) = \mathbf{(4, 13)}$.
 
-**Example 3 (Hessian test).** f(x, y) = x² + xy + y² − 3x.
+**Example 2 (one gradient-descent step).** $L(w_1, w_2) = w_1^2 + 3w_2^2$. Start at $w = (2, 1)$, with $\eta = 0.1$.
 
-1. fx = 2x + y − 3 and fy = x + 2y.
-2. Set both to 0. The second gives x = −2y. Substitute into the first: −4y + y − 3 = 0, so y = −1 and x = 2.
-3. fxx = 2, fyy = 2, fxy = 1, so D = 2·2 − 1² = 3 > 0. Since fxx > 0, this is a **minimum**.
-4. f(2, −1) = 4 − 2 + 1 − 6 = −3.
+**Step 1 — Gradient.** $\nabla L = (2w_1,\ 6w_2)$.
+
+**Step 2 — At $(2, 1)$.** $\nabla L = (4, 6)$.
+
+**Step 3 — Scale by $\eta$.** $0.1 \cdot (4, 6) = (0.4, 0.6)$.
+
+**Step 4 — Subtract.** New $w = (2 - 0.4,\ 1 - 0.6) = \mathbf{(1.6, 0.4)}$.
+
+**Check.** $L$ went from $4 + 3 = 7$ to $2.56 + 3 \cdot 0.16 = 2.56 + 0.48 = 3.04$. The loss fell, as it should.
+
+**Example 3 (Hessian test).** $f(x, y) = x^2 + xy + y^2 - 3x$.
+
+**Step 1 — Partials.** $f_x = 2x + y - 3$ and $f_y = x + 2y$.
+
+**Step 2 — Set both to 0.** From $f_y = 0$: $x = -2y$. Substitute into $f_x = 0$: $-4y + y - 3 = 0$, so $y = -1$ and $x = 2$.
+
+**Step 3 — Second partials.** $f_{xx} = 2$, $f_{yy} = 2$, $f_{xy} = 1$, so $D = 2 \cdot 2 - 1^2 = 3 > 0$.
+
+**Step 4 — Verdict.** $D > 0$ and $f_{xx} > 0$, so a **minimum**, with $f(2, -1) = 4 - 2 + 1 - 6 = -3$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- Sign: descent subtracts the gradient. w + η∇L climbs the loss (that is gradient ascent).
-- Too large an η can overshoot and diverge. Too small an η makes progress slow.
-- In D, square the mixed partial: fxy², not 2fxy.
-- When taking ∂/∂x, a term with only y (like 3y²) differentiates to 0.
+- Sign: descent subtracts the gradient. $w + \eta\nabla L$ climbs the loss (that is gradient ascent).
+- Too large an $\eta$ can overshoot and diverge. Too small an $\eta$ makes progress slow.
+- In $D$, square the mixed partial: $f_{xy}^2$, not $2f_{xy}$.
+- When taking $\frac{\partial}{\partial x}$, a term with only $y$ (like $3y^2$) differentiates to $0$.
 - The gradient is a vector with one entry per variable. An option that is a single number is wrong.
 
 </div>
 
 #### Quick self-check
 
-1. ∂/∂y of x³y²?
+1. $\frac{\partial}{\partial y}\left(x^3 y^2\right)$?
 
 <details><summary>Show answer</summary>
 
-Treat x³ as a constant: x³ · 2y = **2x³y**.
+Treat $x^3$ as a constant: $x^3 \cdot 2y = \mathbf{2x^3 y}$.
 
 </details>
 
-2. Classify the critical point of f(x, y) = x² − y² at (0, 0).
+2. Classify the critical point of $f(x, y) = x^2 - y^2$ at $(0, 0)$.
 
 <details><summary>Show answer</summary>
 
-fxx = 2, fyy = −2, fxy = 0. D = (2)(−2) − 0² = −4 < 0, so it is a **saddle point**.
+**Step 1 — Second partials.** $f_{xx} = 2$, $f_{yy} = -2$, $f_{xy} = 0$.
+
+**Step 2 — $D$.** $D = (2)(-2) - 0^2 = -4 < 0$, so it is a **saddle point** (up in $x$, down in $y$).
 
 </details>
 
-3. L(w) = (w − 3)², w = 0, η = 0.25. What is w after one step?
+3. $L(w) = (w - 3)^2$, $w = 0$, $\eta = 0.25$. What is $w$ after one step?
 
 <details><summary>Show answer</summary>
 
-L′(w) = 2(w − 3), so L′(0) = −6. The new w = 0 − 0.25·(−6) = 0 + 1.5 = **1.5**. It moved toward the minimum at 3.
+**Step 1 — Slope.** $L'(w) = 2(w - 3)$, so $L'(0) = -6$.
+
+**Step 2 — Update.** $w \leftarrow 0 - 0.25 \cdot (-6) = 0 + 1.5 = \mathbf{1.5}$. It moved toward the minimum at $3$.
 
 </details>
 
@@ -323,70 +438,96 @@ L′(w) = 2(w − 3), so L′(0) = −6. The new w = 0 − 0.25·(−6) = 0 + 1.
 
 #### In 30 seconds
 
-Integration reverses differentiation. An indefinite integral is a family of functions, so add + C. A definite integral ∫ₐᵇ f(x) dx is a number: the signed area between the curve and the x-axis from a to b. Find an antiderivative F, then compute F(b) − F(a).
+Integration is differentiation run backwards, and it measures area under a curve. If speed is the derivative of distance, the integral of speed gives distance travelled.
+
+- The symbol $\int$ is a stretched S, for "sum". $dx$ says $x$ is the variable.
+- An **indefinite** integral $\int f(x)\,dx$ asks "which function has derivative $f$?". There are many (shifted up or down), so add $+\,C$.
+- A **definite** integral $\int_a^b f(x)\,dx$ is a number: the signed area between the curve and the $x$-axis from $a$ to $b$.
 
 #### Rules and formulas
 
 | Integral | Result |
 | --- | --- |
-| ∫ xⁿ dx (n ≠ −1) | xⁿ⁺¹/(n + 1) + C |
-| ∫ 1/x dx | ln \|x\| + C |
-| ∫ eˣ dx | eˣ + C |
-| ∫ eᵏˣ dx | eᵏˣ/k + C |
-| ∫ sin x dx | −cos x + C |
-| ∫ cos x dx | sin x + C |
-| ∫ (af + bg) dx | a∫f dx + b∫g dx |
-| ∫ₐᵇ f(x) dx | F(b) − F(a) |
+| $\int x^n\,dx$ ($n \neq -1$) | $\frac{x^{n+1}}{n+1} + C$ |
+| $\int \frac{1}{x}\,dx$ | $\ln\lvert x\rvert + C$ |
+| $\int e^x\,dx$ | $e^x + C$ |
+| $\int e^{kx}\,dx$ | $\frac{e^{kx}}{k} + C$ |
+| $\int \sin x\,dx$ | $-\cos x + C$ |
+| $\int \cos x\,dx$ | $\sin x + C$ |
+| $\int (af + bg)\,dx$ | $a\int f\,dx + b\int g\,dx$ |
+| $\int_a^b f(x)\,dx$ | $F(b) - F(a)$ |
+
+The key rule for definite integrals:
+
+$$
+\int_a^b f(x)\,dx = F(b) - F(a), \quad \text{where } F' = f
+$$
+
+*In words: find any function $F$ whose derivative is $f$, then take "value at the top end minus value at the bottom end".*
 
 #### Worked example
 
-**Example 1.** ∫ from 0 to 2 of (3x² + 2x) dx.
+**Example 1.** $\displaystyle \int_0^2 (3x^2 + 2x)\,dx$
 
-1. Antiderivative: 3·x³/3 + 2·x²/2 = x³ + x².
-2. At x = 2: 8 + 4 = 12.
-3. At x = 0: 0.
-4. Result: 12 − 0 = **12**.
+**Step 1 — Antiderivative (raise the power by 1, divide by it).** $3 \cdot \frac{x^3}{3} + 2 \cdot \frac{x^2}{2} = x^3 + x^2$.
 
-**Example 2.** ∫ from 1 to e of (1/x) dx, and ∫ from 0 to 1 of eˣ dx.
+**Step 2 — Top end, $x = 2$.** $8 + 4 = 12$.
 
-1. ∫ 1/x dx = ln x. Then ln e − ln 1 = 1 − 0 = **1**.
-2. ∫ eˣ dx = eˣ. Then e¹ − e⁰ = **e − 1** ≈ 1.718.
+**Step 3 — Bottom end, $x = 0$.** $0$.
+
+**Step 4 — Subtract.** $12 - 0 = \mathbf{12}$.
+
+**Example 2.** $\displaystyle \int_1^e \frac{1}{x}\,dx$ and $\displaystyle \int_0^1 e^x\,dx$
+
+**Step 1 — First integral.** $\int \frac{1}{x}\,dx = \ln x$. Then $\ln e - \ln 1 = 1 - 0 = \mathbf{1}$.
+
+**Step 2 — Second integral.** $\int e^x\,dx = e^x$. Then $e^1 - e^0 = \mathbf{e - 1} \approx 1.718$. *Why not $e$: $e^0 = 1$, not $0$.*
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- Do not forget to divide by the new power: ∫ x² dx = x³/3, not x³.
-- ∫ 1/x dx is ln |x|, not x⁰/0. The power rule fails at n = −1.
-- Always subtract F(a), even when a is not 0. Example: e⁰ = 1, not 0.
-- Area below the x-axis counts as negative in a definite integral.
+- Do not forget to divide by the new power: $\int x^2\,dx = \frac{x^3}{3}$, not $x^3$.
+- $\int \frac{1}{x}\,dx$ is $\ln\lvert x\rvert$, not $\frac{x^0}{0}$. The power rule fails at $n = -1$.
+- Always subtract $F(a)$, even when $a$ is not $0$. Example: $e^0 = 1$, not $0$.
+- Area below the $x$-axis counts as negative in a definite integral.
 - Check your answer by differentiating it. You should get back the integrand.
 
 </div>
 
 #### Quick self-check
 
-1. ∫ (4x³ − 2) dx?
+1. $\int (4x^3 - 2)\,dx$?
 
 <details><summary>Show answer</summary>
 
-4·x⁴/4 − 2x + C = **x⁴ − 2x + C**.
+$4 \cdot \frac{x^4}{4} - 2x + C = \mathbf{x^4 - 2x + C}$.
 
 </details>
 
-2. ∫ from 0 to π of sin x dx?
+2. $\displaystyle \int_0^\pi \sin x\,dx$?
 
 <details><summary>Show answer</summary>
 
-Antiderivative: −cos x. Then −cos π − (−cos 0) = −(−1) + 1 = **2**.
+**Step 1 — Antiderivative.** $-\cos x$.
+
+**Step 2 — Top minus bottom.** $-\cos\pi - (-\cos 0) = -(-1) + 1 = \mathbf{2}$.
 
 </details>
 
-3. ∫ from 1 to 4 of √x dx?
+3. $\displaystyle \int_1^4 \sqrt{x}\,dx$?
 
 <details><summary>Show answer</summary>
 
-√x = x^(1/2), so the antiderivative is x^(3/2) / (3/2) = (2/3)x^(3/2). At 4: (2/3)·8 = 16/3. At 1: 2/3. The result is 16/3 − 2/3 = **14/3** ≈ 4.667.
+**Step 1 — Rewrite as a power.** $\sqrt{x} = x^{1/2}$.
+
+**Step 2 — Antiderivative.** $\frac{x^{3/2}}{3/2} = \frac{2}{3}x^{3/2}$.
+
+**Step 3 — Top end, $x = 4$.** $4^{3/2} = 8$, so $\frac{2}{3} \cdot 8 = \frac{16}{3}$.
+
+**Step 4 — Bottom end, $x = 1$.** $\frac{2}{3}$.
+
+**Step 5 — Subtract.** $\frac{16}{3} - \frac{2}{3} = \mathbf{\tfrac{14}{3}} \approx 4.667$.
 
 </details>
 
@@ -394,87 +535,127 @@ Antiderivative: −cos x. Then −cos π − (−cos 0) = −(−1) + 1 = **2**.
 
 #### In 30 seconds
 
-Work in radians: π rad = 180°. Know the exact values at 0, π/6, π/4, π/3, π/2 and π, and know the sign of each function in each quadrant. When a system has unknowns like sin α, cos β and tan γ, substitute plain letters, solve the linear system, then turn each value back into an angle.
+Picture a point walking around a circle of radius 1. Its angle is $\theta$ ("theta"). $\cos\theta$ is how far right it is, and $\sin\theta$ is how high it is.
+
+**Radians** measure angles by the distance walked along that circle. A full turn is $2\pi$ (about 6.28), so half a turn, $180^\circ$, is $\pi$.
+
+Know the exact values at $0, \tfrac{\pi}{6}, \tfrac{\pi}{4}, \tfrac{\pi}{3}, \tfrac{\pi}{2}, \pi$, and the sign of each function in each quadrant. When a system has unknowns like $\sin\alpha$, $\cos\beta$, $\tan\gamma$, rename them as plain letters, solve the linear system, then turn each value back into an angle.
 
 #### Rules and formulas
 
-- Degrees → radians: multiply by π/180. Radians → degrees: multiply by 180/π.
-- 30° = π/6, 45° = π/4, 60° = π/3, 90° = π/2, 180° = π, 270° = 3π/2, 360° = 2π.
+- $\pi \text{ rad} = 180^\circ$. Degrees to radians: multiply by $\frac{\pi}{180}$. Radians to degrees: multiply by $\frac{180}{\pi}$.
 
-| θ | 0 | π/6 (30°) | π/4 (45°) | π/3 (60°) | π/2 (90°) | π (180°) |
+$30^\circ = \frac{\pi}{6}$, $45^\circ = \frac{\pi}{4}$, $60^\circ = \frac{\pi}{3}$, $90^\circ = \frac{\pi}{2}$, $180^\circ = \pi$, $270^\circ = \frac{3\pi}{2}$, $360^\circ = 2\pi$.
+
+| $\theta$ | $0$ | $\frac{\pi}{6}$ ($30^\circ$) | $\frac{\pi}{4}$ ($45^\circ$) | $\frac{\pi}{3}$ ($60^\circ$) | $\frac{\pi}{2}$ ($90^\circ$) | $\pi$ ($180^\circ$) |
 | --- | --- | --- | --- | --- | --- | --- |
-| sin θ | 0 | 1/2 | √2/2 | √3/2 | 1 | 0 |
-| cos θ | 1 | √3/2 | √2/2 | 1/2 | 0 | −1 |
-| tan θ | 0 | 1/√3 = √3/3 | 1 | √3 | undefined | 0 |
+| $\sin\theta$ | $0$ | $\frac{1}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$ | $0$ |
+| $\cos\theta$ | $1$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$ | $0$ | $-1$ |
+| $\tan\theta$ | $0$ | $\frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$ | $1$ | $\sqrt{3}$ | undefined | $0$ |
 
-- Identity: sin²θ + cos²θ = 1. Also tan θ = sin θ / cos θ.
-- Right triangle, **SOH-CAH-TOA**: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.
-- Unit circle: the point at angle θ is (cos θ, sin θ). Signs by quadrant:
+The core identity:
 
-| Quadrant | Angles | sin | cos | tan |
+$$
+\sin^2\theta + \cos^2\theta = 1, \qquad \tan\theta = \frac{\sin\theta}{\cos\theta}
+$$
+
+*In words: the point $(\cos\theta, \sin\theta)$ is on a circle of radius 1, so by Pythagoras its coordinates squared add to 1.*
+
+- Right triangle, **SOH-CAH-TOA**: $\sin = \frac{\text{opposite}}{\text{hypotenuse}}$, $\cos = \frac{\text{adjacent}}{\text{hypotenuse}}$, $\tan = \frac{\text{opposite}}{\text{adjacent}}$.
+- Unit circle: the point at angle $\theta$ is $(\cos\theta, \sin\theta)$. Signs by quadrant:
+
+| Quadrant | Angles | $\sin$ | $\cos$ | $\tan$ |
 | --- | --- | --- | --- | --- |
-| I | 0 to π/2 | + | + | + |
-| II | π/2 to π | + | − | − |
-| III | π to 3π/2 | − | − | + |
-| IV | 3π/2 to 2π | − | + | − |
+| I | $0$ to $\frac{\pi}{2}$ | + | + | + |
+| II | $\frac{\pi}{2}$ to $\pi$ | + | − | − |
+| III | $\pi$ to $\frac{3\pi}{2}$ | − | − | + |
+| IV | $\frac{3\pi}{2}$ to $2\pi$ | − | + | − |
 
 - Memory aid: "All Students Take Calculus" (All, Sin, Tan, Cos are positive in I, II, III, IV).
-- Range: −1 ≤ sin θ ≤ 1 and −1 ≤ cos θ ≤ 1. tan can be any real number.
+- Range: $-1 \le \sin\theta \le 1$ and $-1 \le \cos\theta \le 1$. $\tan$ can be any real number.
 
 #### Worked example
 
-**Example 1 (sample-style system).** Solve 2 sin α + cos β + tan γ = 2, 2 sin α − cos β + 2 tan γ = 3 and 4 sin α + 3 cos β − tan γ = 1, for angles in [0, π/2].
+**Example 1 (sample-style system).** Solve, for angles in $[0, \tfrac{\pi}{2}]$:
 
-1. Substitute x = sin α, y = cos β and z = tan γ: 2x + y + z = 2, 2x − y + 2z = 3 and 4x + 3y − z = 1.
-2. Equation 2 minus equation 1: −2y + z = 1, so z = 1 + 2y.
-3. Equation 3 minus 2 × equation 1: (4x − 4x) + (3y − 2y) + (−z − 2z) = 1 − 4, so y − 3z = −3.
-4. Substitute z = 1 + 2y: y − 3 − 6y = −3, so −5y = 0 and y = 0.
-5. Then z = 1, and from equation 1: 2x + 0 + 1 = 2, so x = 1/2.
-6. Turn back into angles: sin α = 1/2 gives **α = π/6**. cos β = 0 gives **β = π/2**. tan γ = 1 gives **γ = π/4**.
-7. Check equation 3: 4·(1/2) + 3·0 − 1 = 2 − 1 = 1. Correct.
+$$
+\begin{aligned}
+2\sin\alpha + \cos\beta + \tan\gamma &= 2 \\
+2\sin\alpha - \cos\beta + 2\tan\gamma &= 3 \\
+4\sin\alpha + 3\cos\beta - \tan\gamma &= 1
+\end{aligned}
+$$
 
-**Example 2 (identity and quadrant).** sin θ = 3/5 and θ is in quadrant II. Find cos θ and tan θ.
+**Step 1 — Rename the unknowns.** Let $x = \sin\alpha$, $y = \cos\beta$, $z = \tan\gamma$. *Why: now it is an ordinary linear system.*
 
-1. cos²θ = 1 − sin²θ = 1 − 9/25 = 16/25, so cos θ = ±4/5.
-2. Quadrant II means cos is negative: cos θ = −4/5.
-3. tan θ = sin θ / cos θ = (3/5)/(−4/5) = **−3/4**.
+$$
+2x + y + z = 2, \qquad 2x - y + 2z = 3, \qquad 4x + 3y - z = 1
+$$
+
+**Step 2 — Eliminate $x$ (equation 2 minus equation 1).** $-2y + z = 1$, so $z = 1 + 2y$.
+
+**Step 3 — Eliminate $x$ again (equation 3 minus 2 × equation 1).** $(4x - 4x) + (3y - 2y) + (-z - 2z) = 1 - 4$, so $y - 3z = -3$.
+
+**Step 4 — Substitute $z = 1 + 2y$.** $y - 3 - 6y = -3$, so $-5y = 0$ and $y = 0$.
+
+**Step 5 — Back-substitute.** $z = 1$. From equation 1: $2x + 0 + 1 = 2$, so $x = \frac{1}{2}$.
+
+**Step 6 — Turn values back into angles (use the table).** $\sin\alpha = \frac{1}{2}$ gives $\mathbf{\alpha = \tfrac{\pi}{6}}$. $\cos\beta = 0$ gives $\mathbf{\beta = \tfrac{\pi}{2}}$. $\tan\gamma = 1$ gives $\mathbf{\gamma = \tfrac{\pi}{4}}$.
+
+**Check equation 3.** $4 \cdot \frac{1}{2} + 3 \cdot 0 - 1 = 2 - 1 = 1$. Correct.
+
+**Example 2 (identity and quadrant).** $\sin\theta = \frac{3}{5}$ and $\theta$ is in quadrant II. Find $\cos\theta$ and $\tan\theta$.
+
+**Step 1 — Use $\sin^2 + \cos^2 = 1$.** $\cos^2\theta = 1 - \frac{9}{25} = \frac{16}{25}$, so $\cos\theta = \pm\frac{4}{5}$.
+
+**Step 2 — Pick the sign.** In quadrant II, $\cos$ is negative: $\cos\theta = -\frac{4}{5}$.
+
+**Step 3 — Divide.** $\tan\theta = \frac{3/5}{-4/5} = \mathbf{-\tfrac{3}{4}}$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
 - On a multiple-choice question, plugging each option's angles into the equations is often faster than solving.
-- If solving gives sin α = 2 or cos β = −1.5, there is no real angle. Recheck your arithmetic.
-- cos β = −1 means β = π, and tan γ = 0 means γ = 0 (or π). These values appear in the public sample.
+- If solving gives $\sin\alpha = 2$ or $\cos\beta = -1.5$, there is no real angle. Recheck your arithmetic.
+- $\cos\beta = -1$ means $\beta = \pi$, and $\tan\gamma = 0$ means $\gamma = 0$ (or $\pi$). These values appear in the public sample.
 - Calculator in degree mode while the question uses radians (or the reverse) is a classic slip. Know the table by heart instead.
-- sin and cos swap between π/6 and π/3. Remember that sin rises from 0 to 1 as the angle goes from 0 to π/2.
-- sin²θ means (sin θ)², not sin(θ²).
+- $\sin$ and $\cos$ swap between $\frac{\pi}{6}$ and $\frac{\pi}{3}$. Remember that $\sin$ rises from $0$ to $1$ as the angle goes from $0$ to $\frac{\pi}{2}$.
+- $\sin^2\theta$ means $(\sin\theta)^2$, not $\sin(\theta^2)$.
 
 </div>
 
 #### Quick self-check
 
-1. Convert 240° to radians, and find sin 240°.
+1. Convert $240^\circ$ to radians, and find $\sin 240^\circ$.
 
 <details><summary>Show answer</summary>
 
-240 · π/180 = **4π/3**. That is π + π/3, in quadrant III, where sin is negative. sin 240° = −sin 60° = **−√3/2**.
+**Step 1 — Convert.** $240 \cdot \frac{\pi}{180} = \mathbf{\tfrac{4\pi}{3}}$.
+
+**Step 2 — Locate.** $\frac{4\pi}{3} = \pi + \frac{\pi}{3}$, in quadrant III, where $\sin$ is negative.
+
+**Step 3 — Value.** $\sin 240^\circ = -\sin 60^\circ = \mathbf{-\tfrac{\sqrt{3}}{2}}$.
 
 </details>
 
-2. cos(2π/3)?
+2. $\cos\left(\frac{2\pi}{3}\right)$?
 
 <details><summary>Show answer</summary>
 
-2π/3 = π − π/3, in quadrant II, where cos is negative. cos(2π/3) = −cos(π/3) = **−1/2**.
+$\frac{2\pi}{3} = \pi - \frac{\pi}{3}$, in quadrant II, where $\cos$ is negative. So $\cos\frac{2\pi}{3} = -\cos\frac{\pi}{3} = \mathbf{-\tfrac{1}{2}}$.
 
 </details>
 
-3. tan θ = 1 and θ is in quadrant III (between π and 3π/2). Find θ and sin θ.
+3. $\tan\theta = 1$ and $\theta$ is in quadrant III (between $\pi$ and $\frac{3\pi}{2}$). Find $\theta$ and $\sin\theta$.
 
 <details><summary>Show answer</summary>
 
-The reference angle is π/4, so θ = π + π/4 = **5π/4**. sin is negative in quadrant III, so sin θ = **−√2/2**.
+**Step 1 — Reference angle.** $\tan = 1$ at $\frac{\pi}{4}$.
+
+**Step 2 — Move to quadrant III.** $\theta = \pi + \frac{\pi}{4} = \mathbf{\tfrac{5\pi}{4}}$.
+
+**Step 3 — Sign.** $\sin$ is negative in quadrant III, so $\sin\theta = \mathbf{-\tfrac{\sqrt{2}}{2}}$.
 
 </details>
 
@@ -484,7 +665,7 @@ The reference angle is π/4, so θ = π + π/4 = **5π/4**. sin is negative in q
 
 1. Write the derivative table, the integral table and the exact-value trig table from memory, then check them against this lesson.
 1. Redo every worked example on paper without looking, then do the quick self-checks again.
-1. Make up two "unknowns are sin α, cos β, tan γ" systems with nice answers (values like 0, 1/2, 1, −1), swap them with a friend or solve them a day later.
+1. Make up two "unknowns are $\sin\alpha$, $\cos\beta$, $\tan\gamma$" systems with nice answers (values like $0$, $\frac{1}{2}$, $1$, $-1$), swap them with a friend or solve them a day later.
 1. Practise: take the [Calculus & trig quiz](#/quiz/Calculus%20%26%20trig) under a timer.
 
 </div>

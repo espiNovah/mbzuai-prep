@@ -19,77 +19,125 @@ This section contains a general overview of topics that you will learn in this l
 
 #### In 30 seconds
 
-A vector is a list of numbers, such as an arrow from the origin. The dot product measures how much two vectors point the same way. From it you get lengths, angles, and projections (the "shadow" of one vector on another). Orthonormal matrices are rotations and reflections: they never stretch anything.
+Think of a vector as an arrow: $(3, 1)$ means "go 3 right, 1 up". The **dot product** asks one question: how much do two arrows point the same way? Positive means roughly the same way, zero means at right angles, negative means roughly opposite. From that one number you get lengths, angles and **projections** (the "shadow" one arrow casts on another). Orthonormal matrices are pure rotations or mirror flips: they turn things but never stretch them.
+
+Symbols: $\lVert v \rVert$ (read "norm of $v$") is the **length** of $v$. $\theta$ is the angle between two arrows. $Q^{\top}$ ("$Q$ transpose") is $Q$ with its rows turned into columns. $I$ is the identity matrix (1s on the diagonal, 0s elsewhere); it leaves every vector unchanged.
 
 #### Rules and formulas
 
+**Dot product**
+
+$$
+u \cdot v = u_1v_1 + u_2v_2 + \dots + u_nv_n
+$$
+
+*In words: pair up the entries, multiply each pair, add the results.*
+
+**Length (norm)**
+
+$$
+\lVert u \rVert = \sqrt{u \cdot u} = \sqrt{u_1^2 + u_2^2 + \dots + u_n^2}
+$$
+
+*In words: Pythagoras. Square each entry, add them, take the square root.*
+
+**Angle**
+
+$$
+\cos\theta = \frac{u \cdot v}{\lVert u \rVert \, \lVert v \rVert}
+$$
+
+*In words: the angle depends on how much the vectors overlap, divided by their lengths.*
+
+**Projection of $u$ onto $v$**
+
+$$
+\text{scalar: } \frac{u \cdot v}{\lVert v \rVert} \qquad\qquad \text{vector: } \frac{u \cdot v}{v \cdot v}\, v
+$$
+
+*In words: the scalar projection is the signed length of $u$'s shadow on $v$ (a number). The vector projection is that shadow as an arrow pointing along $v$.*
+
 | Idea | Formula |
 | --- | --- |
-| Dot product | u · v = u₁v₁ + u₂v₂ + … + uₙvₙ |
-| Length (norm) | ‖u‖ = √(u · u) |
-| Angle | cos θ = (u · v) / (‖u‖ ‖v‖) |
-| Orthogonal (perpendicular) | u · v = 0 |
-| Scalar projection of u onto v | (u · v) / ‖v‖ (a number: signed length of the shadow) |
-| Vector projection of u onto v | ((u · v) / (v · v)) · v (a vector along v) |
-| Unit vector | v / ‖v‖ |
-| Orthonormal matrix Q | columns are unit length and mutually orthogonal: QᵀQ = I |
-| Consequences | Q⁻¹ = Qᵀ, ‖Qx‖ = ‖x‖, det Q = ±1 |
+| Orthogonal (perpendicular) | $u \cdot v = 0$ |
+| Unit vector (length 1, same direction) | $v / \lVert v \rVert$ |
+| Orthonormal matrix $Q$ | columns have length 1 and are mutually perpendicular: $Q^{\top}Q = I$ |
+| Consequences | $Q^{-1} = Q^{\top}$, $\lVert Qx \rVert = \lVert x \rVert$, $\det Q = \pm 1$ |
 
-- u · v > 0 means the angle is acute, = 0 means 90°, < 0 means obtuse.
-- Projecting onto v gives the same answer for v and any multiple of v.
+- $u \cdot v > 0$ means the angle is acute, $= 0$ means $90^\circ$, $< 0$ means obtuse.
+- Projecting onto $v$ gives the same answer for $v$ and any multiple of $v$.
 
 #### Worked example
 
-**Angle and projection.** Let u = (1, 2) and v = (3, 1).
+**Angle and projection.** Let $u = (1, 2)$ and $v = (3, 1)$.
 
-1. u · v = 1·3 + 2·1 = 5.
-2. ‖u‖ = √(1 + 4) = √5. ‖v‖ = √(9 + 1) = √10.
-3. cos θ = 5 / (√5 · √10) = 5 / √50 = 5 / (5√2) = 1/√2, so θ = 45°.
-4. Scalar projection of u onto v = 5 / √10 = √10 / 2 ≈ 1.58.
-5. Vector projection of u onto v = (5 / 10) · (3, 1) = (1.5, 0.5).
-6. Check: u − (1.5, 0.5) = (−0.5, 1.5), and (−0.5, 1.5) · (3, 1) = −1.5 + 1.5 = 0. The leftover part is perpendicular to v, as it should be.
+**Step 1 — Dot product.** $u \cdot v = 1 \cdot 3 + 2 \cdot 1 = 3 + 2 = 5$.
 
-**Orthonormal check.** Q = (1/√2) · [[1, −1], [1, 1]].
+**Step 2 — Lengths.** $\lVert u \rVert = \sqrt{1^2 + 2^2} = \sqrt{1 + 4} = \sqrt5$ and $\lVert v \rVert = \sqrt{3^2 + 1^2} = \sqrt{9 + 1} = \sqrt{10}$.
 
-1. Column 1 = (1/√2)(1, 1), length √(1/2 + 1/2) = 1. Column 2 = (1/√2)(−1, 1), length 1.
-2. Column 1 · column 2 = (1/2)(−1 + 1) = 0.
-3. So QᵀQ = I and Q⁻¹ = Qᵀ = (1/√2) · [[1, 1], [−1, 1]]. (Q is a 45° rotation.)
+**Step 3 — Angle.**
+
+$$
+\cos\theta = \frac{5}{\sqrt5 \cdot \sqrt{10}} = \frac{5}{\sqrt{50}} = \frac{5}{5\sqrt2} = \frac{1}{\sqrt2} \quad\Rightarrow\quad \theta = 45^\circ
+$$
+
+**Step 4 — Scalar projection** (divide by the length of $v$): $\dfrac{5}{\sqrt{10}} = \dfrac{\sqrt{10}}{2} \approx 1.58$.
+
+**Step 5 — Vector projection** (divide by $v \cdot v = 10$, then multiply by $v$): $\dfrac{5}{10}(3, 1) = (1.5,\ 0.5)$.
+
+**Step 6 — Check.** The leftover part is $u - (1.5, 0.5) = (-0.5,\ 1.5)$, and $(-0.5, 1.5) \cdot (3, 1) = -1.5 + 1.5 = 0$. *Why check this:* the leftover part of $u$ must be perpendicular to $v$, so a dot product of 0 confirms the projection.
+
+**Orthonormal check.**
+
+$$
+Q = \frac{1}{\sqrt2}\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
+$$
+
+**Step 1 — Column lengths.** Column 1 is $\tfrac{1}{\sqrt2}(1, 1)$, length $\sqrt{\tfrac12 + \tfrac12} = 1$. Column 2 is $\tfrac{1}{\sqrt2}(-1, 1)$, length 1 as well.
+
+**Step 2 — Columns perpendicular?** Column 1 $\cdot$ column 2 $= \tfrac12(-1 + 1) = 0$. Yes.
+
+**Step 3 — Conclude.** So $Q^{\top}Q = I$, and the inverse is just the transpose (Q is a $45^\circ$ rotation):
+
+$$
+Q^{-1} = Q^{\top} = \frac{1}{\sqrt2}\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}
+$$
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- Vector projection divides by **v · v = ‖v‖²**, not ‖v‖. Scalar projection divides by ‖v‖. Options usually include both.
-- "Projection of u onto v" uses v in the denominator, not u. Swapping them is a classic distractor.
-- Orthogonal means u · v = 0. Check it in your head before anything else.
-- An orthogonal matrix needs unit-length columns too. [[1, 1], [−1, 1]] has orthogonal columns but is not orthogonal (QᵀQ = 2I).
-- For an orthogonal Q, never compute the inverse by hand: just transpose.
+- Vector projection divides by **$v \cdot v = \lVert v \rVert^2$**, not $\lVert v \rVert$. Scalar projection divides by $\lVert v \rVert$. Options usually include both.
+- "Projection of $u$ onto $v$" uses $v$ in the denominator, not $u$. Swapping them is a classic distractor.
+- Orthogonal means $u \cdot v = 0$. Check it in your head before anything else.
+- An orthogonal matrix needs unit-length columns too. $\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}$ has perpendicular columns but is not orthogonal ($Q^{\top}Q = 2I$).
+- For an orthogonal $Q$, never compute the inverse by hand: just transpose.
 
 </div>
 
 #### Quick self-check
 
-1. Are (2, −1, 3) and (1, 5, 1) orthogonal?
+1. Are $(2, -1, 3)$ and $(1, 5, 1)$ orthogonal?
 
 <details><summary>Show answer</summary>
 
-Yes. (2)(1) + (−1)(5) + (3)(1) = 2 − 5 + 3 = 0.
+Yes. **Step 1 — Dot product:** $(2)(1) + (-1)(5) + (3)(1) = 2 - 5 + 3 = 0$. **Step 2:** a dot product of 0 means perpendicular.
 
 </details>
 
-2. Find the vector projection of u = (3, 4) onto v = (1, 1).
+2. Find the vector projection of $u = (3, 4)$ onto $v = (1, 1)$.
 
 <details><summary>Show answer</summary>
 
-u · v = 7, v · v = 2. Projection = (7/2)(1, 1) = (3.5, 3.5).
+**Step 1:** $u \cdot v = 3 + 4 = 7$. **Step 2:** $v \cdot v = 1 + 1 = 2$. **Step 3:** projection $= \tfrac72(1, 1) = (3.5,\ 3.5)$.
 
 </details>
 
-3. Q is orthogonal and ‖x‖ = 5. What is ‖Qx‖?
+3. $Q$ is orthogonal and $\lVert x \rVert = 5$. What is $\lVert Qx \rVert$?
 
 <details><summary>Show answer</summary>
 
-5. Orthogonal matrices preserve lengths: ‖Qx‖² = xᵀQᵀQx = xᵀx = 25.
+$\lVert Qx \rVert = 5$. Orthogonal matrices only rotate or reflect, so lengths do not change: $\lVert Qx \rVert^2 = x^{\top}Q^{\top}Qx = x^{\top}x = 25$.
 
 </details>
 
@@ -97,65 +145,92 @@ u · v = 7, v · v = 2. Projection = (7/2)(1, 1) = (3.5, 3.5).
 
 #### In 30 seconds
 
-Most "which product is defined?" questions are answered by the shapes alone. Entry (i, j) of AB is the dot product of row i of A with column j of B. Order matters: AB and BA are usually different, and one may not even exist.
+A matrix is a grid of numbers; "$m \times n$" means $m$ rows and $n$ columns. Most "which product is defined?" questions are answered by the shapes alone, like checking that two puzzle pieces fit. Each entry of $AB$ is one dot product: a row of $A$ against a column of $B$. Order matters: $AB$ and $BA$ are usually different, and one may not even exist.
+
+Symbols: $A^{\top}$ (transpose) flips $A$ over its diagonal, so row 1 becomes column 1. $A^{-1}$ (inverse) is the matrix that undoes $A$: $AA^{-1} = I$. $(AB)_{ij}$ means the entry in row $i$, column $j$ of $AB$.
 
 #### Rules and formulas
 
+$$
+(m \times \underline{n})\,(\underline{n} \times p) = (m \times p)
+$$
+
+*In words: the inner sizes must match; the outer sizes give the shape of the answer.*
+
+$$
+(AB)_{ij} = (\text{row } i \text{ of } A) \cdot (\text{column } j \text{ of } B)
+$$
+
+*In words: to fill one box of the answer, walk along a row of $A$ and down a column of $B$, multiplying and adding.*
+
 | Rule | Detail |
 | --- | --- |
-| Shapes | (m×n)(n×p) = (m×p). Inner sizes must match |
-| Entry | (AB)ᵢⱼ = row i of A · column j of B |
-| Not commutative | AB ≠ BA in general |
-| Transpose | (Aᵀ)ᵢⱼ = Aⱼᵢ, and (AB)ᵀ = BᵀAᵀ |
-| Inverse of a product | (AB)⁻¹ = B⁻¹A⁻¹ |
-| Vectors (n×1) | uᵀv is 1×1 (a number), uvᵀ is n×n (rank 1) |
-| Identity | AI = IA = A |
+| Not commutative | $AB \neq BA$ in general |
+| Transpose | $(A^{\top})_{ij} = A_{ji}$, and $(AB)^{\top} = B^{\top}A^{\top}$ |
+| Inverse of a product | $(AB)^{-1} = B^{-1}A^{-1}$ |
+| Vectors ($n \times 1$) | $u^{\top}v$ is $1 \times 1$ (a number), $uv^{\top}$ is $n \times n$ (rank 1) |
+| Identity | $AI = IA = A$ |
 
 #### Worked example
 
-A = [[1, 2, 0], [0, 1, 3]] (2×3) and B = [[1, 0], [2, 1], [0, 4]] (3×2).
+$$
+A = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{bmatrix} \ (2 \times 3), \qquad B = \begin{bmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 4 \end{bmatrix} \ (3 \times 2)
+$$
 
-1. Shapes: (2×3)(3×2) = 2×2, so AB exists. BA is (3×2)(2×3) = 3×3.
-2. (AB)₁₁ = row 1 · col 1 = 1·1 + 2·2 + 0·0 = 5.
-3. (AB)₁₂ = row 1 · col 2 = 1·0 + 2·1 + 0·4 = 2.
-4. (AB)₂₁ = row 2 · col 1 = 0·1 + 1·2 + 3·0 = 2.
-5. (AB)₂₂ = row 2 · col 2 = 0·0 + 1·1 + 3·4 = 13.
-6. AB = [[5, 2], [2, 13]].
+**Step 1 — Shapes.** $(2 \times 3)(3 \times 2) = 2 \times 2$, so $AB$ exists. $BA$ is $(3 \times 2)(2 \times 3) = 3 \times 3$.
+
+**Step 2 — Entry (1, 1):** row 1 of $A$ $\cdot$ column 1 of $B$ $= 1 \cdot 1 + 2 \cdot 2 + 0 \cdot 0 = 5$.
+
+**Step 3 — Entry (1, 2):** row 1 $\cdot$ column 2 $= 1 \cdot 0 + 2 \cdot 1 + 0 \cdot 4 = 2$.
+
+**Step 4 — Entry (2, 1):** row 2 $\cdot$ column 1 $= 0 \cdot 1 + 1 \cdot 2 + 3 \cdot 0 = 2$.
+
+**Step 5 — Entry (2, 2):** row 2 $\cdot$ column 2 $= 0 \cdot 0 + 1 \cdot 1 + 3 \cdot 4 = 13$.
+
+**Step 6 — Assemble.**
+
+$$
+AB = \begin{bmatrix} 5 & 2 \\ 2 & 13 \end{bmatrix}
+$$
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
 - Check shapes first. If an option has the wrong shape, eliminate it without computing.
-- (AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹: the order reverses. "AᵀBᵀ" is the trap.
+- $(AB)^{\top} = B^{\top}A^{\top}$ and $(AB)^{-1} = B^{-1}A^{-1}$: the order reverses (like taking off socks and shoes). "$A^{\top}B^{\top}$" is the trap.
 - If the question asks for one entry, compute only that row-times-column.
-- AᵀA is always square and symmetric, whatever the shape of A.
+- $A^{\top}A$ is always square and symmetric, whatever the shape of $A$.
 
 </div>
 
 #### Quick self-check
 
-1. A is 3×2 and B is 3×4. What is the shape of AᵀB?
+1. $A$ is $3 \times 2$ and $B$ is $3 \times 4$. What is the shape of $A^{\top}B$?
 
 <details><summary>Show answer</summary>
 
-Aᵀ is 2×3, so (2×3)(3×4) = 2×4.
+**Step 1:** $A^{\top}$ is $2 \times 3$. **Step 2:** $(2 \times 3)(3 \times 4)$: inner 3s match, so the answer is $2 \times 4$.
 
 </details>
 
-2. Simplify (ABC)ᵀ.
+2. Simplify $(ABC)^{\top}$.
 
 <details><summary>Show answer</summary>
 
-CᵀBᵀAᵀ. Reverse the order and transpose each factor.
+$C^{\top}B^{\top}A^{\top}$. Reverse the order and transpose each factor.
 
 </details>
 
-3. u = (1, 2) and v = (3, 4) as column vectors. What are uᵀv and uvᵀ?
+3. $u = (1, 2)$ and $v = (3, 4)$ as column vectors. What are $u^{\top}v$ and $uv^{\top}$?
 
 <details><summary>Show answer</summary>
 
-uᵀv = 1·3 + 2·4 = 11 (a number). uvᵀ = [[3, 4], [6, 8]] (a 2×2 matrix).
+$u^{\top}v = 1 \cdot 3 + 2 \cdot 4 = 11$ (a number). For $uv^{\top}$, row $i$ is $u_i$ times $(3, 4)$:
+
+$$
+uv^{\top} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\begin{bmatrix} 3 & 4 \end{bmatrix} = \begin{bmatrix} 3 & 4 \\ 6 & 8 \end{bmatrix}
+$$
 
 </details>
 
@@ -163,78 +238,104 @@ uᵀv = 1·3 + 2·4 = 11 (a number). uvᵀ = [[3, 4], [6, 8]] (a 2×2 matrix).
 
 #### In 30 seconds
 
-The determinant is one number that tells you how a matrix scales area (2D) or volume (3D). If det = 0, the matrix squashes space flat, so it has no inverse. A negative determinant means orientation is flipped (a mirror image).
+Picture a unit square being pushed through the matrix. The **determinant** ($\det$) is one number that says how much its area (or volume, in 3D) gets multiplied. $\det = 3$: areas triple. $\det = 0$: space is squashed flat, information is lost, so the matrix has no inverse. A negative determinant means the picture is also flipped, like a mirror image.
 
 #### Rules and formulas
 
+**2×2**
+
+$$
+\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc
+$$
+
+*In words: main diagonal product minus the other diagonal product.*
+
+**3×3 (cofactor expansion along row 1)**
+
+$$
+\det A = a_{11}\begin{vmatrix} a_{22} & a_{23} \\ a_{32} & a_{33} \end{vmatrix} - a_{12}\begin{vmatrix} a_{21} & a_{23} \\ a_{31} & a_{33} \end{vmatrix} + a_{13}\begin{vmatrix} a_{21} & a_{22} \\ a_{31} & a_{32} \end{vmatrix}
+$$
+
+*In words: for each entry of row 1, cover its row and column, take the 2×2 determinant of what is left, multiply by the entry, and use the signs $+,\ -,\ +$.*
+
+The signs follow a checkerboard: $\begin{bmatrix} + & - & + \\ - & + & - \\ + & - & + \end{bmatrix}$
+
 | Rule | Detail |
 | --- | --- |
-| 2×2 | det [[a, b], [c, d]] = ad − bc |
-| 3×3 cofactor expansion (row 1) | a₁₁(a₂₂a₃₃ − a₂₃a₃₂) − a₁₂(a₂₁a₃₃ − a₂₃a₃₁) + a₁₃(a₂₁a₃₂ − a₂₂a₃₁) |
-| Sign pattern | [[+, −, +], [−, +, −], [+, −, +]] |
-| Triangular or diagonal | det = product of the diagonal |
-| Product | det(AB) = det A · det B |
-| Transpose, inverse | det(Aᵀ) = det A, det(A⁻¹) = 1 / det A |
-| Scaling | det(cA) = cⁿ · det A for an n×n matrix |
+| Triangular or diagonal | $\det$ = product of the diagonal |
+| Product | $\det(AB) = \det A \cdot \det B$ |
+| Transpose, inverse | $\det(A^{\top}) = \det A$, $\det(A^{-1}) = 1/\det A$ |
+| Scaling | $\det(cA) = c^n \det A$ for an $n \times n$ matrix (each of the $n$ rows gets a factor $c$) |
 | Row swap | flips the sign |
-| Add a multiple of one row to another | det unchanged |
-| Multiply one row by c | det multiplied by c |
-| Zero row, or two equal / proportional rows | det = 0 |
+| Add a multiple of one row to another | $\det$ unchanged |
+| Multiply one row by $c$ | $\det$ multiplied by $c$ |
+| Zero row, or two equal / proportional rows | $\det = 0$ |
 
 #### Worked example
 
-**3×3 by cofactor expansion.** A = [[2, 1, 3], [0, 4, 1], [1, 2, 1]].
+**3×3 by cofactor expansion.**
 
-1. Expand along row 1 with signs +, −, +.
-2. First term: +2 · det [[4, 1], [2, 1]] = 2 · (4·1 − 1·2) = 2 · 2 = 4.
-3. Second term: −1 · det [[0, 1], [1, 1]] = −1 · (0·1 − 1·1) = −1 · (−1) = 1.
-4. Third term: +3 · det [[0, 4], [1, 2]] = 3 · (0·2 − 4·1) = 3 · (−4) = −12.
-5. det A = 4 + 1 − 12 = −7.
+$$
+A = \begin{bmatrix} 2 & 1 & 3 \\ 0 & 4 & 1 \\ 1 & 2 & 1 \end{bmatrix}
+$$
 
-Tip: expanding along column 1 is just as valid, and it has a zero: 2·(4 − 2) − 0 + 1·(1·1 − 3·4) = 4 − 11 = −7. Same answer.
+**Step 1 — Plan.** Expand along row 1 (entries 2, 1, 3) with signs $+,\ -,\ +$.
 
-**Properties.** A is 3×3 with det A = 2.
+**Step 2 — First term.** Cover row 1 and column 1: $+2 \cdot \begin{vmatrix} 4 & 1 \\ 2 & 1 \end{vmatrix} = 2 \cdot (4 \cdot 1 - 1 \cdot 2) = 2 \cdot 2 = 4$.
 
-1. det(2A) = 2³ · 2 = 16 (not 4).
-2. det(A⁻¹) = 1/2.
-3. det(AᵀA) = 2 · 2 = 4.
-4. Swap two rows of A: det becomes −2.
+**Step 3 — Second term (minus sign!).** Cover row 1 and column 2: $-1 \cdot \begin{vmatrix} 0 & 1 \\ 1 & 1 \end{vmatrix} = -1 \cdot (0 \cdot 1 - 1 \cdot 1) = -1 \cdot (-1) = 1$.
+
+**Step 4 — Third term.** Cover row 1 and column 3: $+3 \cdot \begin{vmatrix} 0 & 4 \\ 1 & 2 \end{vmatrix} = 3 \cdot (0 \cdot 2 - 4 \cdot 1) = 3 \cdot (-4) = -12$.
+
+**Step 5 — Add.** $\det A = 4 + 1 - 12 = -7$.
+
+Tip: expanding along column 1 is just as valid, and it has a zero: $2 \cdot (4 - 2) - 0 + 1 \cdot (1 \cdot 1 - 3 \cdot 4) = 4 - 11 = -7$. Same answer.
+
+**Properties.** $A$ is 3×3 with $\det A = 2$.
+
+**Step 1:** $\det(2A) = 2^3 \cdot 2 = 16$ (not 4). *Why:* all 3 rows are doubled, so the factor is $2 \cdot 2 \cdot 2$.
+
+**Step 2:** $\det(A^{-1}) = \tfrac12$.
+
+**Step 3:** $\det(A^{\top}A) = 2 \cdot 2 = 4$.
+
+**Step 4:** swap two rows of $A$: $\det$ becomes $-2$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- **det(cA) = cⁿ det A.** The most common trap. For 3×3, det(2A) = 8 det A.
-- det(A + B) ≠ det A + det B. There is no rule for sums.
+- **$\det(cA) = c^n \det A$.** The most common trap. For 3×3, $\det(2A) = 8 \det A$.
+- $\det(A + B) \neq \det A + \det B$. There is no rule for sums.
 - Forgetting the minus sign on the middle cofactor is the most common 3×3 error. Distractors often equal the answer with that sign flipped.
 - Expand along the row or column with the most zeros.
-- Spot proportional rows or columns first: if you see one, det = 0 and you are done.
+- Spot proportional rows or columns first: if you see one, $\det = 0$ and you are done.
 
 </div>
 
 #### Quick self-check
 
-1. det [[2, 5, 7], [0, 3, 1], [0, 0, −1]] = ?
+1. $\det\begin{bmatrix} 2 & 5 & 7 \\ 0 & 3 & 1 \\ 0 & 0 & -1 \end{bmatrix} = ?$
 
 <details><summary>Show answer</summary>
 
-Upper triangular, so multiply the diagonal: 2 · 3 · (−1) = −6.
+Everything below the diagonal is 0 (upper triangular), so multiply the diagonal: $2 \cdot 3 \cdot (-1) = -6$.
 
 </details>
 
-2. A is 2×2 with det A = 4. Find det(3A).
+2. $A$ is 2×2 with $\det A = 4$. Find $\det(3A)$.
 
 <details><summary>Show answer</summary>
 
-3² · 4 = 36.
+$n = 2$, so $\det(3A) = 3^2 \cdot 4 = 9 \cdot 4 = 36$.
 
 </details>
 
-3. A and B are 3×3 with det A = 2 and det B = 5. Find det(AᵀB⁻¹).
+3. $A$ and $B$ are 3×3 with $\det A = 2$ and $\det B = 5$. Find $\det(A^{\top}B^{-1})$.
 
 <details><summary>Show answer</summary>
 
-det(Aᵀ) · det(B⁻¹) = 2 · (1/5) = 2/5.
+**Step 1 — Split the product:** $\det(A^{\top}) \cdot \det(B^{-1})$. **Step 2 — Use the rules:** $2 \cdot \tfrac15 = \tfrac25$.
 
 </details>
 
@@ -242,80 +343,112 @@ det(Aᵀ) · det(B⁻¹) = 2 · (1/5) = 2/5.
 
 #### In 30 seconds
 
-A linear system Ax = b is solved by Gaussian elimination: use row operations to make zeros below each pivot, then back-substitute. Going further to reduced row echelon form (RREF) gives each unknown directly. A system has exactly 0, 1 or infinitely many solutions, and the final rows tell you which.
+A linear system $Ax = b$ is just several equations at once, written as a matrix ($A$ holds the coefficients, $x$ the unknowns, $b$ the right-hand sides). **Gaussian elimination** is the school method of "subtract equations to cancel a variable", done tidily: make zeros below each **pivot** (the first non-zero number in a row), then solve from the bottom up (back-substitution). Going further to reduced row echelon form (RREF) gives each unknown directly. A system always has 0, 1 or infinitely many solutions, and the final rows tell you which.
 
 #### Rules and formulas
 
 | Allowed row operation | Effect |
 | --- | --- |
 | Swap two rows | Same solutions |
-| Multiply a row by c ≠ 0 | Same solutions |
+| Multiply a row by $c \neq 0$ | Same solutions |
 | Add a multiple of one row to another | Same solutions |
 
 | What you see after elimination | Number of solutions |
 | --- | --- |
-| A row [0 0 … 0 \| c] with c ≠ 0 | 0 (inconsistent) |
-| A pivot in every column of A, no bad row | exactly 1 |
-| Fewer pivots than unknowns, no bad row | ∞ (free variables = unknowns − pivots) |
+| A row $[\,0 \ 0 \ \cdots \ 0 \mid c\,]$ with $c \neq 0$ (it says $0 = c$) | 0 (inconsistent) |
+| A pivot in every column of $A$, no bad row | exactly 1 |
+| Fewer pivots than unknowns, no bad row | $\infty$ (free variables = unknowns − pivots) |
 
-- Square A: unique solution ⇔ det A ≠ 0 ⇔ A is invertible.
-- 2×2 inverse: [[a, b], [c, d]]⁻¹ = (1 / (ad − bc)) · [[d, −b], [−c, a]]. Swap the diagonal, negate the off-diagonal, divide by det.
+- Square $A$: unique solution $\iff \det A \neq 0 \iff A$ is invertible.
 - RREF: each pivot is 1, and it is the only non-zero entry in its column.
+
+**2×2 inverse**
+
+$$
+\begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}
+$$
+
+*In words: swap the two diagonal entries, flip the signs of the other two, divide everything by the determinant.*
 
 #### Worked example
 
-**Gaussian elimination.** Solve x + 2y + z = 8, 2x + y − z = 1, x − y + 2z = 5.
+**Gaussian elimination.** Solve $x + 2y + z = 8$, $\ 2x + y - z = 1$, $\ x - y + 2z = 5$.
 
-1. Augmented matrix: [[1, 2, 1 | 8], [2, 1, −1 | 1], [1, −1, 2 | 5]].
-2. R2 ← R2 − 2R1: [0, −3, −3 | −15].
-3. R3 ← R3 − R1: [0, −3, 1 | −3].
-4. R2 ← R2 ÷ (−3): [0, 1, 1 | 5].
-5. R3 ← R3 + 3R2: [0, 0, 4 | 12], so z = 3.
-6. From R2: y + z = 5, so y = 2.
-7. From R1: x + 2(2) + 3 = 8, so x = 1.
-8. Check in equation 3: 1 − 2 + 6 = 5. Correct. Solution (1, 2, 3).
+**Step 1 — Write the augmented matrix** (coefficients, then a bar, then the right-hand sides):
 
-**2×2 inverse.** A = [[3, 1], [5, 2]].
+$$
+\left[\begin{array}{ccc|c} 1 & 2 & 1 & 8 \\ 2 & 1 & -1 & 1 \\ 1 & -1 & 2 & 5 \end{array}\right]
+$$
 
-1. det A = 3·2 − 1·5 = 1.
-2. A⁻¹ = (1/1) · [[2, −1], [−5, 3]] = [[2, −1], [−5, 3]].
-3. Check: A · A⁻¹ = [[6 − 5, −3 + 3], [10 − 10, −5 + 6]] = [[1, 0], [0, 1]].
+**Step 2 — Clear $x$ from row 2.** $R_2 \leftarrow R_2 - 2R_1$: $[\,0,\ -3,\ -3 \mid -15\,]$.
+
+**Step 3 — Clear $x$ from row 3.** $R_3 \leftarrow R_3 - R_1$: $[\,0,\ -3,\ 1 \mid -3\,]$.
+
+**Step 4 — Tidy row 2.** $R_2 \leftarrow R_2 \div (-3)$: $[\,0,\ 1,\ 1 \mid 5\,]$.
+
+**Step 5 — Clear $y$ from row 3.** $R_3 \leftarrow R_3 + 3R_2$: $[\,0,\ 0,\ 4 \mid 12\,]$, so $4z = 12$ and $z = 3$.
+
+**Step 6 — Back-substitute into row 2.** $y + z = 5$, so $y = 5 - 3 = 2$.
+
+**Step 7 — Back-substitute into row 1.** $x + 2(2) + 3 = 8$, so $x = 8 - 7 = 1$.
+
+**Step 8 — Check in equation 3.** $1 - 2 + 6 = 5$. Correct. Solution $(1, 2, 3)$.
+
+**2×2 inverse.** $A = \begin{bmatrix} 3 & 1 \\ 5 & 2 \end{bmatrix}$.
+
+**Step 1 — Determinant.** $\det A = 3 \cdot 2 - 1 \cdot 5 = 6 - 5 = 1$.
+
+**Step 2 — Swap, negate, divide.**
+
+$$
+A^{-1} = \frac11\begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix}
+$$
+
+**Step 3 — Check** that $AA^{-1} = I$:
+
+$$
+AA^{-1} = \begin{bmatrix} 6 - 5 & -3 + 3 \\ 10 - 10 & -5 + 6 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+$$
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
 - **Plug the options in.** Substituting the four options into the equations is often faster than elimination. One equation usually kills two or three options.
-- **Disguised systems.** If the unknowns are sin α, cos β or tan γ, set x = sin α, y = cos β and so on, solve the linear system, then read off the angles. Example: sin α + cos β = 3/2 and sin α − cos β = 1/2 give sin α = 1, cos β = 1/2, so α = 90°, β = 60°.
-- Two equations with proportional left sides: if the right sides are in the same ratio, ∞ solutions; otherwise, 0. Example: x + 2y = 3 and 2x + 4y = 6 has ∞; 2x + 4y = 7 has none.
-- In the 2×2 inverse, the diagonal is **swapped** and the off-diagonal is **negated**, not the other way round. Always check one entry of AA⁻¹.
-- A homogeneous system Ax = 0 always has x = 0, so it never has 0 solutions.
+- **Disguised systems.** If the unknowns are $\sin\alpha$, $\cos\beta$ or $\tan\gamma$, rename them $x = \sin\alpha$, $y = \cos\beta$ and so on, solve the ordinary linear system, then read off the angles. Example: $\sin\alpha + \cos\beta = \tfrac32$ and $\sin\alpha - \cos\beta = \tfrac12$. Adding gives $2\sin\alpha = 2$, so $\sin\alpha = 1$ and $\cos\beta = \tfrac12$, so $\alpha = 90^\circ$, $\beta = 60^\circ$.
+- Two equations with proportional left sides: if the right sides are in the same ratio, $\infty$ solutions; otherwise, 0. Example: $x + 2y = 3$ and $2x + 4y = 6$ has $\infty$; $2x + 4y = 7$ has none.
+- In the 2×2 inverse, the diagonal is **swapped** and the off-diagonal is **negated**, not the other way round. Always check one entry of $AA^{-1}$.
+- A homogeneous system $Ax = 0$ (all right sides zero) always has $x = 0$, so it never has 0 solutions.
 
 </div>
 
 #### Quick self-check
 
-1. How many solutions does x + y = 3, 2x + 2y = 7 have?
+1. How many solutions does $x + y = 3$, $2x + 2y = 7$ have?
 
 <details><summary>Show answer</summary>
 
-None. Doubling the first gives 2x + 2y = 6, which contradicts 7. Elimination leaves [0 0 | 1].
+None. **Step 1:** doubling the first equation gives $2x + 2y = 6$. **Step 2:** that contradicts $2x + 2y = 7$ (it would mean $6 = 7$). Elimination leaves the bad row $[\,0 \ 0 \mid 1\,]$.
 
 </details>
 
-2. Find the inverse of [[2, 1], [3, 2]].
+2. Find the inverse of $\begin{bmatrix} 2 & 1 \\ 3 & 2 \end{bmatrix}$.
 
 <details><summary>Show answer</summary>
 
-det = 4 − 3 = 1. Inverse = [[2, −1], [−3, 2]].
+**Step 1:** $\det = 2 \cdot 2 - 1 \cdot 3 = 4 - 3 = 1$. **Step 2 — swap, negate, divide by 1:**
+
+$$
+\begin{bmatrix} 2 & -1 \\ -3 & 2 \end{bmatrix}
+$$
 
 </details>
 
-3. For which k does x + ky = 1, 2x + 4y = 3 have exactly one solution?
+3. For which $k$ does $x + ky = 1$, $2x + 4y = 3$ have exactly one solution?
 
 <details><summary>Show answer</summary>
 
-det [[1, k], [2, 4]] = 4 − 2k ≠ 0, so k ≠ 2. (At k = 2 the system has no solution, because 2 · 1 ≠ 3.)
+**Step 1:** exactly one solution needs $\det \neq 0$: $\begin{vmatrix} 1 & k \\ 2 & 4 \end{vmatrix} = 4 - 2k$. **Step 2:** $4 - 2k \neq 0$, so $k \neq 2$. (At $k = 2$ the system has no solution, because $2 \cdot 1 \neq 3$.)
 
 </details>
 
@@ -323,43 +456,57 @@ det [[1, k], [2, 4]] = 4 − 2k ≠ 0, so k ≠ 2. (At k = 2 the system has no s
 
 #### In 30 seconds
 
-Rank counts the truly independent directions in a matrix. The column space is everything Ax can reach. The nullspace is every x that A sends to zero. Rank–Nullity says these trade off: each column is either a pivot (adds to rank) or a free variable (adds a nullspace direction).
+Imagine each column of a matrix as a direction you are allowed to travel. **Rank** counts how many of those directions are genuinely new (not just combinations of the others). The **column space** is every place you can reach, i.e. every possible $Ax$. The **nullspace** is every input $x$ that $A$ squashes to zero; its size is the **nullity**. Rank–Nullity says these trade off: each column is either a pivot (adds to rank) or a free variable (adds a nullspace direction).
 
 #### Rules and formulas
+
+$$
+\text{rank} + \text{nullity} = n \ (\text{number of columns})
+$$
+
+*In words: every column either brings a new direction (rank) or is "wasted" and lets some non-zero input go to zero (nullity).*
 
 | Term | Meaning |
 | --- | --- |
 | Rank | number of pivots after elimination = independent rows = independent columns |
-| Column space | span of the columns, all possible Ax. Its dimension is the rank |
-| Nullspace | all x with Ax = 0. Its dimension is the nullity |
-| **Rank–Nullity** | **rank + nullity = number of columns n** |
-| Rank bound | rank ≤ min(m, n) for an m×n matrix |
-| Square n×n | invertible ⇔ rank = n ⇔ nullity = 0 ⇔ det ≠ 0 |
-| Rank of a product | rank(AB) ≤ min(rank A, rank B) |
-| Outer product | uvᵀ with u, v ≠ 0 has rank 1 |
+| Column space | span of the columns (all their combinations), all possible $Ax$. Its dimension is the rank |
+| Nullspace | all $x$ with $Ax = 0$. Its dimension is the nullity |
+| Rank bound | $\text{rank} \le \min(m, n)$ for an $m \times n$ matrix |
+| Square $n \times n$ | invertible $\iff$ rank $= n$ $\iff$ nullity $= 0$ $\iff \det \neq 0$ |
+| Rank of a product | $\text{rank}(AB) \le \min(\text{rank } A, \text{rank } B)$ |
+| Outer product | $uv^{\top}$ with $u, v \neq 0$ has rank 1 |
 
-- Ax = b has a solution exactly when b is in the column space.
+- $Ax = b$ has a solution exactly when $b$ is in the column space.
 
 #### Worked example
 
-Find the rank and nullspace of A = [[1, 2, 1], [2, 5, 3], [3, 7, 4]].
+Find the rank and nullspace of
 
-1. R2 ← R2 − 2R1: [0, 1, 1].
-2. R3 ← R3 − 3R1: [0, 1, 1].
-3. R3 ← R3 − R2: [0, 0, 0].
-4. Two non-zero rows, so rank = 2. (Shortcut: row 3 = row 1 + row 2.)
-5. Rank–Nullity: nullity = 3 − 2 = 1.
-6. RREF: R1 ← R1 − 2R2 gives [1, 0, −1]. So x − z = 0 and y + z = 0.
-7. Let z = t. Then x = t, y = −t. Nullspace = all multiples of (1, −1, 1).
-8. Check: A(1, −1, 1) = (1 − 2 + 1, 2 − 5 + 3, 3 − 7 + 4) = (0, 0, 0).
+$$
+A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 5 & 3 \\ 3 & 7 & 4 \end{bmatrix}
+$$
+
+**Step 1 — Eliminate below the first pivot.** $R_2 \leftarrow R_2 - 2R_1$ gives $[0, 1, 1]$. $R_3 \leftarrow R_3 - 3R_1$ gives $[0, 1, 1]$.
+
+**Step 2 — Eliminate below the second pivot.** $R_3 \leftarrow R_3 - R_2$ gives $[0, 0, 0]$.
+
+**Step 3 — Count pivots.** Two non-zero rows, so rank $= 2$. (Shortcut: row 3 = row 1 + row 2, so only two rows are independent.)
+
+**Step 4 — Rank–Nullity.** nullity $= 3 - 2 = 1$, so the nullspace is a single line.
+
+**Step 5 — RREF.** $R_1 \leftarrow R_1 - 2R_2$ gives $[1, 0, -1]$. The rows now say $x - z = 0$ and $y + z = 0$.
+
+**Step 6 — Solve with a free variable.** $z$ has no pivot, so let $z = t$. Then $x = t$, $y = -t$. Nullspace = all multiples of $(1, -1, 1)$.
+
+**Step 7 — Check.** $A(1, -1, 1) = (1 - 2 + 1,\ 2 - 5 + 3,\ 3 - 7 + 4) = (0, 0, 0)$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- Nullity = **columns** − rank, not rows − rank. For a 5×7 matrix of rank 4, nullity is 7 − 4 = 3.
+- Nullity = **columns** − rank, not rows − rank. For a 5×7 matrix of rank 4, nullity is $7 - 4 = 3$.
 - Before eliminating, look for a row (or column) that is a multiple or sum of others. That alone often gives the rank.
-- For a square matrix, det ≠ 0 means full rank immediately.
+- For a square matrix, $\det \neq 0$ means full rank immediately.
 - Rank never exceeds the smaller dimension: a 3×5 matrix has rank at most 3.
 - Row operations change the column space but not the nullspace or the rank.
 
@@ -367,11 +514,11 @@ Find the rank and nullspace of A = [[1, 2, 1], [2, 5, 3], [3, 7, 4]].
 
 #### Quick self-check
 
-1. A is 4×6 with rank 3. What is the dimension of its nullspace?
+1. $A$ is 4×6 with rank 3. What is the dimension of its nullspace?
 
 <details><summary>Show answer</summary>
 
-6 − 3 = 3.
+Use columns: $6 - 3 = 3$.
 
 </details>
 
@@ -379,15 +526,15 @@ Find the rank and nullspace of A = [[1, 2, 1], [2, 5, 3], [3, 7, 4]].
 
 <details><summary>Show answer</summary>
 
-Yes. Rank = 5 − 0 = 5, which is full rank, so det ≠ 0.
+Yes. Rank $= 5 - 0 = 5$, which is full rank, so $\det \neq 0$.
 
 </details>
 
-3. What is the rank of uvᵀ for u = (1, 2, 3) and v = (4, 5)?
+3. What is the rank of $uv^{\top}$ for $u = (1, 2, 3)$ and $v = (4, 5)$?
 
 <details><summary>Show answer</summary>
 
-1. Every row is a multiple of vᵀ: the rows are 1·(4, 5), 2·(4, 5), 3·(4, 5).
+Rank 1. Every row is a multiple of $v^{\top}$: the rows are $1 \cdot (4, 5)$, $2 \cdot (4, 5)$, $3 \cdot (4, 5)$, so there is only one independent direction.
 
 </details>
 
@@ -395,79 +542,111 @@ Yes. Rank = 5 − 0 = 5, which is full rank, so det ≠ 0.
 
 #### In 30 seconds
 
-A matrix is a function that moves vectors. Its columns tell you exactly where the basis vectors land: column 1 is where (1, 0) goes, column 2 is where (0, 1) goes. Change of basis rewrites the same transformation in a different coordinate system, which can make it much simpler.
+A matrix is a machine that moves every vector: it can rotate, flip, stretch or shear the whole plane. You only need to know where two arrows land. Column 1 is where $(1, 0)$ goes, and column 2 is where $(0, 1)$ goes; everything else follows. **Change of basis** describes the same movement using different reference arrows (a new "grid"), which can make it much simpler.
 
 #### Rules and formulas
 
+**Rotation anticlockwise by $\theta$**
+
+$$
+R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}
+$$
+
+*In words: column 1 is where $(1, 0)$ lands after turning by $\theta$; column 2 is where $(0, 1)$ lands. The minus sign sits top-right.*
+
 | Transformation (2D) | Matrix |
 | --- | --- |
-| Rotate anticlockwise by θ | [[cos θ, −sin θ], [sin θ, cos θ]] |
-| Rotate by 90° | [[0, −1], [1, 0]], so (x, y) → (−y, x) |
-| Rotate by 180° | −I, so (x, y) → (−x, −y) |
-| Reflect in the x-axis | [[1, 0], [0, −1]] |
-| Reflect in the y-axis | [[−1, 0], [0, 1]] |
-| Reflect in the line y = x | [[0, 1], [1, 0]] |
-| Scale by a in x and b in y | [[a, 0], [0, b]] |
+| Rotate by $90^\circ$ | $\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$, so $(x, y) \to (-y, x)$ |
+| Rotate by $180^\circ$ | $-I$, so $(x, y) \to (-x, -y)$ |
+| Reflect in the $x$-axis | $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$ |
+| Reflect in the $y$-axis | $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$ |
+| Reflect in the line $y = x$ | $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$ |
+| Scale by $a$ in $x$ and $b$ in $y$ | $\begin{bmatrix} a & 0 \\ 0 & b \end{bmatrix}$ |
 
 | Fact | Detail |
 | --- | --- |
-| Columns | column j = image of the j-th basis vector eⱼ |
-| Area factor | \|det A\| (rotation: det = 1, reflection: det = −1) |
-| Composition | "do B then A" is the matrix AB (rightmost acts first) |
-| Coordinates | if B has the new basis vectors as columns, x = B·[x]_B and [x]_B = B⁻¹x |
-| Same map in the new basis | A' = B⁻¹AB |
+| Columns | column $j$ = image of the $j$-th basis vector $e_j$ |
+| Area factor | $\lvert \det A \rvert$ (rotation: $\det = 1$, reflection: $\det = -1$) |
+| Composition | "do $B$ then $A$" is the matrix $AB$ (rightmost acts first) |
+| Coordinates | if $B$ has the new basis vectors as columns, $x = B[x]_B$ and $[x]_B = B^{-1}x$ |
+
+**Same map in the new basis**
+
+$$
+A' = B^{-1}AB
+$$
+
+*In words: translate from new coordinates to old ($B$), apply the map ($A$), translate back ($B^{-1}$). Read right to left.*
 
 #### Worked example
 
-**Rotation.** Rotate (2, 1) by 90° anticlockwise.
+**Rotation.** Rotate $(2, 1)$ by $90^\circ$ anticlockwise.
 
-1. R(90°) = [[cos 90°, −sin 90°], [sin 90°, cos 90°]] = [[0, −1], [1, 0]].
-2. R(2, 1) = (0·2 − 1·1, 1·2 + 0·1) = (−1, 2).
-3. Check: (2, 1) · (−1, 2) = 0, and both have length √5. A 90° turn, as expected.
+**Step 1 — Build the matrix.** $\cos 90^\circ = 0$ and $\sin 90^\circ = 1$, so $R(90^\circ) = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$.
 
-**Change of basis.** A = [[3, 1], [0, 2]]. New basis b₁ = (1, 0), b₂ = (1, −1), so B = [[1, 1], [0, −1]].
+**Step 2 — Multiply.** $R\,(2, 1) = (0 \cdot 2 - 1 \cdot 1,\ 1 \cdot 2 + 0 \cdot 1) = (-1, 2)$.
 
-1. det B = −1, so B⁻¹ = (1/−1) · [[−1, −1], [0, 1]] = [[1, 1], [0, −1]].
-2. AB = [[3·1 + 1·0, 3·1 + 1·(−1)], [0·1 + 2·0, 0·1 + 2·(−1)]] = [[3, 2], [0, −2]].
-3. B⁻¹(AB) = [[1·3 + 1·0, 1·2 + 1·(−2)], [0·3 + (−1)·0, 0·2 + (−1)(−2)]] = [[3, 0], [0, 2]].
-4. In this basis the map just stretches b₁ by 3 and b₂ by 2. (These b's are eigenvectors of A; see the next sections.)
-5. Coordinates: the vector with new coordinates [2, 3] is x = 2(1, 0) + 3(1, −1) = (5, −3).
+**Step 3 — Check.** $(2, 1) \cdot (-1, 2) = 0$ (perpendicular), and both have length $\sqrt5$. A $90^\circ$ turn, as expected.
+
+**Change of basis.** $A = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$. New basis $b_1 = (1, 0)$, $b_2 = (1, -1)$, so $B = \begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix}$ (the new vectors as columns).
+
+**Step 1 — Invert $B$.** $\det B = 1 \cdot (-1) - 1 \cdot 0 = -1$, so
+
+$$
+B^{-1} = \frac{1}{-1}\begin{bmatrix} -1 & -1 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix}
+$$
+
+**Step 2 — Compute $AB$.**
+
+$$
+AB = \begin{bmatrix} 3 \cdot 1 + 1 \cdot 0 & 3 \cdot 1 + 1 \cdot (-1) \\ 0 \cdot 1 + 2 \cdot 0 & 0 \cdot 1 + 2 \cdot (-1) \end{bmatrix} = \begin{bmatrix} 3 & 2 \\ 0 & -2 \end{bmatrix}
+$$
+
+**Step 3 — Compute $B^{-1}(AB)$.**
+
+$$
+B^{-1}(AB) = \begin{bmatrix} 1 \cdot 3 + 1 \cdot 0 & 1 \cdot 2 + 1 \cdot (-2) \\ 0 \cdot 3 + (-1) \cdot 0 & 0 \cdot 2 + (-1)(-2) \end{bmatrix} = \begin{bmatrix} 3 & 0 \\ 0 & 2 \end{bmatrix}
+$$
+
+**Step 4 — Interpret.** In this basis the map just stretches $b_1$ by 3 and $b_2$ by 2. (These $b$'s are eigenvectors of $A$; see the next sections.)
+
+**Step 5 — Coordinates.** The vector with new coordinates $[2, 3]$ is $x = 2(1, 0) + 3(1, -1) = (2, 0) + (3, -3) = (5, -3)$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- The rotation matrix has −sin θ in the **top-right** for anticlockwise rotation. Clockwise by θ is the transpose.
-- To find the matrix of a described map, just ask "where do (1, 0) and (0, 1) go?" and write those as columns.
-- Rotations keep lengths and have det = 1. Reflections keep lengths and have det = −1. Use this to eliminate options.
-- In A' = B⁻¹AB, B holds the **new** basis vectors as columns. A' and A have the same trace, determinant and eigenvalues (they are "similar").
-- "Apply A then B" is BA, not AB.
+- The rotation matrix has $-\sin\theta$ in the **top-right** for anticlockwise rotation. Clockwise by $\theta$ is the transpose.
+- To find the matrix of a described map, just ask "where do $(1, 0)$ and $(0, 1)$ go?" and write those as columns.
+- Rotations keep lengths and have $\det = 1$. Reflections keep lengths and have $\det = -1$. Use this to eliminate options.
+- In $A' = B^{-1}AB$, $B$ holds the **new** basis vectors as columns. $A'$ and $A$ have the same trace, determinant and eigenvalues (they are "similar").
+- "Apply $A$ then $B$" is $BA$, not $AB$.
 
 </div>
 
 #### Quick self-check
 
-1. A linear map sends (1, 0) to (2, 1) and (0, 1) to (0, 3). What is its matrix, and its area scale factor?
+1. A linear map sends $(1, 0)$ to $(2, 1)$ and $(0, 1)$ to $(0, 3)$. What is its matrix, and its area scale factor?
 
 <details><summary>Show answer</summary>
 
-[[2, 0], [1, 3]] (images as columns). det = 6, so areas are multiplied by 6.
+**Step 1 — Images as columns:** $\begin{bmatrix} 2 & 0 \\ 1 & 3 \end{bmatrix}$. **Step 2 — Determinant:** $2 \cdot 3 - 0 \cdot 1 = 6$, so areas are multiplied by 6.
 
 </details>
 
-2. Where does rotation by 180° send (4, −1)?
+2. Where does rotation by $180^\circ$ send $(4, -1)$?
 
 <details><summary>Show answer</summary>
 
-R(180°) = [[−1, 0], [0, −1]], so (−4, 1).
+$R(180^\circ) = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix}$ flips both signs, so $(-4, 1)$.
 
 </details>
 
-3. A has trace 5 and det 6. What are the trace and det of B⁻¹AB?
+3. $A$ has trace 5 and det 6. What are the trace and det of $B^{-1}AB$?
 
 <details><summary>Show answer</summary>
 
-Also 5 and 6. Similar matrices share trace, determinant and eigenvalues.
+Also 5 and 6. Similar matrices are the same map in different coordinates, so they share trace, determinant and eigenvalues.
 
 </details>
 
@@ -475,73 +654,96 @@ Also 5 and 6. Similar matrices share trace, determinant and eigenvalues.
 
 #### In 30 seconds
 
-An eigenvector is a direction that a matrix only stretches, never turns: Av = λv. The stretch factor λ is the eigenvalue. They describe the "natural axes" of a transformation, and they power PCA, Markov chains and PageRank.
+Most arrows get knocked off their line when a matrix acts on them. An **eigenvector** is a special arrow that stays on its own line: the matrix only stretches or shrinks it (or flips it backwards). The stretch factor is the **eigenvalue**, written $\lambda$ ("lambda"). They describe the "natural axes" of a transformation, and they power PCA, Markov chains and PageRank.
+
+Two helpers: the **trace** is the sum of the diagonal entries; the **characteristic equation** $\det(A - \lambda I) = 0$ is how you find $\lambda$.
 
 #### Rules and formulas
 
+$$
+Av = \lambda v, \qquad v \neq 0
+$$
+
+*In words: multiplying by $A$ gives the same result as just scaling $v$ by the number $\lambda$.*
+
+$$
+\det(A - \lambda I) = 0 \qquad 2 \times 2 \text{ shortcut: } \lambda^2 - (\text{trace})\,\lambda + \det = 0
+$$
+
+*In words: $\lambda$ is an eigenvalue exactly when $A - \lambda I$ squashes something to zero, i.e. its determinant is 0. For 2×2 you only need the trace and det.*
+
 | Rule | Detail |
 | --- | --- |
-| Definition | Av = λv with v ≠ 0 |
-| Eigenvalues | solve det(A − λI) = 0 |
-| Eigenvectors | for each λ, solve (A − λI)v = 0 |
-| 2×2 shortcut | λ² − (trace)λ + det = 0 |
-| Sum and product | trace = sum of eigenvalues, det = product of eigenvalues |
-| Powers | Aᵏ has eigenvalues λᵏ (same eigenvectors) |
-| Inverse | A⁻¹ has eigenvalues 1/λ (needs every λ ≠ 0) |
-| Shift | A + cI has eigenvalues λ + c |
-| Scale | cA has eigenvalues cλ |
+| Eigenvectors | for each $\lambda$, solve $(A - \lambda I)v = 0$ |
+| Sum and product | trace = sum of eigenvalues, $\det$ = product of eigenvalues |
+| Powers | $A^k$ has eigenvalues $\lambda^k$ (same eigenvectors) |
+| Inverse | $A^{-1}$ has eigenvalues $1/\lambda$ (needs every $\lambda \neq 0$) |
+| Shift | $A + cI$ has eigenvalues $\lambda + c$ |
+| Scale | $cA$ has eigenvalues $c\lambda$ |
 | Triangular or diagonal | eigenvalues = diagonal entries |
-| Singular matrix | det = 0 ⇔ 0 is an eigenvalue |
+| Singular matrix | $\det = 0 \iff 0$ is an eigenvalue |
 
 #### Worked example
 
-Find the eigenvalues and eigenvectors of A = [[4, 1], [2, 3]].
+Find the eigenvalues and eigenvectors of $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
 
-1. trace = 4 + 3 = 7. det = 4·3 − 1·2 = 10.
-2. λ² − 7λ + 10 = 0, which factors as (λ − 5)(λ − 2) = 0. So λ = 5 or λ = 2.
-3. Check: 5 + 2 = 7 = trace and 5 · 2 = 10 = det.
-4. λ = 5: A − 5I = [[−1, 1], [2, −2]]. Row 1 says −x + y = 0, so y = x. Eigenvector (1, 1).
-5. Check: A(1, 1) = (4 + 1, 2 + 3) = (5, 5) = 5(1, 1).
-6. λ = 2: A − 2I = [[2, 1], [2, 1]]. Row 1 says 2x + y = 0, so y = −2x. Eigenvector (1, −2).
-7. Check: A(1, −2) = (4 − 2, 2 − 6) = (2, −4) = 2(1, −2).
+**Step 1 — Trace and det.** trace $= 4 + 3 = 7$. $\det = 4 \cdot 3 - 1 \cdot 2 = 12 - 2 = 10$.
 
-Follow-ups for the same A: A² has eigenvalues 25 and 4. A⁻¹ has 1/5 and 1/2. A + 3I has 8 and 5.
+**Step 2 — Solve the 2×2 shortcut.**
+
+$$
+\lambda^2 - 7\lambda + 10 = 0 \;\Rightarrow\; (\lambda - 5)(\lambda - 2) = 0 \;\Rightarrow\; \lambda = 5 \text{ or } \lambda = 2
+$$
+
+*Why it factors fast:* you need two numbers with sum 7 and product 10.
+
+**Step 3 — Check.** $5 + 2 = 7$ = trace and $5 \cdot 2 = 10$ = det.
+
+**Step 4 — Eigenvector for $\lambda = 5$.** $A - 5I = \begin{bmatrix} -1 & 1 \\ 2 & -2 \end{bmatrix}$. Row 1 says $-x + y = 0$, so $y = x$. Eigenvector $(1, 1)$.
+
+**Step 5 — Check.** $A(1, 1) = (4 + 1,\ 2 + 3) = (5, 5) = 5(1, 1)$.
+
+**Step 6 — Eigenvector for $\lambda = 2$.** $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$. Row 1 says $2x + y = 0$, so $y = -2x$. Eigenvector $(1, -2)$.
+
+**Step 7 — Check.** $A(1, -2) = (4 - 2,\ 2 - 6) = (2, -4) = 2(1, -2)$.
+
+Follow-ups for the same $A$: $A^2$ has eigenvalues $5^2 = 25$ and $2^2 = 4$. $A^{-1}$ has $\tfrac15$ and $\tfrac12$. $A + 3I$ has $8$ and $5$.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- **Test options instead of solving.** To check if v is an eigenvector, compute Av and see if it is a multiple of v. One multiplication per option.
+- **Test options instead of solving.** To check if $v$ is an eigenvector, compute $Av$ and see if it is a multiple of $v$. One multiplication per option.
 - For a 2×2, find two numbers with sum = trace and product = det. No quadratic formula needed if they are integers.
-- Eigenvectors are only defined up to scale: (1, 1) and (−3, −3) are the same answer.
-- Row operations change eigenvalues. Never row-reduce A before finding them.
-- Eigenvalues of A + B are not the sums of eigenvalues in general. Only A + cI shifts cleanly.
+- Eigenvectors are only defined up to scale: $(1, 1)$ and $(-3, -3)$ are the same answer.
+- Row operations change eigenvalues. Never row-reduce $A$ before finding them.
+- Eigenvalues of $A + B$ are not the sums of eigenvalues in general. Only $A + cI$ shifts cleanly.
 
 </div>
 
 #### Quick self-check
 
-1. Eigenvalues of [[5, 0, 0], [2, 3, 0], [1, 4, −1]]?
+1. Eigenvalues of $\begin{bmatrix} 5 & 0 & 0 \\ 2 & 3 & 0 \\ 1 & 4 & -1 \end{bmatrix}$?
 
 <details><summary>Show answer</summary>
 
-Lower triangular, so the diagonal: 5, 3, −1.
+Everything above the diagonal is 0 (lower triangular), so read the diagonal: $5,\ 3,\ -1$.
 
 </details>
 
-2. A is 2×2 with eigenvalues 2 and 3. Find the eigenvalues of A⁻¹ + I and det(A³).
+2. $A$ is 2×2 with eigenvalues 2 and 3. Find the eigenvalues of $A^{-1} + I$ and $\det(A^3)$.
 
 <details><summary>Show answer</summary>
 
-A⁻¹ + I: 1/2 + 1 = 3/2 and 1/3 + 1 = 4/3. det(A³) = (2 · 3)³ = 216.
+**Step 1 — $A^{-1} + I$:** invert each eigenvalue, then add 1: $\tfrac12 + 1 = \tfrac32$ and $\tfrac13 + 1 = \tfrac43$. **Step 2 — $\det(A^3)$:** $\det A = 2 \cdot 3 = 6$, so $\det(A^3) = 6^3 = 216$.
 
 </details>
 
-3. Is (1, −1) an eigenvector of [[1, 2], [2, 1]]? If so, for which λ?
+3. Is $(1, -1)$ an eigenvector of $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$? If so, for which $\lambda$?
 
 <details><summary>Show answer</summary>
 
-[[1, 2], [2, 1]](1, −1) = (1 − 2, 2 − 1) = (−1, 1) = −1 · (1, −1). Yes, with λ = −1.
+**Step 1 — Multiply:** $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}\begin{bmatrix} 1 \\ -1 \end{bmatrix} = \begin{bmatrix} 1 - 2 \\ 2 - 1 \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$. **Step 2 — Compare:** $(-1, 1) = -1 \cdot (1, -1)$. Yes, with $\lambda = -1$.
 
 </details>
 
@@ -549,81 +751,109 @@ A⁻¹ + I: 1/2 + 1 = 3/2 and 1/3 + 1 = 4/3. det(A³) = (2 · 3)³ = 216.
 
 #### In 30 seconds
 
-If an n×n matrix has n independent eigenvectors, you can write A = PDP⁻¹, where P holds the eigenvectors and D holds the eigenvalues. Then powers are easy: Aᵏ = PDᵏP⁻¹. Many named matrices (symmetric, orthogonal, nilpotent and so on) come with ready-made eigenvalue facts that answer MCQs instantly.
+If you describe a matrix using its eigenvectors as the "grid", it becomes as simple as possible: just stretching along each axis. That is **diagonalisation**: $A = PDP^{-1}$, where $P$ holds the eigenvectors as columns and $D$ is a diagonal matrix of the eigenvalues. It needs $n$ independent eigenvectors for an $n \times n$ matrix. Then powers are easy, because you only raise the diagonal numbers to the power. Many named matrices (symmetric, orthogonal, nilpotent and so on) come with ready-made eigenvalue facts that answer MCQs instantly.
 
 #### Rules and formulas
 
+$$
+A = PDP^{-1} \qquad\Rightarrow\qquad A^k = PD^kP^{-1}
+$$
+
+*In words: switch to eigenvector coordinates ($P^{-1}$), stretch by the eigenvalues ($D$), switch back ($P$). Doing it $k$ times only stretches $k$ times, so $D^k$ just raises each diagonal entry to the power $k$.*
+
 | Rule | Detail |
 | --- | --- |
-| Diagonalisation | A = PDP⁻¹, columns of P = eigenvectors, D = diag(eigenvalues) in the same order |
-| Powers | Aᵏ = PDᵏP⁻¹ |
-| When possible | n independent eigenvectors. Guaranteed if all n eigenvalues are distinct |
-| When it can fail | a repeated eigenvalue with too few eigenvectors, e.g. [[1, 1], [0, 1]] |
+| Building $P$ and $D$ | columns of $P$ = eigenvectors, $D = \operatorname{diag}(\text{eigenvalues})$ in the same order |
+| When possible | $n$ independent eigenvectors. Guaranteed if all $n$ eigenvalues are distinct |
+| When it can fail | a repeated eigenvalue with too few eigenvectors, e.g. $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ |
 
 | Special matrix | Definition | Key facts |
 | --- | --- | --- |
-| Symmetric | A = Aᵀ | real eigenvalues, orthogonal eigenvectors, always diagonalisable: A = QDQᵀ |
-| Hermitian | A = Aᴴ (conjugate transpose) | complex version of symmetric: diagonal is real, eigenvalues are real |
-| Orthogonal | QᵀQ = I | Q⁻¹ = Qᵀ, det = ±1, \|λ\| = 1, preserves lengths |
-| Nilpotent | Aᵏ = 0 for some k | all eigenvalues 0, so trace = 0 and det = 0. Not diagonalisable unless A = 0 |
-| Idempotent | A² = A (projection) | eigenvalues 0 or 1, rank = trace |
-| Positive definite | symmetric, xᵀAx > 0 for all x ≠ 0 | all eigenvalues > 0, det > 0, invertible |
+| Symmetric | $A = A^{\top}$ | real eigenvalues, orthogonal eigenvectors, always diagonalisable: $A = QDQ^{\top}$ |
+| Hermitian | $A = A^{H}$ (conjugate transpose: transpose, then flip the sign of every $i$) | complex version of symmetric: diagonal is real, eigenvalues are real |
+| Orthogonal | $Q^{\top}Q = I$ | $Q^{-1} = Q^{\top}$, $\det = \pm 1$, $\lvert\lambda\rvert = 1$, preserves lengths |
+| Nilpotent | $A^k = 0$ for some $k$ | all eigenvalues 0, so trace = 0 and det = 0. Not diagonalisable unless $A = 0$ |
+| Idempotent | $A^2 = A$ (projection) | eigenvalues 0 or 1, rank = trace |
+| Positive definite | symmetric, $x^{\top}Ax > 0$ for all $x \neq 0$ | all eigenvalues $> 0$, $\det > 0$, invertible |
 
-- 2×2 symmetric test for positive definite: a > 0 and det > 0.
+- 2×2 symmetric test for positive definite: top-left entry $a > 0$ and $\det > 0$.
 
 #### Worked example
 
-**Using A = PDP⁻¹.** A = [[4, 1], [2, 3]] from the last section. Eigenvalues 5 and 2 with eigenvectors (1, 1) and (1, −2).
+**Using $A = PDP^{-1}$.** $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ from the last section. Eigenvalues 5 and 2 with eigenvectors $(1, 1)$ and $(1, -2)$.
 
-1. P = [[1, 1], [1, −2]], D = diag(5, 2).
-2. det P = 1·(−2) − 1·1 = −3. P⁻¹ = (1/−3) · [[−2, −1], [−1, 1]] = (1/3) · [[2, 1], [1, −1]].
-3. A² = PD²P⁻¹ with D² = diag(25, 4).
-4. PD² = [[25, 4], [25, −8]] (multiply column 1 by 25, column 2 by 4).
-5. PD²P⁻¹ = (1/3) · [[25·2 + 4·1, 25·1 + 4·(−1)], [25·2 + (−8)·1, 25·1 + (−8)(−1)]] = (1/3) · [[54, 21], [42, 33]] = [[18, 7], [14, 11]].
-6. Check directly: A² = [[16 + 2, 4 + 3], [8 + 6, 2 + 9]] = [[18, 7], [14, 11]].
+**Step 1 — Build $P$ and $D$** (same order in both):
 
-**Hermitian matrix.** H = [[2, 1 − i], [1 + i, 3]].
+$$
+P = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}, \qquad D = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}
+$$
 
-1. Hᴴ: transpose, then conjugate. Entry (1, 2) becomes conj(1 + i) = 1 − i. So Hᴴ = H. Hermitian.
-2. trace = 5. det = 2·3 − (1 − i)(1 + i) = 6 − (1 + 1) = 4.
-3. λ² − 5λ + 4 = 0, so λ = 1 or 4. Both real, as promised.
+**Step 2 — Invert $P$.** $\det P = 1 \cdot (-2) - 1 \cdot 1 = -3$, so
+
+$$
+P^{-1} = \frac{1}{-3}\begin{bmatrix} -2 & -1 \\ -1 & 1 \end{bmatrix} = \frac13\begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}
+$$
+
+**Step 3 — Square $D$.** $A^2 = PD^2P^{-1}$ with $D^2 = \operatorname{diag}(25, 4)$.
+
+**Step 4 — Compute $PD^2$.** Multiply column 1 of $P$ by 25 and column 2 by 4: $PD^2 = \begin{bmatrix} 25 & 4 \\ 25 & -8 \end{bmatrix}$.
+
+**Step 5 — Multiply by $P^{-1}$.**
+
+$$
+PD^2P^{-1} = \frac13\begin{bmatrix} 25 \cdot 2 + 4 \cdot 1 & 25 \cdot 1 + 4 \cdot (-1) \\ 25 \cdot 2 + (-8) \cdot 1 & 25 \cdot 1 + (-8)(-1) \end{bmatrix} = \frac13\begin{bmatrix} 54 & 21 \\ 42 & 33 \end{bmatrix} = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix}
+$$
+
+**Step 6 — Check directly.**
+
+$$
+A^2 = \begin{bmatrix} 16 + 2 & 4 + 3 \\ 8 + 6 & 2 + 9 \end{bmatrix} = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix}
+$$
+
+**Hermitian matrix.** $H = \begin{bmatrix} 2 & 1 - i \\ 1 + i & 3 \end{bmatrix}$.
+
+**Step 1 — Is it Hermitian?** $H^{H}$: transpose, then conjugate. Entry $(1, 2)$ becomes $\overline{1 + i} = 1 - i$, which matches. So $H^{H} = H$. Hermitian.
+
+**Step 2 — Trace and det.** trace $= 2 + 3 = 5$. $\det = 2 \cdot 3 - (1 - i)(1 + i) = 6 - (1 + 1) = 4$. *Why $(1 - i)(1 + i) = 2$:* it is $1 - i^2 = 1 - (-1)$.
+
+**Step 3 — Eigenvalues.** $\lambda^2 - 5\lambda + 4 = 0$, so $(\lambda - 1)(\lambda - 4) = 0$ and $\lambda = 1$ or $4$. Both real, as promised.
 
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
-- The order of eigenvalues in D must match the order of eigenvectors in P.
-- Repeated eigenvalues do not automatically mean "not diagonalisable": I is diagonal already. Check the number of independent eigenvectors.
-- For trace(Aᵏ) or det(Aᵏ), skip P entirely: use Σλᵏ and (Πλ)ᵏ.
-- Nilpotent ⇒ every eigenvalue is 0 ⇒ det = trace = 0, and I + N has every eigenvalue 1, so det(I + N) = 1.
-- Hermitian needs conjugation. A complex symmetric matrix (A = Aᵀ, no conjugate) does not have to have real eigenvalues.
+- The order of eigenvalues in $D$ must match the order of eigenvectors in $P$.
+- Repeated eigenvalues do not automatically mean "not diagonalisable": $I$ is diagonal already. Check the number of independent eigenvectors.
+- For $\text{trace}(A^k)$ or $\det(A^k)$, skip $P$ entirely: use $\sum \lambda^k$ (add the powered eigenvalues) and $\left(\prod \lambda\right)^k$ (multiply them, then power).
+- Nilpotent $\Rightarrow$ every eigenvalue is 0 $\Rightarrow$ $\det = \text{trace} = 0$, and $I + N$ has every eigenvalue 1, so $\det(I + N) = 1$.
+- Hermitian needs conjugation. A complex symmetric matrix ($A = A^{\top}$, no conjugate) does not have to have real eigenvalues.
 - A symmetric matrix with a negative or zero diagonal entry cannot be positive definite.
 
 </div>
 
 #### Quick self-check
 
-1. Is [[1, 1], [0, 1]] diagonalisable?
+1. Is $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ diagonalisable?
 
 <details><summary>Show answer</summary>
 
-No. λ = 1 twice, but A − I = [[0, 1], [0, 0]] gives only one eigenvector direction, (1, 0). Two are needed.
+No. **Step 1:** it is triangular, so $\lambda = 1$ twice. **Step 2:** $A - I = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ says $y = 0$, giving only one eigenvector direction, $(1, 0)$. Two are needed.
 
 </details>
 
-2. N is a nilpotent 3×3 matrix. Find det(I + N) and trace(N).
+2. $N$ is a nilpotent 3×3 matrix. Find $\det(I + N)$ and $\text{trace}(N)$.
 
 <details><summary>Show answer</summary>
 
-All eigenvalues of N are 0, so I + N has eigenvalues 1, 1, 1. det(I + N) = 1 and trace(N) = 0.
+All eigenvalues of $N$ are 0, so $I + N$ has eigenvalues $1, 1, 1$. $\det(I + N) = 1 \cdot 1 \cdot 1 = 1$ and $\text{trace}(N) = 0 + 0 + 0 = 0$.
 
 </details>
 
-3. Which is positive definite: [[2, 1], [1, 2]] or [[1, 2], [2, 1]]?
+3. Which is positive definite: $\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ or $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$?
 
 <details><summary>Show answer</summary>
 
-[[2, 1], [1, 2]]: a = 2 > 0 and det = 3 > 0 (eigenvalues 1 and 3). The other has det = 1 − 4 = −3 < 0 (eigenvalues 3 and −1).
+$\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$: $a = 2 > 0$ and $\det = 4 - 1 = 3 > 0$ (eigenvalues 1 and 3). The other has $\det = 1 - 4 = -3 < 0$ (eigenvalues 3 and $-1$), so it fails.
 
 </details>
 

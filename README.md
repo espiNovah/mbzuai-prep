@@ -65,9 +65,11 @@ Append an object to `content/questions.json`:
 {"topic": "Probability", "q": "Question text", "code": "optional Python", "options": ["A", "B", "C", "D"], "answer": 0, "explain": "Why"}
 ```
 
-`topic` must be one of: `Linear algebra`, `Probability`, `Calculus & trig`, `Python`, `DSA` or `OOP, logic & CS`. The home page and quiz menus count questions automatically.
+`topic` must be one of: `Linear algebra`, `Probability`, `Calculus & trig`, `Python`, `DSA` or `OOP, logic & CS`. `answer` is the 0-based index of the correct option. Options are shuffled in quizzes. Add `"fixed": true` if the order matters, for example with "Both of the above" or an explanation that names a letter. The home page and quiz menus count questions automatically.
 
-In math topics (lessons and questions), write matrices row by row, for example `[[2, 1], [4, 3]]`, or `[[1, 0 | 3], [0, 1 | 1]]` for an augmented matrix. The site draws them as bracketed grids. Text inside code blocks is never changed. `answer` is the 0-based index of the correct option. Options are shuffled in quizzes. Add `"fixed": true` if the order matters, for example with "Both of the above" or an explanation that names a letter.
+Math is typeset with [KaTeX](https://katex.org/): write `$...$` for inline math and `$$...$$` on its own line for a display formula, in lessons and in question text (escape backslashes in JSON, e.g. `"$\\frac{1}{2}$"`). Code blocks are never changed.
+
+In math topics, you can also write plain-text matrices row by row, for example `[[2, 1], [4, 3]]`, or `[[1, 0 | 3], [0, 1 | 1]]` for an augmented matrix. The site draws them as bracketed grids. Text inside code blocks is never changed.
 
 ## Sources and honesty notes
 

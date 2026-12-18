@@ -421,3 +421,10 @@ main:focus, main:focus-visible { outline: none; }
 .matrix::after { right: 0; border-left: 0; }
 .matrix .aug { border-left: 1.5px solid currentColor; padding-left: .8em; margin-left: -.4em; justify-self: stretch; text-align: center; }
 .prose td .matrix, .option .matrix { margin-block: .1em; }
+
+/* ---------- Math (KaTeX) ---------- */
+.katex { font-size: 1.08em; }
+.katex-display { margin: 1em 0; padding: 14px 16px; overflow-x: auto; overflow-y: hidden; background: var(--surface); border: 1px solid var(--soft-line); border-radius: var(--radius); }
+.katex-display > .katex { font-size: 1.2em; }
+.prose td .katex, .option .katex { font-size: 1.02em; }
+.in-words { color: var(--muted); font-style: italic; }
