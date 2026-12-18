@@ -24,6 +24,41 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const code = (s) => `<pre><code class="language-python">${esc(s)}</code></pre>`;
   const topics = () => [...new Set(questions.map((q) => q.topic))];
+
+  // ---------- matrices ----------
+  // Math text writes matrices row by row, e.g. [[2, 1], [4, 3]] or an augmented [[1, 0, 2|3], [0, 1, −1|1]].
+  // In math topics, draw each rectangular one as a bracketed grid. Code is never touched.
+  const MATRIX_TOPICS = new Set(["Linear algebra", "Calculus & trig", "Probability"]);
+  const MATRIX_RE = /\[\[[^\[\]]*\](?:,\s*\[[^\[\]]*\])+\]/g;
+  function matrixHTML(src) {
+    const rows = src.slice(1, -1).match(/\[[^\[\]]*\]/g).map((r) => {
+      const [left, right] = r.slice(1, -1).split("|");
+      const cells = left.split(",").map((c) => ({ v: c.trim() }));
+      if (right != null) right.split(",").forEach((c, i) => cells.push({ v: c.trim(), aug: i === 0 }));
+      return cells;
+    });
+    const cols = rows[0].length;
+    if (rows.some((r) => r.length !== cols) || rows.some((r) => r.some((c) => c.v === ""))) return null;
+    const cells = rows.flat().map((c) => `<span${c.aug ? ' class="aug"' : ""}>${c.v}</span>`).join("");
+    return `<span class="matrix" role="img" aria-label="matrix ${src.replace(/"/g, "")}" style="grid-template-columns:repeat(${cols},auto)">${cells}</span>`;
+  }
+  // For strings that are already HTML-escaped (quiz text).
+  const withMatrices = (html) => html.replace(MATRIX_RE, (m) => matrixHTML(m) ?? m);
+  // For rendered lesson HTML: replace inside text nodes only, skipping code.
+  function drawMatrices(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest("pre, code") || !/\[\[/.test(n.nodeValue) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      const html = esc(n.nodeValue).replace(MATRIX_RE, (m) => matrixHTML(m) ?? m);
+      if (html === esc(n.nodeValue)) return;
+      const tmp = document.createElement("span");
+      tmp.innerHTML = html;
+      n.replaceWith(...tmp.childNodes);
+    });
+  }
   // Shuffle each question's options so the answer letter can't be memorised. "fixed" questions
   // (e.g. "Both of the above", or explanations that name a letter) keep their order.
   const prep = (q) => {
@@ -97,6 +132,7 @@
     const body = document.getElementById("lessonBody");
     body.querySelectorAll("a[href^='http']").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
     highlight(body);
+    if (MATRIX_TOPICS.has(lesson.topic)) drawMatrices(body);
     const heads = [...body.querySelectorAll("h3")];
     heads.forEach((h) => { h.id = slug(h.textContent); });
     body.querySelectorAll("h4").forEach((h, i) => { h.id = `${slug(h.textContent)}-${i}`; });
@@ -211,23 +247,24 @@
 
     function renderCard() {
       const q = set[cur];
+      const fmt = (t) => (MATRIX_TOPICS.has(q.topic) ? withMatrices(esc(t)) : esc(t));
       const picked = answers[cur];
       let feedback = "";
       if (done) {
         const ok = picked === q.answer;
-        feedback = `<div class="feedback ${ok ? "ok" : "bad"}"><strong>${ok ? "Correct." : picked != null ? `Wrong. The answer is ${LETTERS[q.answer]}.` : `Not answered. The answer is ${LETTERS[q.answer]}.`}</strong> ${esc(q.explain)}</div>`;
+        feedback = `<div class="feedback ${ok ? "ok" : "bad"}"><strong>${ok ? "Correct." : picked != null ? `Wrong. The answer is ${LETTERS[q.answer]}.` : `Not answered. The answer is ${LETTERS[q.answer]}.`}</strong> ${fmt(q.explain)}</div>`;
       }
       cardEl.innerHTML = `
         <fieldset class="question${done ? (picked === q.answer ? " right" : " wrong") : ""}">
           <legend><span class="qnum">Question ${cur + 1} of ${n}</span>${q.sample ? ' <span class="tag">Official sample</span>' : ""} <span class="tag">${esc(q.topic)}</span>${flags.has(cur) && !done ? ' <span class="tag flag-tag">⚑ Flagged</span>' : ""}</legend>
-          <p class="qtext">${esc(q.q)}</p>
+          <p class="qtext">${fmt(q.q)}</p>
           ${q.code ? code(q.code) : ""}
           <div class="options">
             ${q.options.map((o, j) => {
               const cls = ["option"];
               if (done && j === q.answer) cls.push("correct");
               if (done && j === picked && j !== q.answer) cls.push("chosen-wrong");
-              return `<label class="${cls.join(" ")}"><input type="radio" name="opt" value="${j}"${picked === j ? " checked" : ""}${done ? " disabled" : ""}><span class="letter">${LETTERS[j]}</span>${q.code_options ? code(o) : `<span>${esc(o)}</span>`}</label>`;
+              return `<label class="${cls.join(" ")}"><input type="radio" name="opt" value="${j}"${picked === j ? " checked" : ""}${done ? " disabled" : ""}><span class="letter">${LETTERS[j]}</span>${q.code_options ? code(o) : `<span>${fmt(o)}</span>`}</label>`;
             }).join("")}
           </div>
           ${feedback}
