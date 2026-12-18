@@ -1,6 +1,6 @@
 # MBZUAI Screening Prep
 
-A free, unofficial **crash course** for the **MBZUAI MSc Computer Science online screening exam**: 9 lessons that replace the four recommended Coursera courses, about 100 practice MCQs with worked answers, and a **real exam simulation** (40 random questions in 60 minutes) with flagging and a question navigator. The design is based on [Project Mímir](https://github.com/espiNovah/project-mimir).
+A free, unofficial **crash course** for the **MBZUAI MSc Computer Science online screening exam**: 9 lessons that replace the four recommended Coursera courses, about 100 practice MCQs with worked answers, and a **real exam simulation** (40 random questions in 60 minutes) with flagging and a question navigator.
 
 **Start practising:** https://espinovah.github.io/mbzuai-prep/
 
