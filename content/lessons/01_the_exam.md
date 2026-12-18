@@ -1,6 +1,6 @@
 ### Introduction
 
-The MBZUAI screening exam is a 60-minute, AI-proctored online test of multiple-choice questions, taken after you apply. For the MSc in Computer Science, it covers math (linear algebra and probability) and programming (Python, data structures, algorithms, recursion, OOP, control flow and logic). There is no negative marking.
+The MBZUAI screening exam is a 60-minute, AI-proctored online test of roughly 30–40 multiple-choice questions, taken after you apply. For the MSc in Computer Science, it covers math (linear algebra and probability) and programming (Python, data structures, algorithms, recursion, OOP, control flow and logic). There is no negative marking.
 
 ### Lesson overview
 
@@ -16,9 +16,10 @@ This section contains a general overview of topics that you will learn in this l
 | --- | --- |
 | Duration | 60 minutes, in one sitting, any time within the exam window |
 | Format | Multiple choice with 4 options. All public samples are MCQ. |
-| Number of questions | Not published. One unofficial prep book targets "35+ out of 40", which suggests about 40 questions. Treat that as unconfirmed. |
+| Number of questions | Not published. Applicants and unofficial prep material report about 30–40 MCQs, which means roughly 1.5–2 minutes per question. |
 | Negative marking | None, so answer every question |
 | Pass mark | Not published. Scores go to Admissions and are not shown to you. 75% is a personal target, not an official cutoff. |
+| Fee waiver | Applicants report that a score of about **75% or more** can qualify for an application fee waiver. MBZUAI has not published this, so check with Admissions. |
 | Platform | Inspera Exam Portal, from `mbzuai.inspera.com/get-iep` |
 | Allowed | Blank paper, a pen, a calculator ("minimal use advised") and a photo ID |
 | Invitation | Sent within about 10 days of a complete application. The login, PIN and date arrive about a week before. |
@@ -37,7 +38,7 @@ The six public sample questions mix:
 - **Data structures:** worst-case search in a linked list.
 - **Programming logic:** which `while` loop matches a given `for` loop.
 
-An unofficial guide on Scribd also mentions a "probability of exactly two heads in three tosses" item. It also mentions Python tasks such as checking for primes and writing a recursive factorial. Expect to read and reason about short code like this.
+An unofficial guide on Scribd also mentions a "probability of exactly two heads in three tosses" item. It also mentions Python tasks such as checking for primes and writing a recursive factorial. Expect to read and reason about short code like this. Test-takers also report occasional calculus, trigonometry and general CS questions (P vs NP, databases, operating systems), which Lessons 04 and 07 cover.
 
 <div class="lesson-note lesson-note--warning" markdown="1">
 
@@ -61,7 +62,7 @@ The most widely shared copy of the samples marks **5/8** for the "6 red and 2 bl
 
 1. Read your invitation email line by line, and note the exam window, the PIN and the demo exam.
 1. Install Inspera, and run the system check today, not on exam day.
-1. Take the [mock exam](#/quiz) once now, cold, to find your weakest topic. Start your study plan there.
+1. Take the [real exam simulation](#/quiz/sim) once now, cold, to find your weakest topic. Start your study plan there.
 
 </div>
 
@@ -74,4 +75,5 @@ The most widely shared copy of the samples marks **5/8** for the "6 red and 2 bl
 ### Additional resources
 
 - [Public copy of the official instructions and sample questions](https://gist.github.com/TheMR-777/d62b9f7ff62a9a6979540d37767c3c93) covers the rules, setup and six samples.
-- [MBZUAI MSc Computer Science program page](https://mbzuai.ac.ae/study/msc-programs/master-of-science-in-computer-science/) lists the official exam topics and admission requirements.
+- [MBZUAI MSc Computer Science program page](https://mbzuai.ac.ae/academics/msc-programs/masters-in-computer-science) lists the official exam topics.
+- [MBZUAI graduate (master's) admissions](https://mbzuai.ac.ae/admissions/graduate-masters-admissions) covers requirements, deadlines and how to apply.

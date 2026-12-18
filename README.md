@@ -1,6 +1,6 @@
 # MBZUAI Screening Prep
 
-A free, unofficial study site for the **MBZUAI MSc Computer Science online screening exam**: eight short lessons, 46 practice questions with worked answers, and a timed mock exam that scores you against a 75% target. The design is based on [Project Mímir](https://github.com/espiNovah/project-mimir).
+A free, unofficial **crash course** for the **MBZUAI MSc Computer Science online screening exam**: 9 lessons that replace the four recommended Coursera courses, about 100 practice MCQs with worked answers, and a **real exam simulation** (40 random questions in 60 minutes) with flagging and a question navigator. The design is based on [Project Mímir](https://github.com/espiNovah/project-mimir).
 
 **Start practising:** https://espinovah.github.io/mbzuai-prep/
 
@@ -8,27 +8,28 @@ A free, unofficial study site for the **MBZUAI MSc Computer Science online scree
 
 | Item | Detail |
 | --- | --- |
-| Duration | 60 minutes, one sitting, AI-proctored (Inspera) |
-| Format | Multiple choice, 4 options |
+| Duration | 60 minutes, one sitting, AI-proctored in the Inspera Integrity Browser |
+| Format | About 30–40 multiple-choice questions with 4 options (reported, not published) |
 | Negative marking | None, so answer everything |
-| Topics (MSc CS) | Linear algebra, probability, Python, data structures, algorithms, recursion, OOP, control flow, logic. The samples also include basic ML. |
-| Pass mark | Not published. 75% is a personal target. |
+| Topics (MSc CS) | Linear algebra, probability, Python, data structures, algorithms, recursion, OOP, control flow, logic. The samples and test-takers also report basic ML, calculus/trig and some CS theory. |
+| Pass mark | Not published. Applicants report that about **75% or more** can qualify for an application fee waiver. That is unconfirmed, so check with Admissions. |
 
 ## What's inside
 
 | Lesson | Focus |
 | --- | --- |
-| 01 · The Exam | Format, rules, setup, scoring |
-| 02 · Linear Algebra | Determinants, rank, inverses, eigenvalues, systems |
-| 03 · Probability & Statistics | Counting, Bayes, expectation, variance, distributions |
-| 04 · Python & Programming Logic | Tracing loops, slicing, mutability, recursion |
-| 05 · Data Structures & Algorithms | Big-O, sorting, search, trees, recurrences |
-| 06 · OOP, Logic & Basic ML | Inheritance, De Morgan, regression, gradient descent |
-| 07 · Four-Day Study Plan | A day-by-day plan |
-| 08 · Exam-Day Strategy | Pacing, elimination, proctoring |
-| Mock exam | 46 questions, timed at 1 minute each, scored with explanations, with topic quizzes too |
+| 01 · The Exam | Format, rules, setup, scoring, links |
+| 02 · Linear Algebra | Projections, 3×3 determinants, RREF, rank–nullity, basis change, eigenvectors, diagonalisation, special matrices |
+| 03 · Probability & Statistics | Counting, Bayes with frequency tables and trees, PMFs, Binomial, Normal (z-scores, 68–95–99.7) |
+| 04 · Calculus, Optimization & Trig | Limits, derivative rules, gradients and Hessians, maxima and minima, integrals, exact trig values |
+| 05 · Python & Programming Logic | Tracing, strings, lists, dicts, tuples, sets, scope, truthiness, exceptions, bitwise operators |
+| 06 · Data Structures & Algorithms | Big-O, linked lists in code, sorting traces, binary search, trees, BFS and DFS |
+| 07 · OOP, Logic, ML & CS Theory | MRO, truth tables, quantifiers, basic ML, P vs NP, databases, OS and architecture |
+| 08 · Study Plan & Coursera Mapping | A four-day plan, and which lesson replaces which Coursera course |
+| 09 · Exam-Day Strategy | The Inspera antivirus warning, two-pass flagging, pacing, proctoring |
+| Mock exams | Real exam simulation (40 questions, 60 min), the full bank, and one quiz per topic, each scored with explanations and per-topic results |
 
-Each lesson follows the Mímir layout: an introduction, a lesson overview, the explanation, an assignment built from free resources, a knowledge check, and additional resources.
+Every technical lesson uses the same crash-course format for each subtopic: **a 30-second intuition, rules and formulas, worked examples, exam traps and shortcuts, and a quick self-check** with answers you can reveal.
 
 ## Repository layout
 
@@ -36,7 +37,7 @@ Each lesson follows the Mímir layout: an introduction, a lesson overview, the e
 index.html                 # the site (plain HTML/JS, no build step)
 assets/                    # CSS, JS and favicon
 content/
-  guide.json               # lesson order
+  guide.json               # lesson order, titles and estimated weights
   lessons/*.md             # the lessons
   questions.json           # the question bank used by the mock exam
 ```
@@ -64,14 +65,14 @@ Append an object to `content/questions.json`:
 {"topic": "Probability", "q": "Question text", "code": "optional Python", "options": ["A", "B", "C", "D"], "answer": 0, "explain": "Why"}
 ```
 
-`topic` must be one of: `Linear algebra`, `Probability`, `Python`, `DSA` or `OOP, logic & ML`. `answer` is the 0-based index of the correct option.
+`topic` must be one of: `Linear algebra`, `Probability`, `Calculus & trig`, `Python`, `DSA` or `OOP, logic & CS`. The home page and quiz menus count questions automatically. `answer` is the 0-based index of the correct option. Options are shuffled in quizzes. Add `"fixed": true` if the order matters, for example with "Both of the above" or an explanation that names a letter.
 
 ## Sources and honesty notes
 
 - Format, rules and the six sample questions come from a [public copy of the MBZUAI exam instructions](https://gist.github.com/TheMR-777/d62b9f7ff62a9a6979540d37767c3c93). Its answer to the ball-drawing sample (5/8) is wrong. The correct answer is 3/4.
-- The topic list comes from the [MBZUAI MSc Computer Science program page](https://mbzuai.ac.ae/study/msc-programs/master-of-science-in-computer-science/).
-- No first-hand applicant reports could be found. Reddit and the Scribd guides could not be read automatically, so the topic weights are estimates.
-- Questions 7–46 are original practice questions, not real exam questions.
+- Official topics: the [MBZUAI MSc Computer Science program page](https://mbzuai.ac.ae/academics/msc-programs/masters-in-computer-science) and [graduate admissions](https://mbzuai.ac.ae/admissions/graduate-masters-admissions).
+- The question count (~30–40), the ≥75% fee-waiver benchmark, the extra topics (calculus/trig, P vs NP, databases, OS) and the Inspera antivirus issue come from applicant reports in the community, not official statements. Topic weights are estimates.
+- Questions 7 onwards are original practice questions, not real exam questions. Every answer was checked by running the code or computing the result in Python.
 
 ## Disclaimer
 

@@ -1,13 +1,71 @@
 {
   "title": "MBZUAI Screening Prep",
   "lessons": [
-    { "id": "the-exam", "title": "The Exam", "description": "Format, rules, setup, and what is known and unknown about scoring.", "file": "lessons/01_the_exam.md" },
-    { "id": "linear-algebra", "title": "Linear Algebra", "description": "Matrices, determinants, rank, inverses, eigenvalues and linear systems.", "file": "lessons/02_linear_algebra.md", "topic": "Linear algebra" },
-    { "id": "probability", "title": "Probability & Statistics", "description": "Counting, conditional probability, Bayes, expectation, variance and distributions.", "file": "lessons/03_probability.md", "topic": "Probability" },
-    { "id": "python", "title": "Python & Programming Logic", "description": "Tracing loops, slicing, mutability, default arguments and recursion.", "file": "lessons/04_python.md", "topic": "Python" },
-    { "id": "dsa", "title": "Data Structures & Algorithms", "description": "Big-O, stacks, queues, hash tables, trees, sorting, search and recurrences.", "file": "lessons/05_dsa.md", "topic": "DSA" },
-    { "id": "oop-logic-ml", "title": "OOP, Logic & Basic ML", "description": "Inheritance, De Morgan, implication, regression and gradient descent.", "file": "lessons/06_oop_logic_ml.md", "topic": "OOP, logic & ML" },
-    { "id": "study-plan", "title": "Four-Day Study Plan", "description": "What to do each day before the exam, and how to compress it.", "file": "lessons/07_study_plan.md" },
-    { "id": "exam-day", "title": "Exam-Day Strategy", "description": "Pacing, elimination, tracing code and protecting the proctoring.", "file": "lessons/08_exam_day.md" }
+    {
+      "id": "the-exam",
+      "title": "The Exam",
+      "description": "Format, rules, setup, and what is known and unknown about scoring.",
+      "file": "lessons/01_the_exam.md"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra",
+      "description": "Vectors and projections, determinants, elimination, rank–nullity, basis change, eigenvectors and diagonalisation.",
+      "file": "lessons/02_linear_algebra.md",
+      "topic": "Linear algebra",
+      "weight": "~25%"
+    },
+    {
+      "id": "probability",
+      "title": "Probability & Statistics",
+      "description": "Counting, Bayes with frequency tables, PMFs, expectation, variance, Binomial and the Normal distribution.",
+      "file": "lessons/03_probability.md",
+      "topic": "Probability",
+      "weight": "~20%"
+    },
+    {
+      "id": "calculus-trig",
+      "title": "Calculus, Optimization & Trigonometry",
+      "description": "Limits, derivatives, gradients, maxima and minima, basic integrals and exact trig values.",
+      "file": "lessons/04_calculus_trig.md",
+      "topic": "Calculus & trig",
+      "weight": "~5–10%"
+    },
+    {
+      "id": "python",
+      "title": "Python & Programming Logic",
+      "description": "Tracing loops, strings, lists, dicts, sets, scope, truthiness, errors and bitwise operators.",
+      "file": "lessons/05_python.md",
+      "topic": "Python",
+      "weight": "~20%"
+    },
+    {
+      "id": "dsa",
+      "title": "Data Structures & Algorithms",
+      "description": "Big-O, linked lists in code, sorting traces, binary search, trees, BFS and DFS.",
+      "file": "lessons/06_dsa.md",
+      "topic": "DSA",
+      "weight": "~15%"
+    },
+    {
+      "id": "oop-logic-cs",
+      "title": "OOP, Logic, ML & CS Theory",
+      "description": "MRO and attribute lookup, truth tables, quantifiers, basic ML, P vs NP, databases and OS basics.",
+      "file": "lessons/07_oop_logic_cs.md",
+      "topic": "OOP, logic & CS",
+      "weight": "~10%"
+    },
+    {
+      "id": "study-plan",
+      "title": "Study Plan & Coursera Mapping",
+      "description": "A four-day plan, and which Coursera modules each lesson replaces.",
+      "file": "lessons/08_study_plan.md"
+    },
+    {
+      "id": "exam-day",
+      "title": "Exam-Day Strategy",
+      "description": "Inspera setup, pacing, the two-pass flagging method and proctoring.",
+      "file": "lessons/09_exam_day.md"
+    }
   ]
 }
