@@ -23,6 +23,16 @@ The notation $\lim_{x \to 2} f(x)$ reads "the limit of $f(x)$ as $x$ goes to 2".
 
 Recipe: first just plug the point in. If you get a number, that is the answer. If you get $\tfrac{0}{0}$, simplify (factor and cancel) or use L'Hôpital. As $x \to \infty$, only the highest powers matter.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Limits, L'Hôpital's rule and epsilon-delta definitions](https://www.youtube.com/watch?v=kfF40MiS7zA) · 3Blue1Brown
+- [Taylor series](https://www.youtube.com/watch?v=3d6DsjIBzJ4) · 3Blue1Brown
+
+</div>
+
 #### Rules and formulas
 
 | Situation | What to do | Result |
@@ -34,6 +44,8 @@ Recipe: first just plug the point in. If you get a number, that is the answer. I
 | $\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n$ | Definition of $e$ | $e \approx 2.718$ |
 | $\lim_{n \to \infty} \left(1 + \frac{a}{n}\right)^n$ | Generalisation | $e^a$ |
 | L'Hôpital ($\tfrac{0}{0}$ or $\tfrac{\infty}{\infty}$ only) | $\lim \frac{f}{g} = \lim \frac{f'}{g'}$ | Differentiate top and bottom separately |
+| $\tfrac{0}{0}$ as $x \to 0$ with $e^x$, $\sin x$, $\cos x$ or $\ln(1 + x)$ | Replace each by its first Taylor terms (below), then cancel | The lowest power of $x$ left decides the answer |
+| Sequence $a_n$ as $n \to \infty$ | Same rules as $x \to \infty$ | e.g. $\frac{2n^2 + 1}{5n^2 - n} \to \frac{2}{5}$ |
 
 The most useful special limit:
 
@@ -42,6 +54,18 @@ $$
 $$
 
 *In words: for tiny angles (in radians), $\sin x$ and $x$ are almost the same number, so their ratio is 1.*
+
+**Taylor series near $x = 0$** (learn the first three terms of each):
+
+$$
+e^x = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \cdots \qquad \sin x = x - \frac{x^3}{6} + \cdots
+$$
+
+$$
+\cos x = 1 - \frac{x^2}{2} + \frac{x^4}{24} - \cdots \qquad \ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots
+$$
+
+*In words: close to 0, each function is almost a short polynomial. Swap the function for that polynomial, cancel what you can, and the smallest power of $x$ that survives gives the limit.*
 
 #### Worked example
 
@@ -69,6 +93,18 @@ $$
 
 **Check with L'Hôpital.** Derivative of the top is $2x$, of the bottom is $1$, so the limit is $\frac{2 \cdot 2}{1} = 4$.
 
+**Example 3.** $\displaystyle \lim_{x \to 0} \frac{e^x - 1 - x}{x^2}$
+
+**Step 1 — Try plugging in.** $\frac{1 - 1 - 0}{0} = \frac{0}{0}$, so expand.
+
+**Step 2 — Replace $e^x$ by its Taylor terms.** $e^x - 1 - x = \left(1 + x + \frac{x^2}{2} + \frac{x^3}{6} + \cdots\right) - 1 - x = \frac{x^2}{2} + \frac{x^3}{6} + \cdots$
+
+**Step 3 — Divide by $x^2$.** $\frac{1}{2} + \frac{x}{6} + \cdots$
+
+**Step 4 — Let $x \to 0$.** Every term with an $x$ in it vanishes, leaving $\mathbf{\tfrac{1}{2}}$.
+
+**Check with L'Hôpital (twice).** $\frac{e^x - 1}{2x}$ is still $\tfrac{0}{0}$, then $\frac{e^x}{2} \to \frac{1}{2}$.
+
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
@@ -78,6 +114,8 @@ $$
 - Use L'Hôpital only on $\tfrac{0}{0}$ or $\tfrac{\infty}{\infty}$. Differentiate top and bottom separately, not with the quotient rule.
 - $\left(1 + \frac{1}{n}\right)^n \to e$, not $1$. "1 to the power $\infty$" is not 1.
 - Same-degree shortcut: just read the leading coefficients.
+- With Taylor series, keep enough terms. If the bottom is $x^2$, expand the top until an $x^2$ term appears. Stopping at $1 + x$ for $e^x$ would give $\tfrac{0}{x^2}$ and a wrong answer.
+- Taylor series only work near the point they are built at (here $x \to 0$). For $x \to \infty$, use the highest-power rule instead.
 
 </div>
 
@@ -113,6 +151,16 @@ Use $\left(1 + \frac{a}{n}\right)^n \to e^a$ with $a = 2$. The limit is $\mathbf
 
 </details>
 
+4. $\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2}$?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Expand.** $1 - \cos x = 1 - \left(1 - \frac{x^2}{2} + \cdots\right) = \frac{x^2}{2} - \cdots$
+
+**Step 2 — Divide by $x^2$ and let $x \to 0$.** $\frac{1}{2} - \cdots \to \mathbf{\tfrac{1}{2}}$.
+
+</details>
+
 ### Derivatives
 
 #### In 30 seconds
@@ -122,6 +170,16 @@ The derivative tells you how steep a function is at a point: its slope, or rate 
 Notation: $f'(x)$ ("f prime of x") and $\frac{d}{dx}f(x)$ ("the derivative of $f$ with respect to $x$") mean the same thing. $f''(x)$ is the derivative of the derivative.
 
 Learn the table below by heart. Most exam derivatives are one rule from the table plus the chain rule.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [The paradox of the derivative](https://www.youtube.com/watch?v=9vKqVkMQHKk) · 3Blue1Brown
+- [Visualizing the chain rule and product rule](https://www.youtube.com/watch?v=YG15m2VwSjA) · 3Blue1Brown
+
+</div>
 
 #### Rules and formulas
 
@@ -233,6 +291,16 @@ Then ask which kind each one is. $f''$ tells you how the curve bends: bending do
 
 In a word problem, first use the constraint to write the quantity as a function of one variable.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Relative extrema, critical points and the first derivative test](https://www.youtube.com/watch?v=V239IIoGVT8) · The Organic Chemistry Tutor
+- [First and second derivative tests](https://www.youtube.com/watch?v=qJAsizkOIRk) · Linda Green
+
+</div>
+
 #### Rules and formulas
 
 | Step | What to do |
@@ -324,6 +392,17 @@ Now $f$ depends on several inputs, like height on a map depending on east ($x$) 
 - The **gradient** $\nabla f$ (say "grad f") lists all the partials as a vector. It points uphill, in the steepest direction.
 - **Gradient descent** steps the opposite way, downhill, to make a loss smaller.
 - The **Hessian** is the table of second partials. It says whether a flat point is a bottom, a top or a saddle.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Partial derivatives](https://www.youtube.com/watch?v=1CMDS4-PKKQ) · Khan Academy
+- [The gradient](https://www.youtube.com/watch?v=U7HQ_G_N6vo) · Khan Academy
+- [Gradient descent, step by step](https://www.youtube.com/watch?v=sDv4f4s2SB8) · StatQuest
+
+</div>
 
 #### Rules and formulas
 
@@ -444,6 +523,15 @@ Integration is differentiation run backwards, and it measures area under a curve
 - An **indefinite** integral $\int f(x)\,dx$ asks "which function has derivative $f$?". There are many (shifted up or down), so add $+\,C$.
 - A **definite** integral $\int_a^b f(x)\,dx$ is a number: the signed area between the curve and the $x$-axis from $a$ to $b$.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Integration and the fundamental theorem of calculus](https://www.youtube.com/watch?v=rfG8ce4nNh0) · 3Blue1Brown
+
+</div>
+
 #### Rules and formulas
 
 | Integral | Result |
@@ -540,6 +628,15 @@ Picture a point walking around a circle of radius 1. Its angle is $\theta$ ("the
 **Radians** measure angles by the distance walked along that circle. A full turn is $2\pi$ (about 6.28), so half a turn, $180^\circ$, is $\pi$.
 
 Know the exact values at $0, \tfrac{\pi}{6}, \tfrac{\pi}{4}, \tfrac{\pi}{3}, \tfrac{\pi}{2}, \pi$, and the sign of each function in each quadrant. When a system has unknowns like $\sin\alpha$, $\cos\beta$, $\tan\gamma$, rename them as plain letters, solve the linear system, then turn each value back into an angle.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Unit circle trigonometry: sin, cos, tan, radians and degrees](https://www.youtube.com/watch?v=V5ArB_GFGYQ) · The Organic Chemistry Tutor
+
+</div>
 
 #### Rules and formulas
 

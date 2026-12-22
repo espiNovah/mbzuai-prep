@@ -20,6 +20,16 @@ This section contains a general overview of topics that you will learn in this l
 
 **Encapsulation** bundles data and methods into one object. **Inheritance** lets a subclass reuse a parent class. **Polymorphism** means one interface with many implementations. **Abstraction** hides the details behind a simple interface. Python looks up an attribute on the **instance** first, then the **class**, then the parents in **MRO** order (method resolution order).
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Classes and instances](https://www.youtube.com/watch?v=ZDa-Z5JzLYM) · Corey Schafer
+- [Inheritance: creating subclasses](https://www.youtube.com/watch?v=RSl87lqOXDE) · Corey Schafer
+
+</div>
+
 #### Rules and formulas
 
 | Idea | Rule |
@@ -143,6 +153,16 @@ The MRO is E, C, B, A, object. E has no `who`, so C's runs and returns `"C" + su
 
 Use ¬ (not), ∧ (and), ∨ (or), → (implies) and ↔ (if and only if). p → q is false **only** when p is true and q is false. Two formulas are equivalent if they have the same truth table. A **tautology** is true in every row. With n variables, the truth table has **2ⁿ rows**.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Propositional logic truth tables](https://www.youtube.com/watch?v=YW0lm5axxcQ) · TrevTutor
+- [Logical equivalence with truth tables](https://www.youtube.com/watch?v=D72f9azH2UI) · GVSUmath
+
+</div>
+
 #### Rules and formulas
 
 | Name | Equivalence |
@@ -223,6 +243,16 @@ p → q ≡ ¬p ∨ q, so ¬(¬p ∨ q) ≡ p ∧ ¬q by De Morgan.
 
 ∀x P(x) means "P holds for **every** x". ∃x P(x) means "P holds for **at least one** x". To negate a quantified statement, flip each quantifier (∀ ↔ ∃) and push the ¬ inward.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Universal and existential quantifiers](https://www.youtube.com/watch?v=GJpezCUMOxA) · Dr. Trefor Bazett
+- [Negating universal and existential quantifiers](https://www.youtube.com/watch?v=q1rKFGSiZE8) · Dr. Trefor Bazett
+
+</div>
+
 #### Rules and formulas
 
 | Statement | Negation |
@@ -288,6 +318,17 @@ The first is true: for each x, pick y = x + 1. The second is false: one y cannot
 #### In 30 seconds
 
 **Linear regression** predicts a continuous number. **Logistic regression** predicts a class probability through the sigmoid, so it is a classifier. **Gradient descent** moves the weights against the gradient of the loss. **Overfitting** means the model memorises the training data. **Underfitting** means it is too simple to learn the pattern.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Linear regression, clearly explained](https://www.youtube.com/watch?v=nk2CQITm_eo) · StatQuest
+- [Logistic regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) · StatQuest
+- [Gradient descent, step by step](https://www.youtube.com/watch?v=sDv4f4s2SB8) · StatQuest
+
+</div>
 
 #### Rules and formulas
 
@@ -365,6 +406,15 @@ Precision = 6/12 = 0.5. Recall = 6/8 = 0.75.
 
 **P** is the set of problems you can **solve** in polynomial time. **NP** is the set of problems where a proposed answer (a certificate) can be **verified** in polynomial time. **NP-hard** problems are at least as hard as every problem in NP. **NP-complete** problems are both in NP and NP-hard. Whether P = NP is an **open** problem.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [P vs. NP and the computational complexity zoo](https://www.youtube.com/watch?v=YX40hbAHx3s) · hackerdashery
+
+</div>
+
 #### Rules and formulas
 
 | Class | Meaning | Examples |
@@ -429,6 +479,16 @@ P = NP. 3-SAT is NP-complete, so every NP problem reduces to it.
 #### In 30 seconds
 
 A **key** identifies rows. A **foreign key** links a row to a row in another table. In a one-to-many relationship, the foreign key goes on the "many" side. A **weak entity** cannot be identified by its own attributes. It needs the key of its owner entity plus its own partial key.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [SQL joins explained](https://www.youtube.com/watch?v=9yeOJ0ZMUYw) · Socratica
+- [Database normalization: 1NF, 2NF, 3NF](https://www.youtube.com/watch?v=GFQaEYEc8_8) · Decomplexify
+
+</div>
 
 #### Rules and formulas
 
@@ -502,6 +562,16 @@ A weak entity. room_no is a partial key, and the owner's key building_id is need
 #### In 30 seconds
 
 A **process** is a running program with its own memory space. A **thread** is a unit of execution inside a process, and threads in the same process share its memory. A **CPU** has a few powerful cores that are good at varied, sequential, branch-heavy work. A **GPU** has thousands of simple cores that run the same operation on lots of data at once, which is ideal for matrix operations in deep learning. Memory is **faster but smaller** the closer it is to the CPU.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Process vs threads](https://www.youtube.com/watch?v=ITc09gOrqZk) · Gate Smashers
+- [Deadlock in operating systems](https://www.youtube.com/watch?v=onkWXaXAgbY) · GeeksforGeeks
+
+</div>
 
 #### Rules and formulas
 

@@ -23,6 +23,15 @@ This section contains a general overview of topics that you will learn in this l
 
 `/` always gives a float. `//` is floor division: it rounds **down** toward minus infinity, not toward zero. `%` gives the remainder, and the result takes the sign of the **divisor** (the right-hand number). `**` is power. It binds tighter than a unary minus and groups right to left.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Integers and floats](https://www.youtube.com/watch?v=khKv-8q7YmY) · Corey Schafer
+
+</div>
+
 #### Rules and formulas
 
 | Expression | Result | Why |
@@ -143,6 +152,15 @@ print(1 + 2 * 3 ** 2 // 4)
 #### In 30 seconds
 
 `range(a, b, step)` starts at `a` and stops **before** `b`. A `for` loop runs once per value. A `while` loop runs as long as its condition is true, so check whether the counter changes and whether the work happens before or after the `break`. `break` leaves the innermost loop, `continue` jumps to the next pass, and a loop's `else` block runs only if the loop finished **without** a `break`.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Loops and iterations: for and while loops](https://www.youtube.com/watch?v=6iF8Xb7Z3wQ) · Corey Schafer
+
+</div>
 
 #### Rules and formulas
 
@@ -314,6 +332,15 @@ print(x, len(range(10, 0, -2)))
 
 A string is an **immutable** sequence of characters. Indexing starts at 0, and negative indexes count from the end. A slice `s[start:stop:step]` excludes `stop` and never raises an error. Every string method returns a **new** string, so the original never changes. `find` returns −1 when the text is missing. `in` tests for a substring.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Strings: working with textual data](https://www.youtube.com/watch?v=k9TUPpGqYTo) · Corey Schafer
+
+</div>
+
 #### Rules and formulas
 
 | Expression | Result | Why |
@@ -467,6 +494,15 @@ hello heLLo ell
 #### In 30 seconds
 
 A list is **mutable**: methods change it in place and most of them return `None`. `b = a` does not copy anything. Both names point at the same list, so a change through one name shows through the other. `a[:]`, `a.copy()` and `list(a)` make a **shallow** copy (a new outer list holding the same inner objects). `copy.deepcopy(a)` copies everything, including inner lists.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Lists, tuples and sets](https://www.youtube.com/watch?v=W8KRzm-HUcc) · Corey Schafer
+
+</div>
 
 #### Rules and formulas
 
@@ -628,6 +664,16 @@ print(a, x)
 
 A **dict** maps unique keys to values. `d[k]` raises `KeyError` for a missing key, but `d.get(k, default)` does not. Dicts keep their insertion order. A **tuple** is an immutable list, and unpacking lets you write `a, b = b, a`. A **set** holds unique items with no order, which makes it ideal for removing duplicates and for `|` (union), `&` (intersection), `-` (difference) and `^` (symmetric difference).
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Dictionaries: working with key-value pairs](https://www.youtube.com/watch?v=daefaLgNkw0) · Corey Schafer
+- [Lists, tuples and sets](https://www.youtube.com/watch?v=W8KRzm-HUcc) · Corey Schafer
+
+</div>
+
 #### Rules and formulas
 
 | Expression | Result | Why |
@@ -784,6 +830,17 @@ Adding tuples builds a new 4-item tuple. Set difference keeps only the items in 
 #### In 30 seconds
 
 Python looks up a name in this order: **L**ocal, **E**nclosing function, **G**lobal, **B**uilt-in (LEGB). If a function **assigns** to a name anywhere in its body, that name is local for the whole function, unless it is declared `global`. A default argument is created **once**, when the function is defined, so a mutable default such as `[]` is shared between calls. A recursive function needs a base case and must move toward it on every call. Otherwise Python raises `RecursionError`.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Functions](https://www.youtube.com/watch?v=9Os0o3wzS_I) · Corey Schafer
+- [Variable scope: the LEGB rule](https://www.youtube.com/watch?v=QVdf0LgmICw) · Corey Schafer
+- [Mutable default arguments](https://www.youtube.com/watch?v=1PTx3-mAO1E) · Python Morsels
+
+</div>
 
 #### Rules and formulas
 
@@ -961,6 +1018,16 @@ RecursionError
 
 These values count as **false**: `False`, `None`, `0`, `0.0`, `""`, `[]`, `()`, `{}` and `set()`. Everything else counts as true, including `"0"`, `" "` and `[0]`. `==` compares values, while `is` checks whether two names point at the same object. `and` and `or` return one of their **operands**, not always `True` or `False`, and they stop as soon as the answer is known. In a `try` block, the first exception jumps to the first matching `except`. `else` runs only when no exception happened, and `finally` always runs.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Conditionals and booleans](https://www.youtube.com/watch?v=DZwmZ8Usvnk) · Corey Schafer
+- [Try/except blocks for error handling](https://www.youtube.com/watch?v=NIWwJbo-9_8) · Corey Schafer
+
+</div>
+
 #### Rules and formulas
 
 | Expression | Result | Why |
@@ -985,6 +1052,19 @@ These values count as **false**: `False`, `None`, `0`, `0.0`, `""`, `[]`, `()`, 
 | `int("x")`, `[1].remove(9)` | `ValueError` |
 | using an undefined name | `NameError` |
 | `[].push(1)` | `AttributeError` |
+
+**Syntax errors happen before anything runs.** Python reads (parses) the whole file first. If the code is not valid Python, it stops with a `SyntaxError` and **no line runs, not even a `print` at the top**. A `try`/`except` in the same file cannot catch it. The other errors above are runtime errors: the lines before them do run.
+
+| Code | Why it is a `SyntaxError` |
+| --- | --- |
+| `if x > 1` (no colon) | `if`, `for`, `while`, `def`, `class`, `try` and `else` lines must end with `:` |
+| `if x = 1:` | `=` assigns. Comparison is `==` |
+| `print("hi"` | unclosed bracket |
+| `print "hi"` | Python 2 style. `print` is a function in Python 3 |
+| `5 = x` | you can only assign to a name, not to a value |
+| `def f(a=1, b):` | a parameter without a default cannot follow one with a default |
+| `else:` with no matching `if` | a branch keyword must follow its partner |
+| a line indented more than the block expects | `IndentationError`, a kind of `SyntaxError` |
 
 - **Flow:** `try` → (on error) the first matching `except` → `finally`. With no error: `try` → `else` → `finally`. The rest of the `try` block after the failing line is skipped.
 - An `except` clause that does not match lets the error go up to the caller. Order matters: a broad `except Exception` listed first catches everything.
@@ -1073,6 +1153,7 @@ None
 - After an exception, the rest of the `try` block is skipped. Lines printed before the error still appear.
 - `finally` runs even when `try` or `except` hits a `return`.
 - `"0"` and `[0]` are truthy. Only empty or zero values are falsy.
+- If any line has a syntax error, the output is only the error. Earlier `print` lines show nothing. With a runtime error, the earlier lines do print.
 
 </div>
 
@@ -1137,11 +1218,35 @@ True False True True
 
 </details>
 
+**Q4.** What happens when you run this file?
+
+```python
+print("start")
+x = 3
+if x > 2
+    print("big")
+```
+
+<details><summary>Show answer</summary>
+
+Nothing is printed. Python reports a `SyntaxError` for the missing colon after `if x > 2`. The file never starts running, so `"start"` does not appear either.
+
+</details>
+
 ### Binary and bitwise
 
 #### In 30 seconds
 
 Integers are stored in binary. `bin(n)` shows the bits with a `0b` prefix, and `int("101", 2)` reads a binary string. The bitwise operators work on one bit position at a time: `&` (both 1), `|` (either 1), `^` (exactly one 1). `~n` equals −n − 1. `<<` shifts left (multiply by 2 for each place) and `>>` shifts right (floor-divide by 2 for each place).
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Python's bitwise operations](https://www.youtube.com/watch?v=5J4rWJHwLSE) · Reuven Lerner
+
+</div>
 
 #### Rules and formulas
 

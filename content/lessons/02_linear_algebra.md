@@ -23,6 +23,16 @@ Think of a vector as an arrow: $(3, 1)$ means "go 3 right, 1 up". The **dot prod
 
 Symbols: $\lVert v \rVert$ (read "norm of $v$") is the **length** of $v$. $\theta$ is the angle between two arrows. $Q^{\top}$ ("$Q$ transpose") is $Q$ with its rows turned into columns. $I$ is the identity matrix (1s on the diagonal, 0s elsewhere); it leaves every vector unchanged.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Vectors](https://www.youtube.com/watch?v=fNk_zzaMoSs) · 3Blue1Brown
+- [Dot products and duality](https://www.youtube.com/watch?v=LyGKycYT2v0) · 3Blue1Brown
+
+</div>
+
 #### Rules and formulas
 
 **Dot product**
@@ -149,6 +159,15 @@ A matrix is a grid of numbers; "$m \times n$" means $m$ rows and $n$ columns. Mo
 
 Symbols: $A^{\top}$ (transpose) flips $A$ over its diagonal, so row 1 becomes column 1. $A^{-1}$ (inverse) is the matrix that undoes $A$: $AA^{-1} = I$. $(AB)_{ij}$ means the entry in row $i$, column $j$ of $AB$.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Matrix multiplication as composition](https://www.youtube.com/watch?v=XkY2DOUCWMU) · 3Blue1Brown
+
+</div>
+
 #### Rules and formulas
 
 $$
@@ -239,6 +258,15 @@ $$
 #### In 30 seconds
 
 Picture a unit square being pushed through the matrix. The **determinant** ($\det$) is one number that says how much its area (or volume, in 3D) gets multiplied. $\det = 3$: areas triple. $\det = 0$: space is squashed flat, information is lost, so the matrix has no inverse. A negative determinant means the picture is also flipped, like a mirror image.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [The determinant](https://www.youtube.com/watch?v=Ip3X9LOh2dk) · 3Blue1Brown
+
+</div>
 
 #### Rules and formulas
 
@@ -344,6 +372,15 @@ $n = 2$, so $\det(3A) = 3^2 \cdot 4 = 9 \cdot 4 = 36$.
 #### In 30 seconds
 
 A linear system $Ax = b$ is just several equations at once, written as a matrix ($A$ holds the coefficients, $x$ the unknowns, $b$ the right-hand sides). **Gaussian elimination** is the school method of "subtract equations to cancel a variable", done tidily: make zeros below each **pivot** (the first non-zero number in a row), then solve from the bottom up (back-substitution). Going further to reduced row echelon form (RREF) gives each unknown directly. A system always has 0, 1 or infinitely many solutions, and the final rows tell you which.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Inverse matrices, column space and null space](https://www.youtube.com/watch?v=uQhTuRlWMxw) · 3Blue1Brown
+
+</div>
 
 #### Rules and formulas
 
@@ -458,6 +495,16 @@ $$
 
 Imagine each column of a matrix as a direction you are allowed to travel. **Rank** counts how many of those directions are genuinely new (not just combinations of the others). The **column space** is every place you can reach, i.e. every possible $Ax$. The **nullspace** is every input $x$ that $A$ squashes to zero; its size is the **nullity**. Rank–Nullity says these trade off: each column is either a pivot (adds to rank) or a free variable (adds a nullspace direction).
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Linear combinations, span and basis vectors](https://www.youtube.com/watch?v=k7RM-ot2NWY) · 3Blue1Brown
+- [Inverse matrices, column space and null space](https://www.youtube.com/watch?v=uQhTuRlWMxw) · 3Blue1Brown
+
+</div>
+
 #### Rules and formulas
 
 $$
@@ -477,6 +524,16 @@ $$
 | Outer product | $uv^{\top}$ with $u, v \neq 0$ has rank 1 |
 
 - $Ax = b$ has a solution exactly when $b$ is in the column space.
+
+**What a matrix does to independence**
+
+| Map | Independent vectors $v_1, \dots, v_k$ | Dependent vectors |
+| --- | --- | --- |
+| Any $A$ | may become dependent | **stay dependent**: if $c_1v_1 + \dots + c_kv_k = 0$, then $c_1Av_1 + \dots + c_kAv_k = 0$ with the same weights |
+| Invertible $A$ ($\det \neq 0$) | **stay independent** | stay dependent |
+| Singular $A$ ($\det = 0$) | can become dependent: anything in the nullspace is sent to $0$ | stay dependent |
+
+*In words: a matrix can never create independence. An invertible matrix keeps it, because you could undo the map with $A^{-1}$. A singular matrix squashes some direction to zero and can lose it.*
 
 #### Worked example
 
@@ -509,6 +566,7 @@ $$
 - For a square matrix, $\det \neq 0$ means full rank immediately.
 - Rank never exceeds the smaller dimension: a 3×5 matrix has rank at most 3.
 - Row operations change the column space but not the nullspace or the rank.
+- "Are $Av_1, \dots, Av_k$ independent?" Check $\det A$ first. Non-zero and the $v_i$ independent means yes. If the $v_i$ are already dependent, the answer is no whatever $A$ is.
 
 </div>
 
@@ -538,11 +596,29 @@ Rank 1. Every row is a multiple of $v^{\top}$: the rows are $1 \cdot (4, 5)$, $2
 
 </details>
 
+4. $v_1 = (1, 0)$ and $v_2 = (0, 1)$ are independent. For $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$, are $Av_1$ and $Av_2$ independent?
+
+<details><summary>Show answer</summary>
+
+No. $Av_1 = (1, 2)$ and $Av_2 = (2, 4) = 2 \cdot (1, 2)$. That matches $\det A = 4 - 4 = 0$: a singular matrix can turn independent vectors into dependent ones.
+
+</details>
+
 ### Linear transformations and change of basis
 
 #### In 30 seconds
 
 A matrix is a machine that moves every vector: it can rotate, flip, stretch or shear the whole plane. You only need to know where two arrows land. Column 1 is where $(1, 0)$ goes, and column 2 is where $(0, 1)$ goes; everything else follows. **Change of basis** describes the same movement using different reference arrows (a new "grid"), which can make it much simpler.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Linear transformations and matrices](https://www.youtube.com/watch?v=kYB8IZa5AuE) · 3Blue1Brown
+- [Change of basis](https://www.youtube.com/watch?v=P2LTAUO1TdA) · 3Blue1Brown
+
+</div>
 
 #### Rules and formulas
 
@@ -658,6 +734,15 @@ Most arrows get knocked off their line when a matrix acts on them. An **eigenvec
 
 Two helpers: the **trace** is the sum of the diagonal entries; the **characteristic equation** $\det(A - \lambda I) = 0$ is how you find $\lambda$.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Eigenvectors and eigenvalues](https://www.youtube.com/watch?v=PFDu9oVAE-g) · 3Blue1Brown
+
+</div>
+
 #### Rules and formulas
 
 $$
@@ -752,6 +837,15 @@ Everything above the diagonal is 0 (lower triangular), so read the diagonal: $5,
 #### In 30 seconds
 
 If you describe a matrix using its eigenvectors as the "grid", it becomes as simple as possible: just stretching along each axis. That is **diagonalisation**: $A = PDP^{-1}$, where $P$ holds the eigenvectors as columns and $D$ is a diagonal matrix of the eigenvalues. It needs $n$ independent eigenvectors for an $n \times n$ matrix. Then powers are easy, because you only raise the diagonal numbers to the power. Many named matrices (symmetric, orthogonal, nilpotent and so on) come with ready-made eigenvalue facts that answer MCQs instantly.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Diagonalization and powers of A](https://www.youtube.com/watch?v=13r9QY6cmjc) · MIT OpenCourseWare, Gilbert Strang
+
+</div>
 
 #### Rules and formulas
 

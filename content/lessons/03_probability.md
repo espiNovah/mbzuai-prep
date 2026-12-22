@@ -39,6 +39,16 @@ $$
 
 So most probability questions are really counting questions. Ask one thing first: **does order matter?** A podium (gold, silver, bronze) cares about order: use permutations $^nP_r$. A team does not: use combinations $\binom{n}{r}$.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Fundamental principle of counting](https://www.youtube.com/watch?v=HDLBCv4yyIs) · Khan Academy India
+- [Formulae for permutations and combinations](https://www.youtube.com/watch?v=W7jYJTCjuko) · Khan Academy India
+
+</div>
+
 #### Rules and formulas
 
 $n!$ ("n factorial") means $n \times (n-1) \times \dots \times 1$, for example $4! = 24$.
@@ -58,6 +68,10 @@ $$
 | "Exactly k" from groups | multiply the choices from each group, e.g. $\binom{4}{2}\binom{5}{1}$ |
 | "At least one" | $1 - P(\text{none})$ |
 | Exactly k successes in n fair coin tosses | $\binom{n}{k} / 2^n$ |
+| Fill k slots, each from n options, repeats allowed (PINs, passwords, die rolls) | $n^k$ |
+| All subsets of an n-item set | $2^n$ (each item is either in or out) |
+| Non-empty subsets, or proper subsets | $2^n - 1$ (drop the empty set, or drop the full set) |
+| Proper non-empty subsets | $2^n - 2$ (drop both) |
 
 Handy values: $\binom{n}{0} = \binom{n}{n} = 1$, $\binom{n}{1} = n$, $\binom{n}{2} = \frac{n(n-1)}{2}$, $\binom{n}{r} = \binom{n}{n-r}$.
 
@@ -81,6 +95,14 @@ Handy values: $\binom{n}{0} = \binom{n}{n} = 1$, $\binom{n}{1} = n$, $\binom{n}{
 
 **Step 4 — Subtract from 1.** $1 - \frac{625}{1296} = \frac{671}{1296} \approx 0.518$. **Answer: 671/1296 ≈ 0.518.**
 
+**Example 3. Repeats allowed, and counting subsets.**
+
+**Step 1 — Codes.** A 3-letter code uses the letters A–D, and letters may repeat. Each of the 3 slots has 4 choices, so the fundamental counting principle gives $4 \cdot 4 \cdot 4 = 4^3 = 64$. *Without repeats it would be $^4P_3 = 24$.*
+
+**Step 2 — Subsets.** The set $\{a, b, c, d\}$ has $n = 4$ items. Each item is either in a subset or out, so there are $2^4 = 16$ subsets.
+
+**Step 3 — Proper non-empty subsets.** Remove the empty set $\varnothing$ and the full set itself: $16 - 2 = 14$. **Answers: 64 and 14.**
+
 Order check: picking a president, secretary and treasurer from 5 people is ordered: $^5P_3 = 5 \cdot 4 \cdot 3 = 60$. Picking a 3-person team from 5 is unordered: $\binom{5}{3} = 60 / 3! = 10$. *Why divide by $3! = 6$: each team of 3 appears as 6 different ordered lists.*
 
 <div class="lesson-note lesson-note--warning" markdown="1">
@@ -92,6 +114,8 @@ Order check: picking a president, secretary and treasurer from 5 people is order
 - Do not add probabilities of "at least one" across trials: P(at least one six in 4 rolls) is not $4 \cdot \frac{1}{6} = \frac{2}{3}$.
 - For "exactly k of type A and the rest of type B", use $\binom{\#A}{k}\binom{\#B}{\text{rest}} \big/ \binom{\text{total}}{\text{chosen}}$.
 - Repeated letters: "BOOK" has $4!/2! = 12$ distinct arrangements, not 24.
+- Repeats allowed means $n^k$, not $^nP_k$ or $\binom{n}{k}$. The base is the number of options per slot, and the power is the number of slots.
+- "Proper" removes the full set, and "non-empty" removes $\varnothing$. Read which ones the question excludes: $2^n$, $2^n - 1$ or $2^n - 2$.
 
 </div>
 
@@ -127,6 +151,16 @@ Order check: picking a president, secretary and treasurer from 5 people is order
 
 </details>
 
+4. A set has 5 elements. How many proper non-empty subsets does it have?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — All subsets.** $2^5 = 32$.
+
+**Step 2 — Remove the empty set and the full set.** $32 - 2 = 30$. **Answer: 30.**
+
+</details>
+
 ### Conditional probability and independence
 
 #### In 30 seconds
@@ -134,6 +168,16 @@ Order check: picking a president, secretary and treasurer from 5 people is order
 Suppose a friend rolls a die and tells you "it is above 3". Now only 4, 5, 6 are possible, and the chance it is even becomes 2 out of 3. That is conditional probability: $P(A \mid B)$, read "probability of A **given** B", means we already know B happened, so the world shrinks to B and we count only the part of A inside it.
 
 Two events are **independent** when knowing one does not change the chance of the other (two separate coin tosses). Two events are **mutually exclusive** when they cannot both happen (one die showing 1 and 6). These are different ideas, and the exam likes to mix them up.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Calculating conditional probability](https://www.youtube.com/watch?v=6xPkG2pA-TU) · Khan Academy
+- [Compound probability of independent events](https://www.youtube.com/watch?v=xSc4oLA9e8o) · Khan Academy
+
+</div>
 
 #### Rules and formulas
 
@@ -233,6 +277,16 @@ Picture 10,000 people taking a medical test. Some are sick, most are healthy, an
 - **Bayes' rule:** of everyone who tests positive, what fraction is actually sick? It turns $P(\text{positive} \mid \text{sick})$ around into $P(\text{sick} \mid \text{positive})$.
 
 The fastest hand method is a **frequency table**: imagine a round number of people and count.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Bayes theorem, the geometry of changing beliefs](https://www.youtube.com/watch?v=HZGCoVF3YvM) · 3Blue1Brown
+- [The medical test paradox, and redesigning Bayes' rule](https://www.youtube.com/watch?v=lG4VkPoG3ko) · 3Blue1Brown
+
+</div>
 
 #### Rules and formulas
 
@@ -351,6 +405,15 @@ Take sweets from a jar without putting them back. Each sweet you take changes wh
 
 One surprising but very useful fact: **if you know nothing about the earlier draws, every single draw has the same chance of being red as the first draw.** Shuffle a deck and the second card is just as likely to be an ace as the first.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Drawing cards without replacement](https://www.youtube.com/watch?v=6CvJ2GJ6HHU) · Josiah Hartley
+
+</div>
+
 #### Rules and formulas
 
 - Along a branch, multiply the conditional probabilities: $P(R_1 \text{ and } R_2) = P(R_1)\,P(R_2 \mid R_1)$. ($R_1$ means "first ball red", $R_2$ "second ball red".)
@@ -443,6 +506,15 @@ Other results from the same tree:
 Think of a game: you win 0, 1, 2 or 3 points with certain chances. The number of points, X, is a **random variable**: a number that depends on chance. Its **PMF** (probability mass function) is just the table of possible values and their chances, and the chances add up to 1.
 
 The **expectation** $E[X]$ is your average score if you played thousands of times. The **variance** $\operatorname{Var}(X)$ measures how far scores typically land from that average (squared). The **standard deviation** is its square root, back in the original units.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Expected value and variance of discrete random variables](https://www.youtube.com/watch?v=OvTEhNL96v0) · jbstatistics
+
+</div>
 
 #### Rules and formulas
 
@@ -558,6 +630,16 @@ A few named patterns cover almost every exam question. Match the story to the na
 
 Know each one's probability rule, mean and variance. Here p is the chance of success on one trial, and λ ("lambda") is the average count.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [The binomial distribution and test](https://www.youtube.com/watch?v=J8jNoF-K8E8) · StatQuest
+- [An introduction to the Poisson distribution](https://www.youtube.com/watch?v=jmqZG6roVqU) · jbstatistics
+
+</div>
+
 #### Rules and formulas
 
 $$
@@ -654,6 +736,15 @@ The notation $X \sim \text{Binomial}(n, p)$ just means "X follows the Binomial p
 Heights, exam scores and measurement errors often pile up in a bell shape: most values near the middle, fewer far out, the same on both sides. That is the Normal distribution $N(\mu, \sigma^2)$. The mean $\mu$ is the centre of the bell; the standard deviation $\sigma$ sets its width.
 
 To compare any value with the bell, ask "how many standard deviations from the mean is it?" That number is the **Z-score**. On the exam you rarely need a Z-table: the 68–95–99.7 rule and symmetry are usually enough.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [The normal distribution, clearly explained](https://www.youtube.com/watch?v=rzFX5NWojp0) · StatQuest
+
+</div>
 
 #### Rules and formulas
 

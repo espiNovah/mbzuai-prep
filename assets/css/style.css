@@ -87,12 +87,14 @@ main:focus, main:focus-visible { outline: none; }
 /* ---------- Top bar ---------- */
 .topbar { background: var(--bg); border-bottom: var(--border) solid var(--line); position: sticky; top: 0; z-index: 10; }
 .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-.brand { font: 900 1.25rem/1 var(--display); font-stretch: 112%; color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
+.brand { white-space: nowrap; flex-shrink: 0; font: 900 1.25rem/1 var(--display); font-stretch: 112%; color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
 .topnav { display: flex; gap: 4px; }
 .topnav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9375rem; padding: 6px 10px; border-radius: 6px; }
 .topnav a:hover { background: var(--accent); color: var(--on-accent); }
 .topnav a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
-.topnav { align-items: center; }
+.topnav { align-items: center; min-width: 0; }
+.topnav a { white-space: nowrap; display: inline-flex; align-items: center; }
+.nav-github .icon-github { display: none; }
 .theme-toggle {
   display: grid; place-items: center; width: 34px; height: 34px; margin-left: 6px; padding: 0;
   color: var(--ink); background: transparent; cursor: pointer;
@@ -329,6 +331,23 @@ main:focus, main:focus-visible { outline: none; }
   .path-card .arrow { grid-column: 3; grid-row: 1; width: 40px; height: 40px; }
   .topnav a { padding: 6px 7px; font-size: .875rem; }
   .theme-toggle { width: 30px; height: 30px; margin-left: 2px; }
+}
+@media (max-width: 480px) {
+  .topbar-inner { gap: 8px; }
+  .brand { font-size: 1.0625rem; }
+  .topnav { gap: 2px; }
+  .topnav a { padding: 6px 6px; font-size: .8125rem; }
+  .nav-github { width: 30px; height: 30px; justify-content: center; padding: 0 !important; }
+  .nav-github .icon-github { display: block; }
+  .nav-github .nav-label { display: none; }
+}
+@media (max-width: 350px) {
+  .topbar-inner { gap: 6px; padding-left: 12px; padding-right: 12px; }
+  .brand { font-size: .875rem; }
+  .topnav { gap: 0; }
+  .topnav a { padding: 5px 5px; font-size: .78125rem; }
+  .theme-toggle { width: 28px; height: 28px; }
+  .nav-github { width: 28px; height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 

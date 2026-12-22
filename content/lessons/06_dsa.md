@@ -22,6 +22,16 @@ This section contains a general overview of topics that you will learn in this l
 
 Big-O describes how the running time grows as the input size n grows. Count how many times the innermost line runs, keep the fastest-growing term, and drop the constants: 3n² + 5n + 7 is O(n²). The common orders, from fastest to slowest, are O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) < O(n!).
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Big-O notation in 5 minutes](https://www.youtube.com/watch?v=__vX2sjlpXU) · Michael Sambol
+- [Big O notation](https://www.youtube.com/watch?v=v4cd1O4zkGw) · HackerRank
+
+</div>
+
 #### Rules and formulas
 
 | Structure | Access | Search | Insert | Delete |
@@ -118,6 +128,15 @@ O(log n). n halves on every iteration, so it takes about log₂ n steps to reach
 
 A **stack** is LIFO (last in, first out): push and pop happen at the same end, like a pile of plates. A **queue** is FIFO (first in, first out): you enqueue at the back and dequeue from the front, like a line at a till. All four operations are O(1). Stacks are used for function calls, undo and bracket matching. Queues are used for BFS and scheduling.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Stacks and queues](https://www.youtube.com/watch?v=wjI1WNcIntg) · HackerRank
+
+</div>
+
 #### Rules and formulas
 
 | | Stack | Queue |
@@ -130,6 +149,7 @@ A **stack** is LIFO (last in, first out): push and pop happen at the same end, l
 
 - `list.pop(0)` works as a dequeue but costs O(n). Use `deque.popleft()` instead.
 - **Balanced brackets:** scan left to right. Push each opening bracket. On a closing bracket, the stack must be non-empty and its top must be the matching opener, which you then pop. The string is balanced only if the stack is empty at the end.
+- **Peak stack depth:** the largest number of items on the stack at any moment. For brackets it equals the deepest nesting. Keep a running count, +1 on an opener and −1 on a closer, and note its maximum.
 
 #### Worked example
 
@@ -154,6 +174,8 @@ The stack is empty at the end, so the string is **balanced**.
 
 So `([)]` is **not balanced**, even though it has the same number of each bracket.
 
+**Peak depth of `(()(()))`.** The running count after each character is 1, 2, 1, 2, 3, 2, 1, 0. The maximum is **3**, and the count ends at 0, so the string is also balanced. (In `{[()]}` above, the peak is 3 as well.)
+
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
@@ -162,6 +184,7 @@ So `([)]` is **not balanced**, even though it has the same number of each bracke
 - Counting brackets is not enough. `([)]` has matching counts but is unbalanced. Order matters.
 - A queue can be built from two stacks, and a stack from two queues. Both are classic MCQ facts.
 - Recursion uses an implicit stack (the call stack), so a recursive DFS is a stack-based DFS.
+- Peak depth is not the total number of pushes. `()()()` has 3 pushes but a peak depth of 1.
 
 </div>
 
@@ -191,11 +214,28 @@ No. After the scan, one `(` is still on the stack, and the stack must be empty a
 
 </details>
 
+4. While checking `([]{()})`, what is the largest size the stack reaches?
+
+<details><summary>Show answer</summary>
+
+3. The running count is 1, 2, 1, 2, 3, 2, 1, 0. The peak comes at `(` inside `{ }`, when the stack holds `( { (`.
+
+</details>
+
 ### Linked lists in Python
 
 #### In 30 seconds
 
 A singly linked list is a chain of nodes. Each node holds a value and a reference `next` to the following node, and the last node's `next` is `None`. You only keep a reference to the `head`. Inserting at the head is O(1). Reaching the k-th node, or searching for a value, means walking from the head, which takes **n** steps in the worst case.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Linked lists](https://www.youtube.com/watch?v=njTh_OwMljA) · HackerRank
+
+</div>
 
 #### Rules and formulas
 
@@ -313,6 +353,15 @@ It deletes 9. The list becomes 1 → 3.
 
 A hash table stores keys in an array of buckets. A hash function maps each key to a bucket index, so insert, lookup and delete take **O(1) on average**. A **collision** happens when two keys land in the same bucket. Collisions are handled by **chaining** (each bucket holds a list) or by **open addressing** (probe for the next free slot). If every key collides, a lookup scans all n keys: **O(n) worst case**. Python's `dict` and `set` are hash tables.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Hash tables](https://www.youtube.com/watch?v=shs0KM3wKv8) · HackerRank
+
+</div>
+
 #### Rules and formulas
 
 | Item | Value |
@@ -379,6 +428,17 @@ O(n), when every key collides into the same bucket.
 #### In 30 seconds
 
 **Bubble sort** compares neighbours and swaps them, so after pass k the k largest values are in their final places at the end. **Insertion sort** grows a sorted prefix: pass i inserts element i into the prefix. **Merge sort** splits the array in half, sorts each half recursively and merges them, which is always O(n log n) and needs O(n) extra space. **Quicksort** partitions around a pivot: O(n log n) on average, but O(n²) when the pivots are always the smallest or largest value. A sort is **stable** if equal keys keep their original relative order.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Bubble sort in 2 minutes](https://www.youtube.com/watch?v=xli_FI7CuzA) · Michael Sambol
+- [Insertion sort in 2 minutes](https://www.youtube.com/watch?v=JU767SDMDvA) · Michael Sambol
+- [Merge sort in 3 minutes](https://www.youtube.com/watch?v=4VqmGXwpLqc) · Michael Sambol
+
+</div>
 
 #### Rules and formulas
 
@@ -481,6 +541,15 @@ It is stable, because the merge takes from the left half when keys are equal. It
 
 Binary search finds a value in a **sorted** array by comparing it with the middle element and throwing away half of the range each time. It needs at most about ⌊log₂ n⌋ + 1 comparisons, so it is O(log n). On unsorted data it gives wrong answers.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Binary search in 4 minutes](https://www.youtube.com/watch?v=fDKIpRe8GW4) · Michael Sambol
+
+</div>
+
 #### Rules and formulas
 
 | Item | Rule |
@@ -546,6 +615,16 @@ No. It isn't sorted, so throwing away half the range could discard the target. S
 #### In 30 seconds
 
 In a **binary search tree** (BST), every key in a node's left subtree is smaller than the node, and every key in its right subtree is larger. Insert by walking down from the root, going left or right, until you find an empty spot. The four traversals are **preorder** (node, left, right), **inorder** (left, node, right), **postorder** (left, right, node) and **level order** (top to bottom, row by row, using a queue). Inorder on a BST gives the keys in sorted order. A **binary heap** is a complete tree in which every parent is ≤ its children (in a min-heap). It is stored in an array.
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Trees](https://www.youtube.com/watch?v=oSWTXtMglKE) · HackerRank
+- [Binary tree traversals: preorder, inorder, postorder and level order](https://www.youtube.com/watch?v=OXy4pLq_XZs) · Logic Lambda
+
+</div>
 
 #### Rules and formulas
 
@@ -645,6 +724,17 @@ Popping the minimum returns 1 and leaves [3, 5, 8].
 
 **Breadth-first search (BFS)** uses a **queue** and visits nodes in rings: first the start node, then all nodes 1 edge away, then 2 edges away, and so on. That is why BFS finds **shortest paths in unweighted graphs**. **Depth-first search (DFS)** uses a **stack**, or recursion, and goes as deep as possible before backtracking. Both run in O(V + E) with adjacency lists. When the question says "visit neighbours in ascending order", follow that rule exactly.
 
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [Graph search, DFS and BFS](https://www.youtube.com/watch?v=zaBhtODEL0w) · HackerRank
+- [Dijkstra's algorithm](https://www.youtube.com/watch?v=GazC3A4OQTE) · Computerphile
+- [Bellman–Ford in 5 minutes](https://www.youtube.com/watch?v=obWXjtg0L64) · Michael Sambol
+
+</div>
+
 #### Rules and formulas
 
 | | BFS | DFS |
@@ -656,6 +746,7 @@ Popping the minimum returns 1 and leaves [3, 5, 8].
 
 - Iterative DFS that matches the recursive order: pop a node; if it has already been visited, skip it; otherwise visit it and push its unvisited neighbours in **descending** order, so the smallest is popped next.
 - Weighted shortest paths need Dijkstra (no negative weights), not BFS.
+- **Dijkstra** repeatedly takes the unvisited node with the smallest known distance and **finalises** it. That is safe only if no edge is negative: a later path can never come back cheaper. With a negative edge it can, so the finalised distance may be wrong. Use **Bellman–Ford** (O(VE)) instead. If there is a negative **cycle**, no shortest path exists.
 
 #### Worked example
 
@@ -699,6 +790,16 @@ BFS order: **A, B, C, D, E, F**. The distances from A are B, C = 1; D, E, F = 2.
 
 DFS order: **A, B, D, E, F, C**. A recursive DFS gives the same order: A → B → D, back to B → E → F → C.
 
+**Why Dijkstra fails with a negative edge.** This is a directed graph: A → B costs 2, A → C costs 5 and C → B costs −4. Start at A.
+
+| Step | Take (smallest distance) | Finalised | Distances after |
+| --- | --- | --- | --- |
+| 1 | A (0) | A | B = 2, C = 5 |
+| 2 | B (2) | A, B | B = 2, C = 5 |
+| 3 | C (5) | A, B, C | C → B would give 5 − 4 = 1, but B is already final |
+
+Dijkstra reports **B = 2**. The true shortest path is A → C → B, which costs 5 − 4 = **1**.
+
 #### Exam traps and shortcuts
 
 <div class="lesson-note lesson-note--warning" markdown="1">
@@ -707,6 +808,7 @@ DFS order: **A, B, D, E, F, C**. A recursive DFS gives the same order: A → B �
 - In DFS, the order you push neighbours decides the visit order. To visit the smallest first, push them in descending order.
 - Don't visit a node twice. Keep a visited set, especially in graphs with cycles (A–B–E–F–C–A above is a cycle).
 - Check the options for the start node first. Every BFS or DFS order must begin with it.
+- Dijkstra needs non-negative weights. A negative edge can make it finalise a node too early, so it may return a wrong distance. That is different from never finishing.
 
 </div>
 
@@ -741,6 +843,15 @@ F, C, A, B, D, E. The search goes F → C → A → B → D, backtracks to B, th
 #### In 30 seconds
 
 A recursive function needs a **base case** and a step that moves towards it. Its running time is a **recurrence** such as T(n) = 2T(n/2) + n. Solve divide-and-conquer recurrences with the Master theorem. **Dynamic programming** (DP) speeds up recursion when the subproblems overlap: store each answer the first time you compute it (memoisation, top-down) or fill a table (bottom-up). Naive Fibonacci is O(2ⁿ). Memoised Fibonacci is O(n).
+
+
+<div class="lesson-note lesson-note--tip" markdown="1">
+
+**▶ Watch**
+
+- [What is dynamic programming and how to use it](https://www.youtube.com/watch?v=vYquumk4nWw) · CS Dojo
+
+</div>
 
 #### Rules and formulas
 
