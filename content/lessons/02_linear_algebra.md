@@ -217,6 +217,7 @@ $$
 <div class="lesson-note lesson-note--warning" markdown="1">
 
 - Check shapes first. If an option has the wrong shape, eliminate it without computing.
+- "Which product is **not** possible?" Write the shapes side by side and compare only the two inner numbers. $(2 \times 2)(3 \times 3)$ fails because $2 \neq 3$. A square matrix can still be the wrong size.
 - $(AB)^{\top} = B^{\top}A^{\top}$ and $(AB)^{-1} = B^{-1}A^{-1}$: the order reverses (like taking off socks and shoes). "$A^{\top}B^{\top}$" is the trap.
 - If the question asks for one entry, compute only that row-times-column.
 - $A^{\top}A$ is always square and symmetric, whatever the shape of $A$.
@@ -521,6 +522,7 @@ $$
 | Rank bound | $\text{rank} \le \min(m, n)$ for an $m \times n$ matrix |
 | Square $n \times n$ | invertible $\iff$ rank $= n$ $\iff$ nullity $= 0$ $\iff \det \neq 0$ |
 | Rank of a product | $\text{rank}(AB) \le \min(\text{rank } A, \text{rank } B)$ |
+| $AB = I_m$ with $A$ $m \times n$, $B$ $n \times m$ | $\text{rank } A = \text{rank } B = m$, which needs $n \ge m$ |
 | Outer product | $uv^{\top}$ with $u, v \neq 0$ has rank 1 |
 
 - $Ax = b$ has a solution exactly when $b$ is in the column space.
@@ -565,6 +567,7 @@ $$
 - Before eliminating, look for a row (or column) that is a multiple or sum of others. That alone often gives the rank.
 - For a square matrix, $\det \neq 0$ means full rank immediately.
 - Rank never exceeds the smaller dimension: a 3×5 matrix has rank at most 3.
+- If $AB = I_m$, then $m = \text{rank}(AB) \le \min(\text{rank } A, \text{rank } B)$, and neither rank can be above $m$. So both ranks are exactly $m$, not $n$.
 - Row operations change the column space but not the nullspace or the rank.
 - "Are $Av_1, \dots, Av_k$ independent?" Check $\det A$ first. Non-zero and the $v_i$ independent means yes. If the $v_i$ are already dependent, the answer is no whatever $A$ is.
 
@@ -593,6 +596,14 @@ Yes. Rank $= 5 - 0 = 5$, which is full rank, so $\det \neq 0$.
 <details><summary>Show answer</summary>
 
 Rank 1. Every row is a multiple of $v^{\top}$: the rows are $1 \cdot (4, 5)$, $2 \cdot (4, 5)$, $3 \cdot (4, 5)$, so there is only one independent direction.
+
+</details>
+
+5. $A$ is $2 \times 5$, $B$ is $5 \times 2$ and $AB = I_2$. What are $\text{rank } A$ and $\text{rank } B$?
+
+<details><summary>Show answer</summary>
+
+Both are 2. $\text{rank}(AB) = \text{rank}(I_2) = 2$, and that is at most each rank. No rank can exceed the smaller dimension, 2.
 
 </details>
 

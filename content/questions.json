@@ -679,6 +679,57 @@
   "explain": "If $c_1Av_1 + c_2Av_2 + c_3Av_3 = 0$, multiplying by $A^{-1}$ gives $c_1v_1 + c_2v_2 + c_3v_3 = 0$, so every $c_i = 0$. An invertible map keeps independence."
  },
  {
+  "topic": "Linear algebra",
+  "sample": true,
+  "q": "Which of the following matrix multiplications would not be possible?",
+  "options": [
+   "a 2×2 matrix with a 3×3",
+   "a 4×3 matrix with a 3×3",
+   "a 5×6 matrix with a 6×3",
+   "a 5×3 matrix with a 3×3 matrix"
+  ],
+  "answer": 0,
+  "explain": "A product $(m \\times n)(p \\times q)$ needs the inner sizes to match, $n = p$. For 2×2 with 3×3 they are 2 and 3. The others match: 3 = 3, 6 = 6, 3 = 3."
+ },
+ {
+  "topic": "Linear algebra",
+  "sample": true,
+  "q": "Let $A$ be an $m \\times n$ matrix, $B$ an $n \\times m$ matrix and $E$ the unit matrix of order $m$. If $AB = E$, then, with $r(X)$ the rank of a matrix $X$:",
+  "options": [
+   "$r(A) = m,\\ r(B) = n$",
+   "$r(A) = m,\\ r(B) = m$",
+   "$r(A) = n,\\ r(B) = n$",
+   "$r(A) = n,\\ r(B) = m$"
+  ],
+  "answer": 1,
+  "fixed": true,
+  "explain": "$m = r(E) = r(AB) \\le \\min(r(A), r(B))$. Neither rank can exceed $m$, since $A$ has $m$ rows and $B$ has $m$ columns. So $r(A) = r(B) = m$."
+ },
+ {
+  "topic": "Linear algebra",
+  "q": "$A$ is $2 \\times 3$ and $B$ is $3 \\times 2$. Which of $AB$, $BA$, $A^2$ and $B^2$ are defined?",
+  "options": [
+   "$AB$ and $BA$ only",
+   "$AB$ only",
+   "All four",
+   "$A^2$ and $B^2$ only"
+  ],
+  "answer": 0,
+  "explain": "$AB$ is $(2 \\times 3)(3 \\times 2)$ and $BA$ is $(3 \\times 2)(2 \\times 3)$: both match. $A^2 = (2 \\times 3)(2 \\times 3)$ fails (3 ≠ 2), and so does $B^2$. Only square matrices can be squared."
+ },
+ {
+  "topic": "Linear algebra",
+  "q": "$A$ is $4 \\times 2$ and $B$ is $2 \\times 4$. Can $AB$ equal the $4 \\times 4$ identity matrix?",
+  "options": [
+   "No: $\\text{rank}(AB) \\le 2$, but $I_4$ has rank 4",
+   "Yes, for a suitable choice of $A$ and $B$",
+   "Only if $A$ and $B$ are orthogonal",
+   "Only if $BA = I_2$"
+  ],
+  "answer": 0,
+  "explain": "$\\text{rank}(AB) \\le \\min(\\text{rank } A, \\text{rank } B) \\le 2$, while $I_4$ needs rank 4. ($BA = I_2$ is possible, because there the rank needed is only 2.)"
+ },
+ {
   "topic": "Probability",
   "q": "20% of emails are spam. A filter flags 90% of spam emails and 10% of non-spam emails. An email is flagged. What is $P(\\text{spam} \\mid \\text{flagged})$?",
   "options": [
@@ -943,6 +994,56 @@
   "explain": "$e^x = 1 + x + \\frac{x^2}{2} + \\cdots$, so the top is $\\frac{x^2}{2} + \\cdots$. Dividing by $x^2$ leaves $\\frac{1}{2}$."
  },
  {
+  "topic": "Calculus & trig",
+  "sample": true,
+  "q": "Find the slope of the line: $5x - 5y = 7$",
+  "options": [
+   "0",
+   "1",
+   "0.5",
+   "2"
+  ],
+  "answer": 1,
+  "fixed": true,
+  "explain": "$5y = 5x - 7$, so $y = x - \\frac{7}{5}$. The coefficient of $x$ is the slope: 1."
+ },
+ {
+  "topic": "Calculus & trig",
+  "q": "What is the slope of the line $3x + 6y = 12$?",
+  "options": [
+   "$-\\frac{1}{2}$",
+   "$\\frac{1}{2}$",
+   "$-2$",
+   "$3$"
+  ],
+  "answer": 0,
+  "explain": "$6y = -3x + 12$, so $y = -\\frac{1}{2}x + 2$. Shortcut: slope $= -\\frac{a}{b} = -\\frac{3}{6}$."
+ },
+ {
+  "topic": "Calculus & trig",
+  "q": "What is the slope of the line through $(1, 2)$ and $(3, 8)$?",
+  "options": [
+   "$3$",
+   "$\\frac{1}{3}$",
+   "$6$",
+   "$2$"
+  ],
+  "answer": 0,
+  "explain": "$\\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3$."
+ },
+ {
+  "topic": "Calculus & trig",
+  "q": "A line is perpendicular to $y = 2x + 1$. What is its slope?",
+  "options": [
+   "$-\\frac{1}{2}$",
+   "$2$",
+   "$-2$",
+   "$\\frac{1}{2}$"
+  ],
+  "answer": 0,
+  "explain": "Perpendicular slopes multiply to $-1$: $2 \\cdot m = -1$, so $m = -\\frac{1}{2}$."
+ },
+ {
   "topic": "Python",
   "q": "What does this print?",
   "code": "s = \"Hello World\"\nprint(s.find(\"o\"), s.find(\"o\", 5), s.find(\"z\"), s[-5:].lower())",
@@ -1086,6 +1187,49 @@
   "explain": "The missing colon after `if x > 2` is a syntax error. Python parses the whole file before running it, so even the first print never runs."
  },
  {
+  "topic": "Python",
+  "sample": true,
+  "q": "What is the output of the following code?",
+  "code": "i = 23\ns = 0\nwhile (true)\n    s = s + mod(i,3) // mod is the modulus operator\n    i = i - 7\n    if i<0\n        break\n    end if\nend while\nprint(s)",
+  "options": [
+   "3",
+   "5",
+   "7",
+   "Infinite loop"
+  ],
+  "answer": 1,
+  "fixed": true,
+  "explain": "Trace it: i = 23 adds 2 (s = 2), i = 16 adds 1 (s = 3), i = 9 adds 0 (s = 3), i = 2 adds 2 (s = 5). Then i = −5 < 0, so the loop breaks and prints 5."
+ },
+ {
+  "topic": "Python",
+  "q": "This is pseudocode, where mod is the remainder. What does it print?",
+  "code": "i = 10\ns = 0\nwhile (i > 0)\n    s = s + mod(i, 4)\n    i = i - 3\nend while\nprint(s)",
+  "options": [
+   "6",
+   "5",
+   "7",
+   "Infinite loop"
+  ],
+  "answer": 0,
+  "fixed": true,
+  "explain": "i = 10 adds 2 (s = 2), i = 7 adds 3 (s = 5), i = 4 adds 0 (s = 5), i = 1 adds 1 (s = 6). Then i = −2, the condition fails, and it prints 6."
+ },
+ {
+  "topic": "Python",
+  "q": "What does this pseudocode do?",
+  "code": "i = 1\nwhile (i != 10)\n    i = i + 2\nend while\nprint(i)",
+  "options": [
+   "Prints 9",
+   "Prints 10",
+   "Prints 11",
+   "Infinite loop"
+  ],
+  "answer": 3,
+  "fixed": true,
+  "explain": "i takes the values 1, 3, 5, 7, 9, 11, 13, … It is always odd, so it never equals 10 and the loop never stops."
+ },
+ {
   "topic": "DSA",
   "q": "What does this code print?",
   "code": "class Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\n\nhead = None\nfor v in [4, 8, 15]:\n    head = Node(v, head)\nhead.next = head.next.next\nnode = head\nwhile node:\n    print(node.val, end=\" \")\n    node = node.next",
@@ -1196,6 +1340,43 @@
   ],
   "answer": 0,
   "explain": "Count +1 for each opener and −1 for each closer: 1, 2, 1, 2, 3, 2, 1, 0. The peak is 3."
+ },
+ {
+  "topic": "DSA",
+  "sample": true,
+  "q": "Which of the following principles is followed in a stack data structure?",
+  "options": [
+   "Last in first out",
+   "Last in last out",
+   "First in last out",
+   "First in first out"
+  ],
+  "answer": 0,
+  "explain": "A stack adds and removes at the same end, so the last item pushed is the first popped (LIFO). First in, first out (FIFO) is a queue."
+ },
+ {
+  "topic": "DSA",
+  "q": "Which principle does a queue follow?",
+  "options": [
+   "First in first out",
+   "Last in first out",
+   "First in last out",
+   "Random access"
+  ],
+  "answer": 0,
+  "explain": "Items join at the back and leave from the front, so the first in is the first out (FIFO). A stack is LIFO."
+ },
+ {
+  "topic": "DSA",
+  "q": "Which of these is NOT a typical use of a stack?",
+  "options": [
+   "Breadth-first search of a graph",
+   "Function calls and recursion",
+   "Undo in a text editor",
+   "Checking balanced brackets"
+  ],
+  "answer": 0,
+  "explain": "BFS visits nodes level by level, which needs a queue (FIFO). The other three rely on last in, first out."
  },
  {
   "topic": "OOP, logic & CS",

@@ -214,6 +214,19 @@ $$
 
 *In words: differentiate the first and keep the second, plus keep the first and differentiate the second.*
 
+**Straight lines.** The slope is the derivative of a line, and it is the same everywhere along it.
+
+| Given | Slope $m$ |
+| --- | --- |
+| $y = mx + c$ | the number in front of $x$ |
+| $ax + by = c$ | rearrange to $y = -\frac{a}{b}x + \frac{c}{b}$, so $m = -\frac{a}{b}$ |
+| Two points $(x_1, y_1)$, $(x_2, y_2)$ | $\frac{y_2 - y_1}{x_2 - x_1}$ |
+| Parallel lines | same slope |
+| Perpendicular lines | $m_1 m_2 = -1$, so $m_2 = -\frac{1}{m_1}$ |
+| Horizontal / vertical line | $0$ / undefined |
+
+*Example:* $5x - 5y = 7$ gives $5y = 5x - 7$, so $y = x - \frac{7}{5}$ and the slope is $\mathbf{1}$.
+
 #### Worked example
 
 **Example 1 (chain rule).** $f(x) = (3x^2 + 1)^5$. Find $f'(1)$.
@@ -248,6 +261,7 @@ $$
 - Quotient rule: the top is $u'v - uv'$ ($u'$ first). Getting the order wrong flips the sign.
 - $\frac{d}{dx}\ln(g(x)) = \frac{g'(x)}{g(x)}$. For example, $\frac{d}{dx}\ln(x^2 + 1) = \frac{2x}{x^2 + 1}$.
 - $\frac{d}{dx}e^x = e^x$, but $\frac{d}{dx}x^n = n x^{n-1}$. Do not apply the power rule to $e^x$.
+- Slope of $ax + by = c$ is $-\frac{a}{b}$. Watch the sign: $5x - 5y = 7$ has slope $+1$, but $5x + 5y = 7$ has slope $-1$.
 
 </div>
 
@@ -270,6 +284,16 @@ $$
 **Step 1 — Product rule.** $\sin x + x\cos x$.
 
 **Step 2 — Plug in $x = \pi$.** $\sin\pi + \pi\cos\pi = 0 + \pi \cdot (-1) = \mathbf{-\pi}$.
+
+</details>
+
+3. What is the slope of $2x + 4y = 9$?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Solve for $y$.** $4y = -2x + 9$, so $y = -\frac{1}{2}x + \frac{9}{4}$.
+
+**Step 2 — Read the slope.** $\mathbf{-\tfrac{1}{2}}$. (Shortcut: $-\frac{a}{b} = -\frac{2}{4}$.)
 
 </details>
 

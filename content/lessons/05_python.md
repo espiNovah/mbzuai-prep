@@ -186,6 +186,7 @@ print(1 + 2 * 3 ** 2 // 4)
 
 - **While-loop checklist:** (1) Is the condition true at the start? If not, the body never runs. (2) Does the counter change every pass? If not, the loop never ends. (3) Does the work come before or after the `break` or the increment? That decides whether the last value is counted.
 - After a `for` loop ends, the loop variable keeps its **last** value.
+- **Pseudocode:** some questions are not real Python. `mod(i, 3)` means `i % 3`. `while (true) … end while` is `while True:`, and `end if` just closes the `if`. `//` may start a comment there, not mean floor division. Trace it exactly like Python.
 
 #### Worked example
 
@@ -259,6 +260,7 @@ no even number
 - `break` in an inner loop only leaves the inner loop. The outer loop carries on.
 - The `else` on a loop means "no break happened". It is not "the condition was false once".
 - Changing the loop variable inside a `for` loop (`i += 5`) does not skip values. The next pass takes the next value from the range.
+- A `while i != 10` loop whose counter jumps over 10 (for example 1, 3, 5, …, 9, 11) never stops. Look for "Infinite loop" among the options.
 
 </div>
 
@@ -323,6 +325,36 @@ print(x, len(range(10, 0, -2)))
 ```
 
 `x` keeps its last value, 4. The second range is 10, 8, 6, 4, 2, which is 5 values.
+
+</details>
+
+**Q4.** This is pseudocode, where `mod` is the remainder. What does it print?
+
+```text
+i = 20
+s = 0
+while (true)
+    s = s + mod(i, 4)
+    i = i - 6
+    if i < 0
+        break
+    end if
+end while
+print(s)
+```
+
+<details><summary>Show answer</summary>
+
+```text
+4
+```
+
+| i before | mod(i, 4) | s | i after |
+| --- | --- | --- | --- |
+| 20 | 0 | 0 | 14 |
+| 14 | 2 | 2 | 8 |
+| 8 | 0 | 2 | 2 |
+| 2 | 2 | 4 | −4, so break |
 
 </details>
 
