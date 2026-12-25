@@ -1,6 +1,7 @@
 [
  {
-  "topic": "OOP, logic & CS",
+  "id": "ml-001",
+  "topic": "ML basics",
   "sample": true,
   "q": "Which statement is true?",
   "options": [
@@ -11,10 +12,18 @@
   ],
   "answer": 2,
   "explain": "Logistic regression outputs a class probability, so it is a classifier despite its name.",
+  "why_wrong": [
+   "True, but logistic regression's statement is also true, so this misses the combined option.",
+   "True, but linear regression's statement is also true, so this misses the combined option.",
+   null,
+   "Takes logistic regression's name literally; it outputs a class probability, so it is a classifier."
+  ],
+  "lesson": "ml-basics/types-of-machine-learning",
   "fixed": true
  },
  {
-  "topic": "OOP, logic & CS",
+  "id": "ml-002",
+  "topic": "ML basics",
   "sample": true,
   "q": "In gradient descent, the derivative of the loss $L$ is taken with respect to:",
   "options": [
@@ -25,9 +34,17 @@
   ],
   "answer": 2,
   "explain": "**Update rule:** $w \\leftarrow w - \\eta \\, \\frac{\\partial L}{\\partial w}$. *In words: nudge each weight $w$ a small step ($\\eta$) downhill on the loss.* The weights are what we change, so we need the slope of $L$ with respect to the weights.",
+  "why_wrong": [
+   "Inputs are fixed data; gradient descent changes the weights, so it needs the slope with respect to them.",
+   "Activation derivatives appear inside backpropagation, but the update needs $\\partial L/\\partial w$ for the weights.",
+   null,
+   "The weights are the correct answer; the update rule is $w \\leftarrow w - \\eta\\,\\partial L/\\partial w$."
+  ],
+  "lesson": "ml-basics/loss-and-gradient-descent",
   "fixed": true
  },
  {
+  "id": "la-001",
   "topic": "Linear algebra",
   "sample": true,
   "q": "Find $\\alpha, \\beta, \\gamma$ with $2\\sin\\alpha - \\cos\\beta + 3\\tan\\gamma = 3$, $4\\sin\\alpha + 2\\cos\\beta - 2\\tan\\gamma = 2$ and $6\\sin\\alpha - 3\\cos\\beta + \\tan\\gamma = 9$.",
@@ -38,9 +55,17 @@
    "$(\\tfrac{\\pi}{2}, \\pi, 0)$"
   ],
   "answer": 3,
-  "explain": "**Step 1 — Rename.** Let $x = \\sin\\alpha$, $y = \\cos\\beta$, $z = \\tan\\gamma$. Solving the linear system gives $x = 1$, $y = -1$, $z = 0$. **Step 2 — Back to angles.** $\\sin\\alpha = 1 \\Rightarrow \\alpha = \\tfrac{\\pi}{2}$; $\\cos\\beta = -1 \\Rightarrow \\beta = \\pi$; $\\tan\\gamma = 0 \\Rightarrow \\gamma = 0$. **Shortcut:** plugging in the options is faster. Check equation 1: $2(1) - (-1) + 3(0) = 3$."
+  "explain": "**Step 1 — Rename.** Let $x = \\sin\\alpha$, $y = \\cos\\beta$, $z = \\tan\\gamma$. Solving the linear system gives $x = 1$, $y = -1$, $z = 0$. **Step 2 — Back to angles.** $\\sin\\alpha = 1 \\Rightarrow \\alpha = \\tfrac{\\pi}{2}$; $\\cos\\beta = -1 \\Rightarrow \\beta = \\pi$; $\\tan\\gamma = 0 \\Rightarrow \\gamma = 0$. **Shortcut:** plugging in the options is faster. Check equation 1: $2(1) - (-1) + 3(0) = 3$.",
+  "why_wrong": [
+   "Takes $\\cos\\beta = 1$ and $\\tan\\gamma = 1$; equation 1 then gives $2 - 1 + 3 = 4$, not 3.",
+   "Uses $\\alpha = \\pi$, but $\\sin\\pi = 0$; equation 1 then gives $0$, not 3.",
+   "Gets $\\alpha$ and $\\beta$ right but takes $\\tan\\gamma = 1$; equation 1 gives $2 + 1 + 3 = 6$, not 3.",
+   null
+  ],
+  "lesson": "linear-algebra/solving-linear-systems-and-inverses"
  },
  {
+  "id": "prob-001",
   "topic": "Probability",
   "sample": true,
   "q": "A bag holds 6 red and 2 blue balls. Two are drawn without replacement. What is $P(\\text{second ball is red})$?",
@@ -51,9 +76,26 @@
    "$\\tfrac{3}{8}$"
   ],
   "answer": 0,
-  "explain": "**Step 1 — Red then red:** $\\tfrac{6}{8} \\cdot \\tfrac{5}{7} = \\tfrac{30}{56}$. **Step 2 — Blue then red:** $\\tfrac{2}{8} \\cdot \\tfrac{6}{7} = \\tfrac{12}{56}$. **Step 3 — Add:** $\\tfrac{30}{56} + \\tfrac{12}{56} = \\tfrac{42}{56} = \\tfrac{3}{4}$. Shortcut: if you know nothing about the first ball, the second draw is just as likely to be red as the first, $\\tfrac{6}{8} = \\tfrac{3}{4}$. Copies of the samples that say 5/8 are wrong."
+  "explain": "**Step 1 — Red then red:** $\\tfrac{6}{8} \\cdot \\tfrac{5}{7} = \\tfrac{30}{56}$. **Step 2 — Blue then red:** $\\tfrac{2}{8} \\cdot \\tfrac{6}{7} = \\tfrac{12}{56}$. **Step 3 — Add:** $\\tfrac{30}{56} + \\tfrac{12}{56} = \\tfrac{42}{56} = \\tfrac{3}{4}$. Shortcut: if you know nothing about the first ball, the second draw is just as likely to be red as the first, $\\tfrac{6}{8} = \\tfrac{3}{4}$. Copies of the samples that say 5/8 are wrong.",
+  "why_wrong": [
+   null,
+   "Uses 5 red out of 8 balls, mixing the after-one-red count with the full bag.",
+   "This is P(second ball is blue), not red.",
+   "Halves 3/4 for no reason; with nothing known about the first ball, the second is as likely red as the first."
+  ],
+  "lesson": "probability/drawing-without-replacement",
+  "check": {
+   "expr": "6/8*5/7 + 2/8*6/7",
+   "values": [
+    0.75,
+    0.625,
+    0.25,
+    0.375
+   ]
+  }
  },
  {
+  "id": "dsa-001",
   "topic": "DSA",
   "sample": true,
   "q": "In the worst case, how many comparisons does it take to search a singly linked list of length n?",
@@ -64,9 +106,17 @@
    "n"
   ],
   "answer": 3,
-  "explain": "There is no random access, so the search can scan every node."
+  "explain": "There is no random access, so the search can scan every node.",
+  "why_wrong": [
+   "Assumes binary search works, but a linked list has no random access to jump to the middle.",
+   "Gives the average case for a value that is present, not the worst case.",
+   "Applies a binary-search count, which needs random access a linked list lacks.",
+   null
+  ],
+  "lesson": "dsa/linked-lists-in-python"
  },
  {
+  "id": "py-001",
   "topic": "Python",
   "sample": true,
   "q": "Which loop prints the same total as summing 1 to 100 with a for loop (5050)?",
@@ -78,9 +128,17 @@
   ],
   "code_options": true,
   "answer": 3,
-  "explain": "The first never runs (it prints 0), the second never ends (no increment), and the third breaks before adding 100 (it prints 4950)."
+  "explain": "The first never runs (it prints 0), the second never ends (no increment), and the third breaks before adding 100 (it prints 4950).",
+  "why_wrong": [
+   "The condition `c >= 100` is false when c = 1, so the body never runs and it prints 0.",
+   "`c` never changes, so `c <= 100` stays true and the loop never ends.",
+   "It checks `c == 100` before adding, so 100 is never added and the total is 4950.",
+   null
+  ],
+  "lesson": "python/loops-and-ranges"
  },
  {
+  "id": "la-002",
   "topic": "Linear algebra",
   "q": "$A$ is $3 \\times 4$ and $B$ is $4 \\times 2$. What is the shape of $AB$?",
   "options": [
@@ -90,9 +148,17 @@
    "Undefined"
   ],
   "answer": 0,
-  "explain": "$(3 \\times \\underline{4})(\\underline{4} \\times 2)$: the inner sizes (4 and 4) match, so $AB$ exists, and the outer sizes give the shape, $3 \\times 2$."
+  "explain": "$(3 \\times \\underline{4})(\\underline{4} \\times 2)$: the inner sizes (4 and 4) match, so $AB$ exists, and the outer sizes give the shape, $3 \\times 2$.",
+  "why_wrong": [
+   null,
+   "Reads the inner sizes, which only need to match, instead of the outer sizes.",
+   "Writes the outer sizes in reverse order; rows come from $A$, columns from $B$.",
+   "Compares the wrong sizes; the inner sizes 4 and 4 match, so $AB$ exists."
+  ],
+  "lesson": "linear-algebra/matrix-shapes-and-products"
  },
  {
+  "id": "la-003",
   "topic": "Linear algebra",
   "q": "$\\det\\begin{bmatrix} 2 & 1 \\\\ 4 & 3 \\end{bmatrix} = ?$",
   "options": [
@@ -102,9 +168,26 @@
    "1"
   ],
   "answer": 1,
-  "explain": "For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ the determinant is $ad - bc$ (main diagonal minus the other diagonal): $2 \\cdot 3 - 1 \\cdot 4 = 6 - 4 = 2$."
+  "explain": "For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ the determinant is $ad - bc$ (main diagonal minus the other diagonal): $2 \\cdot 3 - 1 \\cdot 4 = 6 - 4 = 2$.",
+  "why_wrong": [
+   "Adds the two diagonal products ($6 + 4$) instead of subtracting them.",
+   null,
+   "Subtracts in the wrong order: $bc - ad = 4 - 6$.",
+   "Subtracts single entries ($3 - 2$) instead of the diagonal products."
+  ],
+  "lesson": "linear-algebra/determinants",
+  "check": {
+   "expr": "2*3-1*4",
+   "values": [
+    10,
+    2,
+    -2,
+    1
+   ]
+  }
  },
  {
+  "id": "la-004",
   "topic": "Linear algebra",
   "q": "$A$ is $3 \\times 3$ with $\\det(A) = 2$. What is $\\det(2A)$?",
   "options": [
@@ -114,9 +197,26 @@
    "32"
   ],
   "answer": 2,
-  "explain": "$\\det(cA) = c^n \\det(A)$, because each of the $n$ rows is multiplied by $c$. Here $n = 3$: $2^3 \\cdot 2 = 8 \\cdot 2 = 16$. Answering 4 forgets the power."
+  "explain": "$\\det(cA) = c^n \\det(A)$, because each of the $n$ rows is multiplied by $c$. Here $n = 3$: $2^3 \\cdot 2 = 8 \\cdot 2 = 16$. Answering 4 forgets the power.",
+  "why_wrong": [
+   "Uses $\\det(2A) = 2\\det A$, forgetting the power $c^n$.",
+   "Finds the factor $2^3 = 8$ but forgets to multiply by $\\det A = 2$.",
+   null,
+   "Uses $2^4$, as if the matrix were 4×4."
+  ],
+  "lesson": "linear-algebra/determinants",
+  "check": {
+   "expr": "2**3*2",
+   "values": [
+    4,
+    8,
+    16,
+    32
+   ]
+  }
  },
  {
+  "id": "la-005",
   "topic": "Linear algebra",
   "q": "What are the eigenvalues of $\\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix}$?",
   "options": [
@@ -126,9 +226,17 @@
    "−1 and 3"
   ],
   "answer": 0,
-  "explain": "Step 1: trace $= 2 + 2 = 4$ (the sum of the eigenvalues) and $\\det = 2 \\cdot 2 - 1 \\cdot 1 = 3$ (their product). Step 2: two numbers with sum 4 and product 3 are 1 and 3."
+  "explain": "Step 1: trace $= 2 + 2 = 4$ (the sum of the eigenvalues) and $\\det = 2 \\cdot 2 - 1 \\cdot 1 = 3$ (their product). Step 2: two numbers with sum 4 and product 3 are 1 and 3.",
+  "why_wrong": [
+   null,
+   "Reads the diagonal entries, which works only for triangular matrices.",
+   "Matches the trace 4 but not the product: $0 \\cdot 4 \\neq \\det = 3$.",
+   "Sum is 2 and product is $-3$; eigenvalues need sum = trace 4 and product = det 3."
+  ],
+  "lesson": "linear-algebra/eigenvalues-and-eigenvectors"
  },
  {
+  "id": "la-006",
   "topic": "Linear algebra",
   "q": "What is the rank of $\\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 1 & 0 & 1 \\end{bmatrix}$?",
   "options": [
@@ -138,9 +246,26 @@
    "0"
   ],
   "answer": 1,
-  "explain": "Rank = number of independent rows. Row 2 is $2 \\times$ row 1, so it adds nothing new. Row 3 is not a multiple of row 1, so it adds a second direction. Rank $= 2$."
+  "explain": "Rank = number of independent rows. Row 2 is $2 \\times$ row 1, so it adds nothing new. Row 3 is not a multiple of row 1, so it adds a second direction. Rank $= 2$.",
+  "why_wrong": [
+   "Spots that row 2 is twice row 1 but misses that row 3 adds a new direction.",
+   null,
+   "Counts the rows without checking whether any row depends on the others.",
+   "Only the zero matrix has rank 0; any non-zero entry gives rank at least 1."
+  ],
+  "lesson": "linear-algebra/rank-column-space-and-nullspace",
+  "check": {
+   "expr": "(lambda M: 3 if (M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0])) else 2 if any(M[a][c]*M[b][d]-M[a][d]*M[b][c] for a in range(3) for b in range(3) for c in range(3) for d in range(3)) else int(any(any(r) for r in M)))([[1,2,3],[2,4,6],[1,0,1]])",
+   "values": [
+    1,
+    2,
+    3,
+    0
+   ]
+  }
  },
  {
+  "id": "la-007",
   "topic": "Linear algebra",
   "q": "What is the inverse of $\\begin{bmatrix} 4 & 7 \\\\ 2 & 6 \\end{bmatrix}$?",
   "options": [
@@ -150,9 +275,17 @@
    "It does not exist"
   ],
   "answer": 0,
-  "explain": "Step 1: $\\det = ad - bc = 4 \\cdot 6 - 7 \\cdot 2 = 24 - 14 = 10$ (not 0, so the inverse exists). Step 2: swap the diagonal, negate the off-diagonal, divide by det: $\\tfrac{1}{10}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$. 38 comes from adding $24 + 14$ by mistake."
+  "explain": "Step 1: $\\det = ad - bc = 4 \\cdot 6 - 7 \\cdot 2 = 24 - 14 = 10$ (not 0, so the inverse exists). Step 2: swap the diagonal, negate the off-diagonal, divide by det: $\\tfrac{1}{10}\\begin{bmatrix} 6 & -7 \\\\ -2 & 4 \\end{bmatrix}$. 38 comes from adding $24 + 14$ by mistake.",
+  "why_wrong": [
+   null,
+   "Swaps the diagonal but forgets to negate the off-diagonal entries.",
+   "Adds $24 + 14$ instead of subtracting when computing the determinant.",
+   "Assumes no inverse, but $\\det = 24 - 14 = 10 \\neq 0$."
+  ],
+  "lesson": "linear-algebra/solving-linear-systems-and-inverses"
  },
  {
+  "id": "la-008",
   "topic": "Linear algebra",
   "q": "$u = (1, 2, 2)$ and $v = (2, -2, 1)$. Which is true?",
   "options": [
@@ -162,9 +295,17 @@
    "$u$ and $v$ are parallel"
   ],
   "answer": 0,
-  "explain": "Dot product: $1 \\cdot 2 + 2 \\cdot (-2) + 2 \\cdot 1 = 2 - 4 + 2 = 0$, so they are perpendicular (not parallel). Length: $\\lVert u \\rVert = \\sqrt{1 + 4 + 4} = \\sqrt9 = 3$."
+  "explain": "Dot product: $1 \\cdot 2 + 2 \\cdot (-2) + 2 \\cdot 1 = 2 - 4 + 2 = 0$, so they are perpendicular (not parallel). Length: $\\lVert u \\rVert = \\sqrt{1 + 4 + 4} = \\sqrt9 = 3$.",
+  "why_wrong": [
+   null,
+   "Slips on a sign: the products are $2, -4, 2$, which sum to 0.",
+   "Adds the entries ($1 + 2 + 2$) instead of squaring them and taking the root.",
+   "Parallel needs $v = cu$; a dot product of 0 means perpendicular instead."
+  ],
+  "lesson": "linear-algebra/vectors-angles-and-projections"
  },
  {
+  "id": "la-009",
   "topic": "Linear algebra",
   "q": "Solve $x + y + z = 6$, $2x - y + z = 3$ and $x + 2y - z = 2$.",
   "options": [
@@ -174,9 +315,17 @@
    "(1, 3, 2)"
   ],
   "answer": 0,
-  "explain": "Plug in the options. $(1, 2, 3)$: $1 + 2 + 3 = 6$, $2 - 2 + 3 = 3$, $1 + 4 - 3 = 2$. All three hold; every other option fails at least one equation."
+  "explain": "Plug in the options. $(1, 2, 3)$: $1 + 2 + 3 = 6$, $2 - 2 + 3 = 3$, $1 + 4 - 3 = 2$. All three hold; every other option fails at least one equation.",
+  "why_wrong": [
+   null,
+   "Checks only equation 1; equation 2 gives $4 - 1 + 3 = 6$, not 3.",
+   "Checks only equation 1; equation 2 gives $6 - 2 + 1 = 5$, not 3.",
+   "Checks only equation 1; equation 2 gives $2 - 3 + 2 = 1$, not 3."
+  ],
+  "lesson": "linear-algebra/solving-linear-systems-and-inverses"
  },
  {
+  "id": "la-010",
   "topic": "Linear algebra",
   "q": "$A$ has eigenvalues 1, 2 and 3. What are the eigenvalues of $A^2$, and what is $\\det(A)$?",
   "options": [
@@ -186,9 +335,17 @@
    "1, 2, 3 and 6"
   ],
   "answer": 0,
-  "explain": "$A^k$ has eigenvalues $\\lambda^k$: $1^2, 2^2, 3^2 = 1, 4, 9$. The determinant is the product of the eigenvalues: $1 \\cdot 2 \\cdot 3 = 6$."
+  "explain": "$A^k$ has eigenvalues $\\lambda^k$: $1^2, 2^2, 3^2 = 1, 4, 9$. The determinant is the product of the eigenvalues: $1 \\cdot 2 \\cdot 3 = 6$.",
+  "why_wrong": [
+   null,
+   "Doubles the eigenvalues (that is $2A$) instead of squaring them.",
+   "Gives $\\det(A^2) = 36$ instead of $\\det A = 6$.",
+   "Forgets that squaring $A$ squares each eigenvalue."
+  ],
+  "lesson": "linear-algebra/eigenvalues-and-eigenvectors"
  },
  {
+  "id": "prob-002",
   "topic": "Probability",
   "q": "Two fair dice are rolled. What is $P(\\text{sum} = 7)$?",
   "options": [
@@ -198,9 +355,26 @@
    "$\\tfrac{5}{36}$"
   ],
   "answer": 0,
-  "explain": "There are $6 \\times 6 = 36$ equally likely outcomes. Six of them sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So $P = \\tfrac{6}{36} = \\tfrac{1}{6}$."
+  "explain": "There are $6 \\times 6 = 36$ equally likely outcomes. Six of them sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). So $P = \\tfrac{6}{36} = \\tfrac{1}{6}$.",
+  "why_wrong": [
+   null,
+   "Counts only 3 unordered pairs and forgets that (1,6) and (6,1) are different outcomes.",
+   "Uses the target sum 7 as the count of good outcomes.",
+   "Gives P(sum = 6) or P(sum = 8), which have 5 ordered pairs; sum 7 has 6."
+  ],
+  "lesson": "probability/counting",
+  "check": {
+   "expr": "sum(1 for a in range(1,7) for b in range(1,7) if a+b==7)/36",
+   "values": [
+    0.16666666666666666,
+    0.08333333333333333,
+    0.19444444444444445,
+    0.1388888888888889
+   ]
+  }
  },
  {
+  "id": "prob-003",
   "topic": "Probability",
   "q": "A disease affects 1% of people. A test detects 99% of cases and has a 5% false-positive rate. What is $P(\\text{disease} \\mid \\text{positive})$?",
   "options": [
@@ -210,9 +384,26 @@
    "5%"
   ],
   "answer": 2,
-  "explain": "Imagine 10,000 people. **Step 1:** 100 are sick, and 99 of them test positive. **Step 2:** 9,900 are healthy, and 5% of them, 495, also test positive. **Step 3:** of the $99 + 495 = 594$ positives, 99 are sick: $\\tfrac{99}{594} = \\tfrac{1}{6} \\approx 16.7\\%$. As probabilities: $\\frac{0.0099}{0.0099 + 0.0495} = \\tfrac{1}{6}$. 99% is the test's sensitivity, not the answer."
+  "explain": "Imagine 10,000 people. **Step 1:** 100 are sick, and 99 of them test positive. **Step 2:** 9,900 are healthy, and 5% of them, 495, also test positive. **Step 3:** of the $99 + 495 = 594$ positives, 99 are sick: $\\tfrac{99}{594} = \\tfrac{1}{6} \\approx 16.7\\%$. As probabilities: $\\frac{0.0099}{0.0099 + 0.0495} = \\tfrac{1}{6}$. 99% is the test's sensitivity, not the answer.",
+  "why_wrong": [
+   "Gives the sensitivity $P(\\text{positive} \\mid \\text{disease})$, the reverse of what is asked.",
+   "Guesses a coin-flip instead of counting how many positives come from healthy people.",
+   null,
+   "Gives the false-positive rate, which is a chance about healthy people, not the answer."
+  ],
+  "lesson": "probability/bayes-rule-and-total-probability",
+  "check": {
+   "expr": "0.01*0.99/(0.01*0.99 + 0.99*0.05)",
+   "values": [
+    0.99,
+    0.5,
+    0.16666666666666666,
+    0.05
+   ]
+  }
  },
  {
+  "id": "prob-004",
   "topic": "Probability",
   "q": "Three fair coins are tossed. What is $P(\\text{at least one head})$?",
   "options": [
@@ -222,9 +413,26 @@
    "$\\tfrac{3}{8}$"
   ],
   "answer": 2,
-  "explain": "Use the opposite event. $P(\\text{no heads}) = \\left(\\tfrac{1}{2}\\right)^3 = \\tfrac{1}{8}$ (only TTT). So $P(\\text{at least one head}) = 1 - \\tfrac{1}{8} = \\tfrac{7}{8}$."
+  "explain": "Use the opposite event. $P(\\text{no heads}) = \\left(\\tfrac{1}{2}\\right)^3 = \\tfrac{1}{8}$ (only TTT). So $P(\\text{at least one head}) = 1 - \\tfrac{1}{8} = \\tfrac{7}{8}$.",
+  "why_wrong": [
+   "Gives the chance of a head on one toss, ignoring the other two tosses.",
+   "Treats it like two tosses: $1 - (1/2)^2$.",
+   null,
+   "Gives P(exactly 2 heads) or P(exactly 1 head), not P(at least one)."
+  ],
+  "lesson": "probability/counting",
+  "check": {
+   "expr": "1 - 0.5**3",
+   "values": [
+    0.5,
+    0.75,
+    0.875,
+    0.375
+   ]
+  }
  },
  {
+  "id": "prob-005",
   "topic": "Probability",
   "q": "A fair coin is tossed three times. What is $P(\\text{exactly two heads})$?",
   "options": [
@@ -234,9 +442,26 @@
    "$\\tfrac{2}{3}$"
   ],
   "answer": 1,
-  "explain": "There are $2^3 = 8$ outcomes. Choose which 2 tosses are heads: $\\binom{3}{2} = 3$ (HHT, HTH, THH). So $P = \\tfrac{3}{8}$."
+  "explain": "There are $2^3 = 8$ outcomes. Choose which 2 tosses are heads: $\\binom{3}{2} = 3$ (HHT, HTH, THH). So $P = \\tfrac{3}{8}$.",
+  "why_wrong": [
+   "Divides by 4 outcomes, as if order did not matter.",
+   null,
+   "Gives P(at least two heads), which also counts HHH.",
+   "Divides 2 heads by 3 tosses, which is not a probability of this event."
+  ],
+  "lesson": "probability/counting",
+  "check": {
+   "expr": "3/8",
+   "values": [
+    0.25,
+    0.375,
+    0.5,
+    0.6666666666666666
+   ]
+  }
  },
  {
+  "id": "prob-006",
   "topic": "Probability",
   "q": "$X \\sim \\text{Binomial}(10, 0.3)$. What are $E[X]$ and $\\operatorname{Var}(X)$?",
   "options": [
@@ -246,9 +471,17 @@
    "7 and 2.1"
   ],
   "answer": 0,
-  "explain": "For a Binomial, mean $= np = 10 \\times 0.3 = 3$ (the expected number of successes), and variance $= np(1-p) = 10 \\times 0.3 \\times 0.7 = 2.1$."
+  "explain": "For a Binomial, mean $= np = 10 \\times 0.3 = 3$ (the expected number of successes), and variance $= np(1-p) = 10 \\times 0.3 \\times 0.7 = 2.1$.",
+  "why_wrong": [
+   null,
+   "Multiplies $p(1-p) = 0.21$ but forgets to multiply by n.",
+   "Uses the Poisson rule mean = variance, which does not hold for a Binomial.",
+   "Uses the failure chance 0.7 for the mean instead of the success chance 0.3."
+  ],
+  "lesson": "probability/common-distributions"
  },
  {
+  "id": "prob-007",
   "topic": "Probability",
   "q": "$\\operatorname{Var}(X) = 4$. What is $\\operatorname{Var}(3X + 2)$?",
   "options": [
@@ -258,9 +491,26 @@
    "38"
   ],
   "answer": 2,
-  "explain": "Adding 2 shifts every value equally, so the spread does not change: drop it. Multiplying by 3 scales the variance by $3^2 = 9$. So $\\operatorname{Var}(3X + 2) = 9 \\times 4 = 36$."
+  "explain": "Adding 2 shifts every value equally, so the spread does not change: drop it. Multiplying by 3 scales the variance by $3^2 = 9$. So $\\operatorname{Var}(3X + 2) = 9 \\times 4 = 36$.",
+  "why_wrong": [
+   "Multiplies by 3 instead of 9 and keeps the +2.",
+   "Multiplies by 3 instead of $3^2 = 9$.",
+   null,
+   "Squares the 3 correctly but wrongly adds the constant 2."
+  ],
+  "lesson": "probability/discrete-random-variables",
+  "check": {
+   "expr": "3**2*4",
+   "values": [
+    14,
+    12,
+    36,
+    38
+   ]
+  }
  },
  {
+  "id": "prob-008",
   "topic": "Probability",
   "q": "How many 3-person committees chosen from 5 men and 4 women have exactly 2 women?",
   "options": [
@@ -270,9 +520,26 @@
    "20"
   ],
   "answer": 0,
-  "explain": "**Step 1 — Pick the 2 women:** $\\binom{4}{2} = 6$ ways. **Step 2 — Pick 1 man for the last seat:** $\\binom{5}{1} = 5$ ways. **Step 3 — Multiply:** $6 \\times 5 = 30$."
+  "explain": "**Step 1 — Pick the 2 women:** $\\binom{4}{2} = 6$ ways. **Step 2 — Pick 1 man for the last seat:** $\\binom{5}{1} = 5$ ways. **Step 3 — Multiply:** $6 \\times 5 = 30$.",
+  "why_wrong": [
+   null,
+   "Treats the seats as ordered, so each committee is counted twice.",
+   "Counts all 3-person committees, $\\binom{9}{3}$, ignoring the 2-women condition.",
+   "Picks only one woman, $4 \\times 5$, instead of choosing a pair of women."
+  ],
+  "lesson": "probability/counting",
+  "check": {
+   "expr": "(4*3/2)*5",
+   "values": [
+    30,
+    60,
+    84,
+    20
+   ]
+  }
  },
  {
+  "id": "prob-009",
   "topic": "Probability",
   "q": "A and B are independent, with $P(A) = 0.5$ and $P(B) = 0.4$. What is $P(A \\cup B)$ (A or B)?",
   "options": [
@@ -282,9 +549,26 @@
    "0.6"
   ],
   "answer": 1,
-  "explain": "Independent, so the overlap is $P(A \\cap B) = 0.5 \\times 0.4 = 0.2$. Add both and remove the overlap counted twice: $0.5 + 0.4 - 0.2 = 0.7$."
+  "explain": "Independent, so the overlap is $P(A \\cap B) = 0.5 \\times 0.4 = 0.2$. Add both and remove the overlap counted twice: $0.5 + 0.4 - 0.2 = 0.7$.",
+  "why_wrong": [
+   "Adds the two chances without removing the overlap.",
+   null,
+   "Gives the overlap $P(A \\cap B)$, the chance that both happen.",
+   "Gives $P(\\text{not } B)$, or uses a wrong overlap; independent means the overlap is $0.5 \\times 0.4 = 0.2$."
+  ],
+  "lesson": "probability/conditional-probability-and-independence",
+  "check": {
+   "expr": "0.5 + 0.4 - 0.5*0.4",
+   "values": [
+    0.9,
+    0.7,
+    0.2,
+    0.6
+   ]
+  }
  },
  {
+  "id": "py-002",
   "topic": "Python",
   "q": "What does this print?",
   "code": "print(7 // 2, -7 // 2, 7 % 3, 2 ** 3)",
@@ -295,9 +579,20 @@
    "3 -4 2 8"
   ],
   "answer": 1,
-  "explain": "// floors toward negative infinity, so -7 // 2 is -4."
+  "explain": "// floors toward negative infinity, so -7 // 2 is -4.",
+  "why_wrong": [
+   "Rounds −3.5 toward zero; `//` floors toward minus infinity, so `-7 // 2` is −4.",
+   null,
+   "Treats `//` as true division and `**` as multiplication.",
+   "Miscomputes `7 % 3`: 7 = 2·3 + 1, so the remainder is 1."
+  ],
+  "lesson": "python/operators-and-division",
+  "run": {
+   "stdout": "3 -4 1 8\n"
+  }
  },
  {
+  "id": "py-003",
   "topic": "Python",
   "q": "What does this print?",
   "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
@@ -308,9 +603,20 @@
    "[4]"
   ],
   "answer": 1,
-  "explain": "b is the same list object as a, not a copy."
+  "explain": "b is the same list object as a, not a copy.",
+  "why_wrong": [
+   "Assumes `b = a` makes a copy; both names point at the same list.",
+   null,
+   "Appending through an alias is valid; nothing here raises an error.",
+   "Thinks `append` replaces the list instead of adding one item to the end."
+  ],
+  "lesson": "python/lists-and-mutation-traps",
+  "run": {
+   "stdout": "[1, 2, 3, 4]\n"
+  }
  },
  {
+  "id": "py-004",
   "topic": "Python",
   "q": "What does the last line print?",
   "code": "def f(x, lst=[]):\n    lst.append(x)\n    return lst\n\nf(1)\nprint(f(2))",
@@ -321,9 +627,20 @@
    "An error"
   ],
   "answer": 1,
-  "explain": "A mutable default argument is created once and shared between calls."
+  "explain": "A mutable default argument is created once and shared between calls.",
+  "why_wrong": [
+   "Assumes a fresh empty list on each call; the default `[]` is created once and shared.",
+   null,
+   "`append` adds to the end, so 2 comes after 1.",
+   "Mutable defaults are legal Python; they just share state between calls."
+  ],
+  "lesson": "python/functions-scope-and-recursion",
+  "run": {
+   "stdout": "[1, 2]\n"
+  }
  },
  {
+  "id": "py-005",
   "topic": "Python",
   "q": "s = \"mbzuai\". What are s[1:4] and s[::-1]?",
   "options": [
@@ -333,9 +650,17 @@
    "bzu and mbzuai"
   ],
   "answer": 0,
-  "explain": "The end index is excluded, and step −1 reverses the string."
+  "explain": "The end index is excluded, and step −1 reverses the string.",
+  "why_wrong": [
+   null,
+   "Includes index 4; the slice stop is excluded, so `s[1:4]` covers indexes 1–3.",
+   "Counts from 1; index 1 is 'b', the second character.",
+   "`[::-1]` reverses the string; it does not return it unchanged."
+  ],
+  "lesson": "python/strings"
  },
  {
+  "id": "py-006",
   "topic": "Python",
   "q": "What does this list comprehension produce?",
   "code": "[x * x for x in range(5) if x % 2 == 0]",
@@ -346,9 +671,17 @@
    "[4, 16]"
   ],
   "answer": 0,
-  "explain": "x takes the values 0, 2 and 4."
+  "explain": "x takes the values 0, 2 and 4.",
+  "why_wrong": [
+   null,
+   "Keeps the odd values; `x % 2 == 0` keeps the even ones.",
+   "Ignores the `if` filter and squares every value.",
+   "Forgets that range(5) starts at 0, and 0 is even."
+  ],
+  "lesson": "python/lists-and-mutation-traps"
  },
  {
+  "id": "py-007",
   "topic": "Python",
   "q": "What is total after this loop?",
   "code": "total = 0\nfor i in range(1, 10, 3):\n    total += i",
@@ -359,9 +692,26 @@
    "45"
   ],
   "answer": 0,
-  "explain": "i takes the values 1, 4 and 7. The stop value 10 is excluded."
+  "explain": "i takes the values 1, 4 and 7. The stop value 10 is excluded.",
+  "why_wrong": [
+   null,
+   "Includes the stop value 10; i only takes 1, 4 and 7.",
+   "Lists the wrong values; write them out: 1, 4, 7, which sum to 12.",
+   "Ignores the step of 3 and adds every number from 1 to 9."
+  ],
+  "lesson": "python/loops-and-ranges",
+  "check": {
+   "expr": "sum(range(1, 10, 3))",
+   "values": [
+    12,
+    22,
+    15,
+    45
+   ]
+  }
  },
  {
+  "id": "py-008",
   "topic": "Python",
   "q": "How many times does print run?",
   "code": "for i in range(4):\n    for j in range(i):\n        print(i, j)",
@@ -372,9 +722,26 @@
    "4"
   ],
   "answer": 1,
-  "explain": "0 + 1 + 2 + 3 = 6."
+  "explain": "0 + 1 + 2 + 3 = 6.",
+  "why_wrong": [
+   "Treats the inner loop as `range(4)` every time: 4 × 4 = 16.",
+   null,
+   "Counts 1 + 2 + 3 + 4, as if the inner loop were `range(i + 1)`.",
+   "Counts only the outer loop's 4 passes."
+  ],
+  "lesson": "python/loops-and-ranges",
+  "check": {
+   "expr": "sum(1 for i in range(4) for j in range(i))",
+   "values": [
+    16,
+    6,
+    10,
+    4
+   ]
+  }
  },
  {
+  "id": "py-009",
   "topic": "Python",
   "q": "What does f(7) return?",
   "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n * f(n - 2)",
@@ -385,9 +752,26 @@
    "7"
   ],
   "answer": 1,
-  "explain": "7 · 5 · 3 · 1 = 105."
+  "explain": "7 · 5 · 3 · 1 = 105.",
+  "why_wrong": [
+   "Computes 7! by stepping down by 1; the recursive call uses `n - 2`.",
+   null,
+   "Multiplies the even numbers 6 · 4 · 2; starting from 7 and stepping by 2 gives the odd ones.",
+   "Stops after the first call; the function keeps multiplying down to the base case."
+  ],
+  "lesson": "python/functions-scope-and-recursion",
+  "check": {
+   "expr": "7 * 5 * 3 * 1",
+   "values": [
+    5040,
+    105,
+    48,
+    7
+   ]
+  }
  },
  {
+  "id": "py-010",
   "topic": "Python",
   "q": "What happens when fact(5) is called?",
   "code": "def fact(n):\n    return n * fact(n - 1)",
@@ -398,9 +782,17 @@
    "It returns None"
   ],
   "answer": 2,
-  "explain": "There is no base case, so the recursion never stops until Python hits its recursion limit."
+  "explain": "There is no base case, so the recursion never stops until Python hits its recursion limit.",
+  "why_wrong": [
+   "Assumes a base case at 1 like a normal factorial; this function has none.",
+   "Thinks reaching n = 0 makes the product 0 and stops; nothing stops the calls at 0.",
+   null,
+   "Every call reaches `return n * …`, so the function never falls off the end to return None."
+  ],
+  "lesson": "python/functions-scope-and-recursion"
  },
  {
+  "id": "py-011",
   "topic": "Python",
   "q": "To check whether n is prime, the smallest range of divisors you must test is:",
   "options": [
@@ -410,9 +802,17 @@
    "2 to log n"
   ],
   "answer": 2,
-  "explain": "If n = a · b, one of the two factors is at most √n."
+  "explain": "If n = a · b, one of the two factors is at most √n.",
+  "why_wrong": [
+   "Works, but is not the smallest range; factors pair up around √n.",
+   "Still more than needed; any factor above √n has a partner below √n.",
+   null,
+   "Too few: 25 = 5 · 5, and 5 is larger than log 25."
+  ],
+  "lesson": "python/functions-scope-and-recursion"
  },
  {
+  "id": "dsa-002",
   "topic": "DSA",
   "q": "Push 1, 2, 3 onto a stack, pop, push 4, pop, pop. In what order are the elements popped?",
   "options": [
@@ -422,9 +822,17 @@
    "4, 3, 2"
   ],
   "answer": 0,
-  "explain": "LIFO order. Only 1 remains on the stack."
+  "explain": "LIFO order. Only 1 remains on the stack.",
+  "why_wrong": [
+   null,
+   "Pops in insertion order, treating the stack as a queue (FIFO).",
+   "Forgets that 4 was pushed after the first pop, so it is popped next.",
+   "Ignores the first pop, which happens before 4 is pushed."
+  ],
+  "lesson": "dsa/stacks-and-queues"
  },
  {
+  "id": "dsa-003",
   "topic": "DSA",
   "q": "Enqueue 1, 2, 3, dequeue, enqueue 4, dequeue. What is at the front of the queue now?",
   "options": [
@@ -434,9 +842,26 @@
    "4"
   ],
   "answer": 2,
-  "explain": "FIFO order: 1 and then 2 are dequeued, so 3 is at the front."
+  "explain": "FIFO order: 1 and then 2 are dequeued, so 3 is at the front.",
+  "why_wrong": [
+   "Forgets that 1 was dequeued first and has left the queue.",
+   "Counts only one dequeue; two dequeues remove both 1 and 2.",
+   null,
+   "Treats the queue as a stack, so the newest item looks like the front."
+  ],
+  "lesson": "dsa/stacks-and-queues",
+  "check": {
+   "expr": "(lambda q: (q.pop(0), q.append(4), q.pop(0), q[0])[-1])([1, 2, 3])",
+   "values": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
  },
  {
+  "id": "dsa-004",
   "topic": "DSA",
   "q": "Which sort has O(n log n) worst-case time?",
   "options": [
@@ -446,9 +871,17 @@
    "Bubble sort"
   ],
   "answer": 2,
-  "explain": "Quicksort's worst case is O(n²)."
+  "explain": "Quicksort's worst case is O(n²).",
+  "why_wrong": [
+   "Gives quicksort's average case; with bad pivots its worst case is O(n²).",
+   "Insertion sort is O(n) on sorted input but O(n²) in the worst case.",
+   null,
+   "Bubble sort compares neighbours pass after pass: O(n²) in the worst case."
+  ],
+  "lesson": "dsa/sorting"
  },
  {
+  "id": "dsa-005",
   "topic": "DSA",
   "q": "What are the average and worst-case lookup times in a hash table?",
   "options": [
@@ -458,9 +891,17 @@
    "O(n) and O(n)"
   ],
   "answer": 0,
-  "explain": "The worst case happens when every key collides."
+  "explain": "The worst case happens when every key collides.",
+  "why_wrong": [
+   null,
+   "Confuses a hash table with a balanced BST, whose lookups are O(log n).",
+   "Forgets collisions: if every key lands in one bucket, a lookup scans all n keys.",
+   "Ignores hashing, which jumps straight to a bucket on average."
+  ],
+  "lesson": "dsa/hash-tables"
  },
  {
+  "id": "dsa-006",
   "topic": "DSA",
   "q": "Which traversal of a binary search tree visits the keys in sorted order?",
   "options": [
@@ -470,9 +911,17 @@
    "Level order"
   ],
   "answer": 1,
-  "explain": "Inorder visits left, node, right."
+  "explain": "Inorder visits left, node, right.",
+  "why_wrong": [
+   "Preorder puts the root first, before the smaller keys in its left subtree.",
+   null,
+   "Postorder puts the root last, after the larger keys in its right subtree.",
+   "Level order goes row by row, which mixes small and large keys."
+  ],
+  "lesson": "dsa/trees-and-traversals"
  },
  {
+  "id": "dsa-007",
   "topic": "DSA",
   "q": "Solve T(n) = 2T(n/2) + n and T(n) = T(n/2) + 1.",
   "options": [
@@ -482,9 +931,17 @@
    "O(n log n) and O(1)"
   ],
   "answer": 0,
-  "explain": "The first is merge sort and the second is binary search."
+  "explain": "The first is merge sort and the second is binary search.",
+  "why_wrong": [
+   null,
+   "Drops the log n factor: each of the log n levels does n work in total.",
+   "Treats halving as subtracting one, which is the T(n − 1) + n pattern.",
+   "Forgets that halving n until it reaches 1 takes log n steps, not one."
+  ],
+  "lesson": "dsa/recursion-recurrences-and-dynamic-programming"
  },
  {
+  "id": "dsa-008",
   "topic": "DSA",
   "q": "Which data structure does BFS use, and which does DFS use?",
   "options": [
@@ -494,9 +951,17 @@
    "Queue, heap"
   ],
   "answer": 0,
-  "explain": "DFS can also use recursion, which works as an implicit stack."
+  "explain": "DFS can also use recursion, which works as an implicit stack.",
+  "why_wrong": [
+   null,
+   "Swaps them: BFS explores level by level, which needs first in, first out.",
+   "A heap is for Dijkstra's priority queue, not for BFS.",
+   "DFS backtracks to the most recent node, which is a stack, not a heap."
+  ],
+  "lesson": "dsa/graphs-bfs-and-dfs"
  },
  {
+  "id": "dsa-009",
   "topic": "DSA",
   "q": "About how many comparisons does binary search need, at most, on 1,000 sorted items?",
   "options": [
@@ -506,9 +971,26 @@
    "1000"
   ],
   "answer": 0,
-  "explain": "2¹⁰ = 1024, so it needs about log₂ 1000 ≈ 10 comparisons."
+  "explain": "2¹⁰ = 1024, so it needs about log₂ 1000 ≈ 10 comparisons.",
+  "why_wrong": [
+   null,
+   "Divides n by 10 instead of taking log₂ n.",
+   "Assumes linear search on half the items, not halving each time.",
+   "Gives linear search's worst case; binary search halves the range every comparison."
+  ],
+  "lesson": "dsa/binary-search",
+  "check": {
+   "expr": "(1000).bit_length()",
+   "values": [
+    10,
+    100,
+    500,
+    1000
+   ]
+  }
  },
  {
+  "id": "dsa-010",
   "topic": "DSA",
   "q": "What does naive recursive Fibonacci cost, and what does memoisation bring it to?",
   "options": [
@@ -518,9 +1000,17 @@
    "O(2ⁿ) and O(log n)"
   ],
   "answer": 0,
-  "explain": "Memoisation computes each subproblem once."
+  "explain": "Memoisation computes each subproblem once.",
+  "why_wrong": [
+   null,
+   "Underestimates the naive version: the call tree doubles at each level, not n².",
+   "Mixes up the memoised version with the naive one; the naive one is exponential.",
+   "Memoisation still computes each of the n subproblems once, so it is O(n), not O(log n)."
+  ],
+  "lesson": "dsa/recursion-recurrences-and-dynamic-programming"
  },
  {
+  "id": "cs-001",
   "topic": "OOP, logic & CS",
   "q": "What does this print?",
   "code": "class A:\n    def hi(self): return \"A\"\nclass B(A):\n    def hi(self): return \"B\" + super().hi()\nprint(B().hi())",
@@ -531,9 +1021,20 @@
    "AB"
   ],
   "answer": 2,
-  "explain": "B overrides hi and calls the parent's version."
+  "explain": "B overrides hi and calls the parent's version.",
+  "why_wrong": [
+   "Forgets that B overrides hi, so A's version is not called directly.",
+   "Ignores the super().hi() call, which appends A's result.",
+   null,
+   "Puts the parent's result first, but B's string comes before the super() result."
+  ],
+  "lesson": "oop-logic-cs/oop-in-python",
+  "run": {
+   "stdout": "BA\n"
+  }
  },
  {
+  "id": "cs-002",
   "topic": "OOP, logic & CS",
   "q": "What does this print?",
   "code": "class C:\n    count = 0\n    def __init__(self):\n        C.count += 1\n\na, b = C(), C()\nprint(C.count)",
@@ -544,9 +1045,29 @@
    "An error"
   ],
   "answer": 2,
-  "explain": "count is a class attribute, shared by every instance."
+  "explain": "count is a class attribute, shared by every instance.",
+  "why_wrong": [
+   "Thinks each instance gets its own count, leaving the class value at 0.",
+   "Counts only one constructor call; both C() calls increment the shared class attribute.",
+   null,
+   "C.count += 1 inside a method is valid because it names the class explicitly."
+  ],
+  "lesson": "oop-logic-cs/oop-in-python",
+  "check": {
+   "expr": "1 + 1",
+   "values": [
+    0,
+    1,
+    2,
+    null
+   ]
+  },
+  "run": {
+   "stdout": "2\n"
+  }
  },
  {
+  "id": "cs-003",
   "topic": "OOP, logic & CS",
   "q": "Which is equivalent to ¬(p ∧ q), and which to p → q?",
   "options": [
@@ -556,10 +1077,18 @@
    "p ∨ q, and ¬p → ¬q"
   ],
   "answer": 0,
-  "explain": "De Morgan's law and the contrapositive. The converse is not equivalent."
+  "explain": "De Morgan's law and the contrapositive. The converse is not equivalent.",
+  "why_wrong": [
+   null,
+   "Uses ¬p ∧ ¬q, which is the De Morgan form of ¬(p ∨ q), and picks the converse.",
+   "Gets De Morgan right but picks the converse q → p, which is not equivalent.",
+   "Drops the negations entirely and picks the inverse, which is not equivalent."
+  ],
+  "lesson": "oop-logic-cs/propositional-logic"
  },
  {
-  "topic": "OOP, logic & CS",
+  "id": "ml-003",
+  "topic": "ML basics",
   "q": "A model scores 99% on training data and 60% on test data. What is the most likely cause?",
   "options": [
    "Underfitting",
@@ -568,9 +1097,351 @@
    "Too much data"
   ],
   "answer": 1,
-  "explain": "Possible fixes are regularisation, more data, a simpler model or early stopping."
+  "explain": "A big gap between a high training score and a much lower test score means the model memorised the training data, noise included, instead of learning a pattern that generalises: that is overfitting. Fixes include regularisation, more data, a simpler model or early stopping.",
+  "why_wrong": [
+   "Underfitting gives low training accuracy too; 99% on training means the model fits it very well.",
+   null,
+   "A too-small learning rate leaves training accuracy low, not at 99%.",
+   "More data usually shrinks the train–test gap; it does not cause it."
+  ],
+  "lesson": "ml-basics/overfitting-and-generalisation"
  },
  {
+  "id": "ml-004",
+  "topic": "ML basics",
+  "q": "A retailer has purchase histories for 50,000 customers but no labels, and wants to find groups of customers who shop in similar ways. Which approach fits best?",
+  "options": [
+   "Unsupervised learning, e.g. k-means clustering",
+   "Supervised classification, e.g. logistic regression",
+   "Supervised regression, e.g. linear regression",
+   "Reinforcement learning with a reward for each purchase"
+  ],
+  "answer": 0,
+  "explain": "There are no labels and the goal is to discover groups, which is clustering. Clustering is unsupervised; k-means is the standard first choice.",
+  "why_wrong": [
+   null,
+   "Classification needs known class labels for training, and this data has none.",
+   "Regression predicts a known numeric target; here there is no target at all.",
+   "Reinforcement learning needs an agent acting and receiving rewards, not a fixed table of records."
+  ],
+  "lesson": "ml-basics/types-of-machine-learning"
+ },
+ {
+  "id": "ml-005",
+  "topic": "ML basics",
+  "q": "A model must predict tomorrow's maximum temperature in °C from today's weather readings. What type of task is this?",
+  "options": [
+   "Regression",
+   "Classification",
+   "Clustering",
+   "Dimensionality reduction"
+  ],
+  "answer": 0,
+  "explain": "The target is a number on a continuous scale (degrees), so it is regression. Past temperatures give labels, so it is supervised regression.",
+  "why_wrong": [
+   null,
+   "Classification predicts a category; a temperature in °C is a continuous number.",
+   "Clustering is unsupervised grouping; here there is a known numeric target.",
+   "Dimensionality reduction compresses features; it does not predict a target."
+  ],
+  "lesson": "ml-basics/types-of-machine-learning"
+ },
+ {
+  "id": "ml-006",
+  "topic": "ML basics",
+  "q": "A logistic regression model has weight $w = 1.5$ and bias $b = -3$. What probability of class 1 does it output for the input $x = 2$?",
+  "options": [
+   "0.5",
+   "0",
+   "1",
+   "0.73"
+  ],
+  "answer": 0,
+  "explain": "The score is $z = 1.5 \\cdot 2 - 3 = 0$. The sigmoid gives $\\sigma(0) = 1/(1 + e^{0}) = 0.5$, so the input sits on the decision boundary.",
+  "why_wrong": [
+   null,
+   "Reports the score $z = 0$ itself instead of passing it through the sigmoid.",
+   "Assumes a score of zero or more means certainty; the sigmoid only reaches 1 as $z \\to \\infty$.",
+   "This is $\\sigma(1)$; the score here is $z = 0$, not 1."
+  ],
+  "lesson": "ml-basics/types-of-machine-learning",
+  "check": {
+   "expr": "1/(1+2.718281828459045**(-(1.5*2-3)))",
+   "values": [
+    0.5,
+    0,
+    1,
+    0.73
+   ]
+  }
+ },
+ {
+  "id": "ml-007",
+  "topic": "ML basics",
+  "q": "Which of these algorithms is a supervised learning method?",
+  "options": [
+   "k-nearest neighbours (k-NN)",
+   "k-means clustering",
+   "Principal component analysis (PCA)",
+   "Hierarchical clustering"
+  ],
+  "answer": 0,
+  "explain": "k-NN predicts a new point's label from the labels of its k closest training points, so it needs labelled data. The other three work on unlabelled data.",
+  "why_wrong": [
+   null,
+   "Confuses k-means with k-NN because of the shared k; k-means is unsupervised clustering.",
+   "PCA finds directions of high variance without any labels, so it is unsupervised.",
+   "Hierarchical clustering builds groups without labels, so it is unsupervised."
+  ],
+  "lesson": "ml-basics/types-of-machine-learning"
+ },
+ {
+  "id": "ml-008",
+  "topic": "ML basics",
+  "q": "Gradient descent minimises $L(w) = (w - 2)^2$. The current weight is $w = 5$ and the learning rate is $\\eta = 0.1$. What is $w$ after one update?",
+  "options": [
+   "4.4",
+   "5.6",
+   "4.7",
+   "4.1"
+  ],
+  "answer": 0,
+  "explain": "The gradient is $2(w - 2) = 2 \\cdot 3 = 6$. The update is $w \\leftarrow 5 - 0.1 \\cdot 6 = 4.4$, a step toward the minimum at 2.",
+  "why_wrong": [
+   null,
+   "Adds the gradient step instead of subtracting it, moving uphill.",
+   "Forgets the factor 2 from the square and uses a gradient of 3.",
+   "Uses the loss value 9 instead of its derivative."
+  ],
+  "lesson": "ml-basics/loss-and-gradient-descent",
+  "check": {
+   "expr": "5 - 0.1*2*(5-2)",
+   "values": [
+    4.4,
+    5.6,
+    4.7,
+    4.1
+   ]
+  }
+ },
+ {
+  "id": "ml-009",
+  "topic": "ML basics",
+  "q": "During training, the loss jumps up and down and grows larger every few steps instead of settling. What is the most likely fix?",
+  "options": [
+   "Lower the learning rate",
+   "Raise the learning rate",
+   "Add more training epochs",
+   "Remove the bias term"
+  ],
+  "answer": 0,
+  "explain": "An oscillating or growing loss means each step overshoots the minimum, so the learning rate is too large. Smaller steps let the loss settle.",
+  "why_wrong": [
+   null,
+   "A larger step overshoots even more, making the divergence worse.",
+   "More epochs of overshooting steps keep the loss diverging.",
+   "The bias term does not cause overshooting; the step size does."
+  ],
+  "lesson": "ml-basics/loss-and-gradient-descent"
+ },
+ {
+  "id": "ml-010",
+  "topic": "ML basics",
+  "q": "A model reaches 65% training accuracy and 63% validation accuracy, while the goal is 90%. What is the best next step?",
+  "options": [
+   "Use a more flexible model or add better features",
+   "Add stronger regularisation",
+   "Collect more data of the same kind",
+   "Stop training earlier"
+  ],
+  "answer": 0,
+  "explain": "Both scores are low and close together, so the model underfits (high bias). It needs more capacity or better features, not tools that fight overfitting.",
+  "why_wrong": [
+   null,
+   "Regularisation simplifies the model, which makes underfitting worse.",
+   "More data mainly helps overfitting; a too-simple model stays too simple.",
+   "Early stopping fights overfitting; this model has not even fit the training data."
+  ],
+  "lesson": "ml-basics/overfitting-and-generalisation"
+ },
+ {
+  "id": "ml-011",
+  "topic": "ML basics",
+  "q": "Three models give these (training, validation) accuracies: degree-1 polynomial (0.70, 0.68), degree-3 polynomial (0.90, 0.88), degree-9 polynomial (0.99, 0.75). Which model should you choose?",
+  "options": [
+   "The degree-3 model",
+   "The degree-9 model, because its training accuracy is highest",
+   "The degree-1 model, because its train–validation gap is smallest",
+   "Any of them, because they were trained on the same data"
+  ],
+  "answer": 0,
+  "explain": "Choose by validation accuracy, which estimates performance on new data. Degree 3 has the best validation score (0.88) and a small gap; degree 9 overfits and degree 1 underfits.",
+  "why_wrong": [
+   null,
+   "Training accuracy rewards memorising; degree 9's big gap (0.24) shows overfitting.",
+   "A small gap alone is not enough; degree 1 underfits with a low score.",
+   "Models trained on the same data can generalise very differently; the validation scores show it."
+  ],
+  "lesson": "ml-basics/overfitting-and-generalisation"
+ },
+ {
+  "id": "ml-012",
+  "topic": "ML basics",
+  "q": "Before splitting a dataset into training and test sets, an analyst scales every feature using the mean and standard deviation of the full dataset. What is the main problem?",
+  "options": [
+   "Data leakage: test information influences training, so the test score is too optimistic",
+   "Underfitting, because scaling removes information",
+   "The learning rate becomes too large",
+   "Nothing; scaling should always use as much data as possible"
+  ],
+  "answer": 0,
+  "explain": "The scaling statistics include the test rows, so the training step indirectly sees the test data. Split first, fit the scaler on the training set only, then apply it to the test set.",
+  "why_wrong": [
+   null,
+   "Scaling keeps the information in each feature; it only changes units.",
+   "Feature scaling does not change the learning rate setting.",
+   "Using test rows for any fitting step leaks information, even for preprocessing."
+  ],
+  "lesson": "ml-basics/overfitting-and-generalisation"
+ },
+ {
+  "id": "ml-013",
+  "topic": "ML basics",
+  "q": "A classifier is tested on 100 items: TP = 30, FP = 10, FN = 20, TN = 40. What is its precision?",
+  "options": [
+   "0.75",
+   "0.6",
+   "0.7",
+   "0.67"
+  ],
+  "answer": 0,
+  "explain": "Precision $= \\frac{TP}{TP + FP} = \\frac{30}{30 + 10} = 0.75$. Of the 40 items it flagged positive, 30 were right.",
+  "why_wrong": [
+   null,
+   "Uses FN instead of FP: that is recall, $30/50$.",
+   "Computes accuracy, $(30 + 40)/100$, instead of precision.",
+   "Computes F1, $2 \\cdot 30/(60 + 30)$, instead of precision."
+  ],
+  "lesson": "ml-basics/evaluation-metrics",
+  "check": {
+   "expr": "30/(30+10)",
+   "values": [
+    0.75,
+    0.6,
+    0.7,
+    0.67
+   ]
+  }
+ },
+ {
+  "id": "ml-014",
+  "topic": "ML basics",
+  "q": "In 1,000 card transactions, 20 are fraudulent. A model labels every transaction as \"not fraud\". What is its recall on the fraud class?",
+  "options": [
+   "0",
+   "0.98",
+   "1",
+   "0.02"
+  ],
+  "answer": 0,
+  "explain": "It never predicts fraud, so TP = 0 and all 20 frauds are false negatives. Recall $= 0/(0 + 20) = 0$, even though accuracy is $980/1000 = 0.98$.",
+  "why_wrong": [
+   null,
+   "This is the accuracy, which looks high only because fraud is rare.",
+   "Confuses recall with specificity, which is 1 here since every legitimate transaction is cleared.",
+   "This is the fraction of transactions that are fraud, not the fraction caught."
+  ],
+  "lesson": "ml-basics/evaluation-metrics",
+  "check": {
+   "expr": "0/(0+20)",
+   "values": [
+    0,
+    0.98,
+    1,
+    0.02
+   ]
+  }
+ },
+ {
+  "id": "ml-015",
+  "topic": "ML basics",
+  "q": "A model has precision 0.6 and recall 0.4. What is its F1 score?",
+  "options": [
+   "0.48",
+   "0.5",
+   "0.24",
+   "0.6"
+  ],
+  "answer": 0,
+  "explain": "F1 is the harmonic mean: $\\frac{2 \\cdot 0.6 \\cdot 0.4}{0.6 + 0.4} = \\frac{0.48}{1.0} = 0.48$. It sits below the plain average because the lower value pulls it down.",
+  "why_wrong": [
+   null,
+   "Takes the plain average of precision and recall instead of the harmonic mean.",
+   "Multiplies precision and recall but forgets the factor 2 and the division by their sum.",
+   "Reports precision alone; F1 combines both numbers."
+  ],
+  "lesson": "ml-basics/evaluation-metrics",
+  "check": {
+   "expr": "2*0.6*0.4/(0.6+0.4)",
+   "values": [
+    0.48,
+    0.5,
+    0.24,
+    0.6
+   ]
+  }
+ },
+ {
+  "id": "ml-016",
+  "topic": "ML basics",
+  "q": "A screening test gives TP = 45, FN = 5, FP = 15, TN = 35 on 100 patients. What is its accuracy?",
+  "options": [
+   "0.8",
+   "0.75",
+   "0.9",
+   "0.45"
+  ],
+  "answer": 0,
+  "explain": "Accuracy $= \\frac{TP + TN}{\\text{total}} = \\frac{45 + 35}{100} = 0.8$. (Precision is 0.75 and recall is 0.9.)",
+  "why_wrong": [
+   null,
+   "Computes precision, $45/60$, instead of accuracy.",
+   "Computes recall, $45/50$, instead of accuracy.",
+   "Counts only true positives and forgets the true negatives."
+  ],
+  "lesson": "ml-basics/evaluation-metrics",
+  "check": {
+   "expr": "(45+35)/(45+5+15+35)",
+   "values": [
+    0.8,
+    0.75,
+    0.9,
+    0.45
+   ]
+  }
+ },
+ {
+  "id": "ml-017",
+  "topic": "ML basics",
+  "q": "In cancer screening, missing a sick patient is far worse than sending a healthy patient for an extra test. Which metric should the model maximise first?",
+  "options": [
+   "Recall",
+   "Precision",
+   "Accuracy",
+   "Specificity"
+  ],
+  "answer": 0,
+  "explain": "Missed sick patients are false negatives, and recall $= TP/(TP + FN)$ falls as they grow. Maximising recall catches as many real cases as possible, accepting some false alarms.",
+  "why_wrong": [
+   null,
+   "Precision penalises false alarms, which this setting says are the cheaper error.",
+   "Accuracy can be high while many rare sick patients are missed.",
+   "Specificity measures clearing healthy people, i.e. avoiding false alarms, not catching the sick."
+  ],
+  "lesson": "ml-basics/evaluation-metrics"
+ },
+ {
+  "id": "la-011",
   "topic": "Linear algebra",
   "q": "What is the vector projection of $u = (2, 3)$ onto $v = (1, 2)$?",
   "options": [
@@ -580,9 +1451,17 @@
    "$\\tfrac{8}{\\sqrt5}$"
   ],
   "answer": 1,
-  "explain": "Use $\\dfrac{u \\cdot v}{v \\cdot v}\\, v$. Step 1: $u \\cdot v = 2 + 6 = 8$. Step 2: $v \\cdot v = 1 + 4 = 5$. Step 3: $\\tfrac85(1, 2) = (1.6, 3.2)$. Dividing by $\\lVert v \\rVert = \\sqrt5$ instead of $\\lVert v \\rVert^2 = 5$ is the classic slip; $\\tfrac{8}{\\sqrt5}$ is the scalar projection (a number), not the vector."
+  "explain": "Use $\\dfrac{u \\cdot v}{v \\cdot v}\\, v$. Step 1: $u \\cdot v = 2 + 6 = 8$. Step 2: $v \\cdot v = 1 + 4 = 5$. Step 3: $\\tfrac85(1, 2) = (1.6, 3.2)$. Dividing by $\\lVert v \\rVert = \\sqrt5$ instead of $\\lVert v \\rVert^2 = 5$ is the classic slip; $\\tfrac{8}{\\sqrt5}$ is the scalar projection (a number), not the vector.",
+  "why_wrong": [
+   "Divides by $\\lVert v \\rVert = \\sqrt5$ instead of $v \\cdot v = 5$.",
+   null,
+   "Swaps the roles: projects $v$ onto $u$, dividing by $u \\cdot u = 13$.",
+   "This is the scalar projection (a number), not the vector projection."
+  ],
+  "lesson": "linear-algebra/vectors-angles-and-projections"
  },
  {
+  "id": "la-012",
   "topic": "Linear algebra",
   "q": "Using cofactor expansion, what is $\\det\\begin{bmatrix} 1 & 2 & 0 \\\\ 3 & 1 & 2 \\\\ 0 & 1 & 4 \\end{bmatrix}$?",
   "options": [
@@ -592,9 +1471,26 @@
    "−22"
   ],
   "answer": 3,
-  "explain": "Expand along row 1 with signs $+, -, +$. First: $+1 \\cdot (1 \\cdot 4 - 2 \\cdot 1) = 2$. Second: $-2 \\cdot (3 \\cdot 4 - 2 \\cdot 0) = -24$. Third: $0$. Total $2 - 24 = -22$. Forgetting the minus sign on the middle term gives $2 + 24 = 26$."
+  "explain": "Expand along row 1 with signs $+, -, +$. First: $+1 \\cdot (1 \\cdot 4 - 2 \\cdot 1) = 2$. Second: $-2 \\cdot (3 \\cdot 4 - 2 \\cdot 0) = -24$. Third: $0$. Total $2 - 24 = -22$. Forgetting the minus sign on the middle term gives $2 + 24 = 26$.",
+  "why_wrong": [
+   "Forgets the minus sign on the middle cofactor: $2 + 24$.",
+   "Flips the sign of every term, using $-, +, -$ instead of $+, -, +$.",
+   "Gets the first minor's sign wrong: $1 \\cdot 4 - 2 \\cdot 1 = 2$, not $-2$.",
+   null
+  ],
+  "lesson": "linear-algebra/determinants",
+  "check": {
+   "expr": "1*(1*4-2*1)-2*(3*4-2*0)+0*(3*1-1*0)",
+   "values": [
+    26,
+    22,
+    -26,
+    -22
+   ]
+  }
  },
  {
+  "id": "la-013",
   "topic": "Linear algebra",
   "q": "$A$ is a $5 \\times 7$ matrix with rank 4. What is the dimension of its nullspace?",
   "options": [
@@ -604,9 +1500,26 @@
    "2"
   ],
   "answer": 0,
-  "explain": "Rank–Nullity: rank + nullity = number of columns. $4 + \\text{nullity} = 7$, so nullity $= 3$. Using rows ($5 - 4 = 1$) is the trap."
+  "explain": "Rank–Nullity: rank + nullity = number of columns. $4 + \\text{nullity} = 7$, so nullity $= 3$. Using rows ($5 - 4 = 1$) is the trap.",
+  "why_wrong": [
+   null,
+   "Uses rows minus rank ($5 - 4$) instead of columns minus rank.",
+   "Gives the rank, not the nullity.",
+   "Subtracts rows from columns ($7 - 5$); the rank is what gets subtracted."
+  ],
+  "lesson": "linear-algebra/rank-column-space-and-nullspace",
+  "check": {
+   "expr": "7-4",
+   "values": [
+    3,
+    1,
+    4,
+    2
+   ]
+  }
  },
  {
+  "id": "la-014",
   "topic": "Linear algebra",
   "q": "The augmented matrix of a system in $x, y, z$ reduces to $\\left[\\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\\\ 0 & 1 & -1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right]$. How many solutions are there?",
   "options": [
@@ -616,9 +1529,17 @@
    "Infinitely many, with two free variables"
   ],
   "answer": 2,
-  "explain": "The zero row says $0 = 0$, so nothing contradicts (consistent). 2 pivots and 3 unknowns leave $3 - 2 = 1$ free variable ($z$): $x = 3 - 2z$, $y = 1 + z$."
+  "explain": "The zero row says $0 = 0$, so nothing contradicts (consistent). 2 pivots and 3 unknowns leave $3 - 2 = 1$ free variable ($z$): $x = 3 - 2z$, $y = 1 + z$.",
+  "why_wrong": [
+   "Treats the zero row as a contradiction, but $0 = 0$ is always true.",
+   "Misses that $z$ has no pivot, so it is free.",
+   null,
+   "There are 2 pivots, so $3 - 2 = 1$ free variable, not 2."
+  ],
+  "lesson": "linear-algebra/solving-linear-systems-and-inverses"
  },
  {
+  "id": "la-015",
   "topic": "Linear algebra",
   "q": "Rotating the vector $(3, 1)$ by $90^\\circ$ anticlockwise about the origin gives:",
   "options": [
@@ -628,9 +1549,17 @@
    "(3, −1)"
   ],
   "answer": 0,
-  "explain": "$R(90^\\circ) = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$, so $(x, y) \\to (-y, x) = (-1, 3)$. $(1, -3)$ is the clockwise rotation."
+  "explain": "$R(90^\\circ) = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix}$, so $(x, y) \\to (-y, x) = (-1, 3)$. $(1, -3)$ is the clockwise rotation.",
+  "why_wrong": [
+   null,
+   "Rotates clockwise: $(x, y) \\to (y, -x)$.",
+   "Negates the first coordinate without swapping, which is a reflection in the $y$-axis.",
+   "Reflects in the $x$-axis instead of rotating."
+  ],
+  "lesson": "linear-algebra/linear-transformations-and-change-of-basis"
  },
  {
+  "id": "la-016",
   "topic": "Linear algebra",
   "q": "$A = PDP^{-1}$ with $D = \\operatorname{diag}(2, -1)$. What is $\\text{trace}(A^3)$?",
   "options": [
@@ -640,9 +1569,26 @@
    "7"
   ],
   "answer": 3,
-  "explain": "$A^3 = PD^3P^{-1}$, so the eigenvalues are $2^3 = 8$ and $(-1)^3 = -1$. Trace = sum of eigenvalues $= 8 - 1 = 7$. Cubing the trace ($1^3 = 1$) or dropping the sign ($9$) are the traps."
+  "explain": "$A^3 = PD^3P^{-1}$, so the eigenvalues are $2^3 = 8$ and $(-1)^3 = -1$. Trace = sum of eigenvalues $= 8 - 1 = 7$. Cubing the trace ($1^3 = 1$) or dropping the sign ($9$) are the traps.",
+  "why_wrong": [
+   "Cubes the trace ($1^3$) instead of adding the cubed eigenvalues.",
+   "Drops the sign: $(-1)^3 = -1$, so the sum is $8 - 1$, not $8 + 1$.",
+   "Puts the minus on the wrong eigenvalue: $-8 + 1$.",
+   null
+  ],
+  "lesson": "linear-algebra/diagonalisation-and-special-matrices",
+  "check": {
+   "expr": "2**3+(-1)**3",
+   "values": [
+    1,
+    9,
+    -7,
+    7
+   ]
+  }
  },
  {
+  "id": "la-017",
   "topic": "Linear algebra",
   "q": "$N$ is a non-zero $3 \\times 3$ matrix with $N^3 = 0$ (nilpotent). Which statement must be true?",
   "options": [
@@ -652,9 +1598,17 @@
    "$N$ has 1 as an eigenvalue"
   ],
   "answer": 1,
-  "explain": "Nilpotent means every eigenvalue is 0. So $\\det N = 0$ (not invertible) and $\\text{trace}\\, N = 0$. Adding $I$ shifts each eigenvalue by 1, so $I + N$ has eigenvalues $1, 1, 1$ and $\\det(I + N) = 1 \\cdot 1 \\cdot 1 = 1$."
+  "explain": "Nilpotent means every eigenvalue is 0. So $\\det N = 0$ (not invertible) and $\\text{trace}\\, N = 0$. Adding $I$ shifts each eigenvalue by 1, so $I + N$ has eigenvalues $1, 1, 1$ and $\\det(I + N) = 1 \\cdot 1 \\cdot 1 = 1$.",
+  "why_wrong": [
+   "All eigenvalues of a nilpotent matrix are 0, so $\\det N = 0$: not invertible.",
+   null,
+   "Trace is the sum of the eigenvalues, which are all 0, so the trace must be 0.",
+   "Confuses $N$ with $I + N$; the eigenvalues of $N$ are all 0."
+  ],
+  "lesson": "linear-algebra/diagonalisation-and-special-matrices"
  },
  {
+  "id": "la-018",
   "topic": "Linear algebra",
   "q": "Which vector is an eigenvector of $A = \\begin{bmatrix} 2 & 3 \\\\ 1 & 4 \\end{bmatrix}$?",
   "options": [
@@ -664,9 +1618,17 @@
    "(2, 1)"
   ],
   "answer": 2,
-  "explain": "Test each option: is $Av$ a multiple of $v$? $A(3, -1) = (6 - 3,\\ 3 - 4) = (3, -1) = 1 \\cdot (3, -1)$, so yes, with $\\lambda = 1$. (Trace 6, det 5 give $\\lambda = 1$ and $5$; the $\\lambda = 5$ eigenvector is $(1, 1)$.) The other options are not mapped to multiples of themselves."
+  "explain": "Test each option: is $Av$ a multiple of $v$? $A(3, -1) = (6 - 3,\\ 3 - 4) = (3, -1) = 1 \\cdot (3, -1)$, so yes, with $\\lambda = 1$. (Trace 6, det 5 give $\\lambda = 1$ and $5$; the $\\lambda = 5$ eigenvector is $(1, 1)$.) The other options are not mapped to multiples of themselves.",
+  "why_wrong": [
+   "$A(1, -1) = (-1, -3)$, which is not a multiple of $(1, -1)$.",
+   "$A(1, 3) = (11, 13)$, which is not a multiple of $(1, 3)$.",
+   null,
+   "$A(2, 1) = (7, 6)$, which is not a multiple of $(2, 1)$."
+  ],
+  "lesson": "linear-algebra/eigenvalues-and-eigenvectors"
  },
  {
+  "id": "la-019",
   "topic": "Linear algebra",
   "q": "$v_1, v_2, v_3$ are linearly independent and $A$ is an invertible 3×3 matrix. What can you say about $Av_1, Av_2, Av_3$?",
   "options": [
@@ -676,9 +1638,17 @@
    "They are orthogonal"
   ],
   "answer": 0,
-  "explain": "If $c_1Av_1 + c_2Av_2 + c_3Av_3 = 0$, multiplying by $A^{-1}$ gives $c_1v_1 + c_2v_2 + c_3v_3 = 0$, so every $c_i = 0$. An invertible map keeps independence."
+  "explain": "If $c_1Av_1 + c_2Av_2 + c_3Av_3 = 0$, multiplying by $A^{-1}$ gives $c_1v_1 + c_2v_2 + c_3v_3 = 0$, so every $c_i = 0$. An invertible map keeps independence.",
+  "why_wrong": [
+   null,
+   "Only a singular $A$ can lose independence; an invertible map can be undone.",
+   "True for a general $A$, but invertibility rules out losing independence.",
+   "Independence does not mean orthogonality, and $A$ need not keep angles."
+  ],
+  "lesson": "linear-algebra/rank-column-space-and-nullspace"
  },
  {
+  "id": "la-020",
   "topic": "Linear algebra",
   "sample": true,
   "q": "Which of the following matrix multiplications would not be possible?",
@@ -689,9 +1659,17 @@
    "a 5×3 matrix with a 3×3 matrix"
   ],
   "answer": 0,
-  "explain": "A product $(m \\times n)(p \\times q)$ needs the inner sizes to match, $n = p$. For 2×2 with 3×3 they are 2 and 3. The others match: 3 = 3, 6 = 6, 3 = 3."
+  "explain": "A product $(m \\times n)(p \\times q)$ needs the inner sizes to match, $n = p$. For 2×2 with 3×3 they are 2 and 3. The others match: 3 = 3, 6 = 6, 3 = 3.",
+  "why_wrong": [
+   null,
+   "Inner sizes 3 and 3 match, so this product exists (result 4×3).",
+   "Inner sizes 6 and 6 match, so this product exists (result 5×3).",
+   "Inner sizes 3 and 3 match, so this product exists (result 5×3)."
+  ],
+  "lesson": "linear-algebra/matrix-shapes-and-products"
  },
  {
+  "id": "la-021",
   "topic": "Linear algebra",
   "sample": true,
   "q": "Let $A$ be an $m \\times n$ matrix, $B$ an $n \\times m$ matrix and $E$ the unit matrix of order $m$. If $AB = E$, then, with $r(X)$ the rank of a matrix $X$:",
@@ -702,10 +1680,18 @@
    "$r(A) = n,\\ r(B) = m$"
   ],
   "answer": 1,
-  "fixed": true,
-  "explain": "$m = r(E) = r(AB) \\le \\min(r(A), r(B))$. Neither rank can exceed $m$, since $A$ has $m$ rows and $B$ has $m$ columns. So $r(A) = r(B) = m$."
+  "explain": "$m = r(E) = r(AB) \\le \\min(r(A), r(B))$. Neither rank can exceed $m$, since $A$ has $m$ rows and $B$ has $m$ columns. So $r(A) = r(B) = m$.",
+  "why_wrong": [
+   "Takes $r(B) = n$, but $B$ has only $m$ columns, so $r(B) \\le m$.",
+   null,
+   "Uses $n$ for both, but $A$ has only $m$ rows and $B$ only $m$ columns.",
+   "Swaps the bounds; $r(A) \\le m$ because $A$ has $m$ rows."
+  ],
+  "lesson": "linear-algebra/rank-column-space-and-nullspace",
+  "fixed": true
  },
  {
+  "id": "la-022",
   "topic": "Linear algebra",
   "q": "$A$ is $2 \\times 3$ and $B$ is $3 \\times 2$. Which of $AB$, $BA$, $A^2$ and $B^2$ are defined?",
   "options": [
@@ -715,9 +1701,17 @@
    "$A^2$ and $B^2$ only"
   ],
   "answer": 0,
-  "explain": "$AB$ is $(2 \\times 3)(3 \\times 2)$ and $BA$ is $(3 \\times 2)(2 \\times 3)$: both match. $A^2 = (2 \\times 3)(2 \\times 3)$ fails (3 ≠ 2), and so does $B^2$. Only square matrices can be squared."
+  "explain": "$AB$ is $(2 \\times 3)(3 \\times 2)$ and $BA$ is $(3 \\times 2)(2 \\times 3)$: both match. $A^2 = (2 \\times 3)(2 \\times 3)$ fails (3 ≠ 2), and so does $B^2$. Only square matrices can be squared.",
+  "why_wrong": [
+   null,
+   "Forgets $BA$: $(3 \\times 2)(2 \\times 3)$ has matching inner 2s.",
+   "Squaring needs a square matrix; for $A^2$ the inner sizes are 3 and 2.",
+   "Reverses the rule: only the mixed products have matching inner sizes."
+  ],
+  "lesson": "linear-algebra/matrix-shapes-and-products"
  },
  {
+  "id": "la-023",
   "topic": "Linear algebra",
   "q": "$A$ is $4 \\times 2$ and $B$ is $2 \\times 4$. Can $AB$ equal the $4 \\times 4$ identity matrix?",
   "options": [
@@ -727,9 +1721,17 @@
    "Only if $BA = I_2$"
   ],
   "answer": 0,
-  "explain": "$\\text{rank}(AB) \\le \\min(\\text{rank } A, \\text{rank } B) \\le 2$, while $I_4$ needs rank 4. ($BA = I_2$ is possible, because there the rank needed is only 2.)"
+  "explain": "$\\text{rank}(AB) \\le \\min(\\text{rank } A, \\text{rank } B) \\le 2$, while $I_4$ needs rank 4. ($BA = I_2$ is possible, because there the rank needed is only 2.)",
+  "why_wrong": [
+   null,
+   "Ignores the rank bound: $\\text{rank}(AB) \\le 2$, but $I_4$ has rank 4.",
+   "Non-square matrices are not orthogonal, and the rank bound applies anyway.",
+   "$BA = I_2$ is possible, but it does not lift $\\text{rank}(AB)$ above 2."
+  ],
+  "lesson": "linear-algebra/rank-column-space-and-nullspace"
  },
  {
+  "id": "prob-010",
   "topic": "Probability",
   "q": "20% of emails are spam. A filter flags 90% of spam emails and 10% of non-spam emails. An email is flagged. What is $P(\\text{spam} \\mid \\text{flagged})$?",
   "options": [
@@ -739,9 +1741,26 @@
    "26%"
   ],
   "answer": 1,
-  "explain": "Imagine 1,000 emails. **Step 1:** 200 are spam, and 90% of them, 180, are flagged. **Step 2:** 800 are not spam, and 10% of them, 80, are flagged. **Step 3:** of the $180 + 80 = 260$ flagged, 180 are spam: $\\tfrac{180}{260} = \\tfrac{9}{13} \\approx 69\\%$. 90% is $P(\\text{flagged} \\mid \\text{spam})$, 18% is $P(\\text{spam and flagged})$, 26% is $P(\\text{flagged})$."
+  "explain": "Imagine 1,000 emails. **Step 1:** 200 are spam, and 90% of them, 180, are flagged. **Step 2:** 800 are not spam, and 10% of them, 80, are flagged. **Step 3:** of the $180 + 80 = 260$ flagged, 180 are spam: $\\tfrac{180}{260} = \\tfrac{9}{13} \\approx 69\\%$. 90% is $P(\\text{flagged} \\mid \\text{spam})$, 18% is $P(\\text{spam and flagged})$, 26% is $P(\\text{flagged})$.",
+  "why_wrong": [
+   "Gives $P(\\text{flagged} \\mid \\text{spam})$, the reverse of what is asked.",
+   null,
+   "Gives the joint chance $P(\\text{spam and flagged}) = 0.2 \\times 0.9$ without dividing by $P(\\text{flagged})$.",
+   "Gives $P(\\text{flagged})$, the denominator, and stops there."
+  ],
+  "lesson": "probability/bayes-rule-and-total-probability",
+  "check": {
+   "expr": "0.2*0.9/(0.2*0.9 + 0.8*0.1)",
+   "values": [
+    0.9,
+    0.6923076923076923,
+    0.18,
+    0.26
+   ]
+  }
  },
  {
+  "id": "prob-011",
   "topic": "Probability",
   "q": "A shop buys 50% of its parts from supplier X, 30% from Y and 20% from Z. Their defect rates are 1%, 2% and 5%. What is $P(\\text{a random part is defective})$?",
   "options": [
@@ -751,9 +1770,26 @@
    "0.021"
   ],
   "answer": 3,
-  "explain": "Law of Total Probability: weight each defect rate by the supplier's share, then add. $0.5(0.01) + 0.3(0.02) + 0.2(0.05) = 0.005 + 0.006 + 0.010 = 0.021$. Picture 1,000 parts: 5 + 6 + 10 = 21 are defective. 0.027 is the plain average of the three rates, which ignores the weights."
+  "explain": "Law of Total Probability: weight each defect rate by the supplier's share, then add. $0.5(0.01) + 0.3(0.02) + 0.2(0.05) = 0.005 + 0.006 + 0.010 = 0.021$. Picture 1,000 parts: 5 + 6 + 10 = 21 are defective. 0.027 is the plain average of the three rates, which ignores the weights.",
+  "why_wrong": [
+   "Takes the plain average of the three defect rates, ignoring the supplier shares.",
+   "Uses only the highest defect rate, from supplier Z.",
+   "Uses only supplier X's defect rate.",
+   null
+  ],
+  "lesson": "probability/bayes-rule-and-total-probability",
+  "check": {
+   "expr": "0.5*0.01 + 0.3*0.02 + 0.2*0.05",
+   "values": [
+    0.027,
+    0.05,
+    0.01,
+    0.021
+   ]
+  }
  },
  {
+  "id": "prob-012",
   "topic": "Probability",
   "q": "X takes values 0, 1, 2 with probabilities 0.25, 0.5, 0.25. What is $\\operatorname{Var}(X)$?",
   "options": [
@@ -763,9 +1799,26 @@
    "0.25"
   ],
   "answer": 0,
-  "explain": "**Step 1 — Mean:** $E[X] = 0(0.25) + 1(0.5) + 2(0.25) = 0.5 + 0.5 = 1$. **Step 2 — Average of the squares:** $E[X^2] = 0(0.25) + 1(0.5) + 4(0.25) = 1.5$. **Step 3 — Variance:** $E[X^2] - (E[X])^2 = 1.5 - 1^2 = 0.5$. 1.5 is $E[X^2]$, and 1 is $E[X]$."
+  "explain": "**Step 1 — Mean:** $E[X] = 0(0.25) + 1(0.5) + 2(0.25) = 0.5 + 0.5 = 1$. **Step 2 — Average of the squares:** $E[X^2] = 0(0.25) + 1(0.5) + 4(0.25) = 1.5$. **Step 3 — Variance:** $E[X^2] - (E[X])^2 = 1.5 - 1^2 = 0.5$. 1.5 is $E[X^2]$, and 1 is $E[X]$.",
+  "why_wrong": [
+   null,
+   "Gives $E[X^2]$ and forgets to subtract $(E[X])^2$.",
+   "Gives the mean $E[X]$, not the variance.",
+   "Picks a chance from the table instead of computing $E[X^2] - (E[X])^2$."
+  ],
+  "lesson": "probability/discrete-random-variables",
+  "check": {
+   "expr": "(0*0.25 + 1*0.5 + 4*0.25) - (0*0.25 + 1*0.5 + 2*0.25)**2",
+   "values": [
+    0.5,
+    1.5,
+    1,
+    0.25
+   ]
+  }
  },
  {
+  "id": "prob-013",
   "topic": "Probability",
   "q": "A student guesses all 5 questions of a quiz, each with 4 options. What is $P(\\text{exactly 2 correct})$?",
   "options": [
@@ -775,9 +1828,26 @@
    "$\\tfrac{2}{5}$"
   ],
   "answer": 2,
-  "explain": "Each guess is right with chance $\\tfrac{1}{4}$, so this is Binomial(5, 1/4). **Step 1 — Which 2 are right:** $\\binom{5}{2} = 10$. **Step 2 — One such pattern:** $\\left(\\tfrac{1}{4}\\right)^2\\left(\\tfrac{3}{4}\\right)^3 = \\tfrac{1}{16} \\cdot \\tfrac{27}{64}$. **Step 3 — Multiply:** $10 \\cdot \\tfrac{1}{16} \\cdot \\tfrac{27}{64} = \\tfrac{270}{1024} = \\tfrac{135}{512} \\approx 0.264$. 27/1024 forgets the $\\binom{5}{2}$ orderings."
+  "explain": "Each guess is right with chance $\\tfrac{1}{4}$, so this is Binomial(5, 1/4). **Step 1 — Which 2 are right:** $\\binom{5}{2} = 10$. **Step 2 — One such pattern:** $\\left(\\tfrac{1}{4}\\right)^2\\left(\\tfrac{3}{4}\\right)^3 = \\tfrac{1}{16} \\cdot \\tfrac{27}{64}$. **Step 3 — Multiply:** $10 \\cdot \\tfrac{1}{16} \\cdot \\tfrac{27}{64} = \\tfrac{270}{1024} = \\tfrac{135}{512} \\approx 0.264$. 27/1024 forgets the $\\binom{5}{2}$ orderings.",
+  "why_wrong": [
+   "Forgets the $\\binom{5}{2} = 10$ ways to choose which questions are right.",
+   "Keeps $\\binom{5}{2}(1/4)^2$ but forgets the $(3/4)^3$ chance that the other three are wrong.",
+   null,
+   "Uses the ratio 2 out of 5 questions, which is not a probability."
+  ],
+  "lesson": "probability/common-distributions",
+  "check": {
+   "expr": "(5*4/2)*(1/4)**2*(3/4)**3",
+   "values": [
+    0.0263671875,
+    0.625,
+    0.263671875,
+    0.4
+   ]
+  }
  },
  {
+  "id": "prob-014",
   "topic": "Probability",
   "q": "Scores are Normal with mean 50 and variance 64. What is the Z-score of a score of 62?",
   "options": [
@@ -787,9 +1857,26 @@
    "1.5"
   ],
   "answer": 3,
-  "explain": "The Z-score counts standard deviations from the mean. **Step 1:** $\\sigma = \\sqrt{64} = 8$. **Step 2:** $Z = \\frac{62 - 50}{8} = \\frac{12}{8} = 1.5$. Dividing by the variance gives $\\tfrac{12}{64} = 0.1875$, a classic mistake."
+  "explain": "The Z-score counts standard deviations from the mean. **Step 1:** $\\sigma = \\sqrt{64} = 8$. **Step 2:** $Z = \\frac{62 - 50}{8} = \\frac{12}{8} = 1.5$. Dividing by the variance gives $\\tfrac{12}{64} = 0.1875$, a classic mistake.",
+  "why_wrong": [
+   "Divides by the variance 64 instead of the standard deviation 8.",
+   "Gives the raw distance from the mean, without dividing by $\\sigma$.",
+   "Flips the fraction, dividing $\\sigma = 8$ by the distance 12.",
+   null
+  ],
+  "lesson": "probability/normal-distribution",
+  "check": {
+   "expr": "(62-50)/64**0.5",
+   "values": [
+    0.1875,
+    12,
+    0.667,
+    1.5
+   ]
+  }
  },
  {
+  "id": "prob-015",
   "topic": "Probability",
   "q": "IQ scores are Normal with $\\mu = 100$ and $\\sigma = 15$. Using the 68–95–99.7 rule, about what fraction score above 130?",
   "options": [
@@ -799,9 +1886,26 @@
    "47.5%"
   ],
   "answer": 1,
-  "explain": "**Step 1:** $Z = \\frac{130 - 100}{15} = 2$, so 130 is two SDs above the mean. **Step 2:** about 95% lie within ±2σ, so 5% lie outside. **Step 3:** that 5% is split equally between the two tails, so $P(Z > 2) \\approx 2.5\\%$. 5% counts both tails."
+  "explain": "**Step 1:** $Z = \\frac{130 - 100}{15} = 2$, so 130 is two SDs above the mean. **Step 2:** about 95% lie within ±2σ, so 5% lie outside. **Step 3:** that 5% is split equally between the two tails, so $P(Z > 2) \\approx 2.5\\%$. 5% counts both tails.",
+  "why_wrong": [
+   "Counts both tails outside ±2σ instead of only the upper tail.",
+   null,
+   "Uses the 3σ tail, but 130 is only 2 SDs above the mean.",
+   "Gives the area from the mean up to 130, not above 130."
+  ],
+  "lesson": "probability/normal-distribution",
+  "check": {
+   "expr": "(1-0.95)/2",
+   "values": [
+    0.05,
+    0.025,
+    0.0015,
+    0.475
+   ]
+  }
  },
  {
+  "id": "prob-016",
   "topic": "Probability",
   "q": "Events A and B are mutually exclusive (cannot both happen) with $P(A) = 0.4$ and $P(B) = 0.3$. Which statement is true?",
   "options": [
@@ -811,9 +1915,17 @@
    "$P(A \\mid B) = 0.4$"
   ],
   "answer": 0,
-  "explain": "Mutually exclusive means $P(A \\cap B) = 0$. Independence would need $P(A \\cap B) = P(A)P(B) = 0.12 \\neq 0$, so they are dependent: knowing A happened tells you B did not. $P(A \\cup B) = 0.4 + 0.3 = 0.7$ (0.58 uses the independent formula), and $P(A \\mid B) = \\tfrac{0}{0.3} = 0$."
+  "explain": "Mutually exclusive means $P(A \\cap B) = 0$. Independence would need $P(A \\cap B) = P(A)P(B) = 0.12 \\neq 0$, so they are dependent: knowing A happened tells you B did not. $P(A \\cup B) = 0.4 + 0.3 = 0.7$ (0.58 uses the independent formula), and $P(A \\mid B) = \\tfrac{0}{0.3} = 0$.",
+  "why_wrong": [
+   null,
+   "Uses the independence product, but mutually exclusive events have zero overlap.",
+   "Subtracts $0.4 \\times 0.3$ as if the events were independent; the overlap is 0, so the union is 0.7.",
+   "Assumes independence; given B, A cannot happen, so $P(A \\mid B) = 0$."
+  ],
+  "lesson": "probability/conditional-probability-and-independence"
  },
  {
+  "id": "prob-017",
   "topic": "Probability",
   "q": "A set has 6 elements. How many proper non-empty subsets does it have?",
   "options": [
@@ -823,9 +1935,26 @@
    "30"
   ],
   "answer": 0,
-  "explain": "There are $2^6 = 64$ subsets in total. Remove the empty set and the full set: $64 - 2 = 62$."
+  "explain": "There are $2^6 = 64$ subsets in total. Remove the empty set and the full set: $64 - 2 = 62$.",
+  "why_wrong": [
+   null,
+   "Removes only one of the empty set and the full set.",
+   "Counts all subsets, $2^6$, without removing any.",
+   "Uses $2^5 - 2$, the answer for a 5-element set."
+  ],
+  "lesson": "probability/counting",
+  "check": {
+   "expr": "2**6 - 2",
+   "values": [
+    62,
+    63,
+    64,
+    30
+   ]
+  }
  },
  {
+  "id": "prob-018",
   "topic": "Probability",
   "q": "How many 4-digit PINs can be made from the digits 0–9 if digits may repeat?",
   "options": [
@@ -835,9 +1964,142 @@
    "40"
   ],
   "answer": 0,
-  "explain": "Each of the 4 slots has 10 choices, so $10^4 = 10{,}000$. 5,040 is $^{10}P_4$, which forbids repeats."
+  "explain": "Each of the 4 slots has 10 choices, so $10^4 = 10{,}000$. 5,040 is $^{10}P_4$, which forbids repeats.",
+  "why_wrong": [
+   null,
+   "Uses $^{10}P_4$, which forbids repeated digits.",
+   "Uses $\\binom{10}{4}$, which forbids repeats and ignores order.",
+   "Multiplies 10 by 4 instead of raising 10 to the power 4."
+  ],
+  "lesson": "probability/counting",
+  "check": {
+   "expr": "10**4",
+   "values": [
+    10000,
+    5040,
+    210,
+    40
+   ]
+  }
  },
  {
+  "id": "prob-019",
+  "topic": "Probability",
+  "q": "2% of people have a condition. A screening test is positive for 95% of people with the condition and for 4% of people without it. A person tests positive. What is $P(\\text{condition} \\mid \\text{positive})$, to the nearest percent?",
+  "options": [
+   "About 32.6%",
+   "95%",
+   "1.9%",
+   "5.8%"
+  ],
+  "answer": 0,
+  "explain": "Imagine 10,000 people. **Step 1:** 200 have the condition, and 95% of them, 190, test positive. **Step 2:** 9,800 do not, and 4% of them, 392, also test positive. **Step 3:** of the $190 + 392 = 582$ positives, 190 have the condition: $\\tfrac{190}{582} \\approx 0.326$, about 32.6%. Most positives come from the much larger healthy group.",
+  "why_wrong": [
+   null,
+   "Gives the sensitivity $P(\\text{positive} \\mid \\text{condition})$, the reverse of what is asked.",
+   "Gives the joint chance $0.02 \\times 0.95 = 0.019$ and forgets to divide by $P(\\text{positive})$.",
+   "Gives $P(\\text{positive}) = 0.0582$, the denominator, and stops there."
+  ],
+  "lesson": "probability/bayes-rule-and-total-probability",
+  "check": {
+   "expr": "0.02*0.95/(0.02*0.95 + 0.98*0.04)",
+   "values": [
+    0.326,
+    0.95,
+    0.019,
+    0.058
+   ]
+  }
+ },
+ {
+  "id": "prob-020",
+  "topic": "Probability",
+  "q": "A survey of 500 students gives this table.\n\n| | Passed | Failed | Total |\n| --- | --- | --- | --- |\n| Attended review | 160 | 40 | 200 |\n| Skipped review | 150 | 150 | 300 |\n\nA student is picked at random from those who passed. What is $P(\\text{attended review} \\mid \\text{passed})$?",
+  "options": [
+   "$\\tfrac{16}{31} \\approx 0.52$",
+   "0.8",
+   "0.4",
+   "0.32"
+  ],
+  "answer": 0,
+  "explain": "**Step 1 — Keep only the given group:** the Passed column has $160 + 150 = 310$ students. **Step 2 — Count the ones you want inside it:** 160 attended review. **Step 3 — Divide:** $\\tfrac{160}{310} = \\tfrac{16}{31} \\approx 0.52$. 0.8 is $\\tfrac{160}{200}$, the reverse condition $P(\\text{passed} \\mid \\text{attended})$.",
+  "why_wrong": [
+   null,
+   "Gives $P(\\text{passed} \\mid \\text{attended}) = 160/200$, the reverse of what is asked.",
+   "Gives the overall share who attended, $200/500$, ignoring that the student passed.",
+   "Gives the joint chance $P(\\text{attended and passed}) = 160/500$, dividing by everyone instead of by those who passed."
+  ],
+  "lesson": "probability/bayes-rule-and-total-probability",
+  "check": {
+   "expr": "160/(160+150)",
+   "values": [
+    0.5161290322580645,
+    0.8,
+    0.4,
+    0.32
+   ]
+  }
+ },
+ {
+  "id": "prob-021",
+  "topic": "Probability",
+  "q": "5% of bags at a checkpoint contain a banned item. The scanner raises an alarm for 90% of bags with a banned item and for 10% of bags without one. What fraction of all bags raise an alarm?",
+  "options": [
+   "0.14",
+   "0.045",
+   "0.095",
+   "0.50"
+  ],
+  "answer": 0,
+  "explain": "This asks for $P(\\text{alarm})$ only, so use the Law of Total Probability, not Bayes. **Step 1 — Bags with a banned item:** $0.05 \\times 0.90 = 0.045$. **Step 2 — Clean bags:** $0.95 \\times 0.10 = 0.095$. **Step 3 — Add:** $0.045 + 0.095 = 0.14$. Picture 1,000 bags: 45 + 95 = 140 alarms.",
+  "why_wrong": [
+   null,
+   "Counts only the true alarms from bags with a banned item and forgets the false alarms.",
+   "Counts only the false alarms from clean bags.",
+   "Averages 90% and 10% without weighting by the 5% and 95% shares."
+  ],
+  "lesson": "probability/bayes-rule-and-total-probability",
+  "check": {
+   "expr": "0.05*0.90 + 0.95*0.10",
+   "values": [
+    0.14,
+    0.045,
+    0.095,
+    0.5
+   ]
+  }
+ },
+ {
+  "id": "prob-022",
+  "topic": "Probability",
+  "q": "Factory A makes 70% of a company's phones, and 1% of its phones are defective. Factory B makes the other 30%, and 4% of its phones are defective. A phone is found to be defective. What is $P(\\text{it came from factory B})$?",
+  "options": [
+   "$\\tfrac{12}{19} \\approx 0.63$",
+   "$\\tfrac{7}{19} \\approx 0.37$",
+   "0.30",
+   "0.019"
+  ],
+  "answer": 0,
+  "explain": "Imagine 1,000 phones. **Step 1:** A makes 700, and 1% of them, 7, are defective. **Step 2:** B makes 300, and 4% of them, 12, are defective. **Step 3:** of the $7 + 12 = 19$ defective phones, 12 are from B: $\\tfrac{12}{19} \\approx 0.63$. B makes fewer phones but more of the defects.",
+  "why_wrong": [
+   null,
+   "Gives $P(\\text{A} \\mid \\text{defective})$, the share of defects from the other factory.",
+   "Gives B's share of all phones, ignoring that the phone is known to be defective.",
+   "Gives $P(\\text{defective}) = 0.019$, the denominator, and stops there."
+  ],
+  "lesson": "probability/bayes-rule-and-total-probability",
+  "check": {
+   "expr": "0.3*0.04/(0.3*0.04 + 0.7*0.01)",
+   "values": [
+    0.631578947368421,
+    0.3684210526315789,
+    0.3,
+    0.019
+   ]
+  }
+ },
+ {
+  "id": "calc-001",
   "topic": "Calculus & trig",
   "q": "What is $\\displaystyle \\lim_{x \\to \\infty} \\frac{4x^2 - 3x}{2x^2 + 7}$?",
   "options": [
@@ -847,9 +2109,26 @@
    "$\\infty$"
   ],
   "answer": 1,
-  "explain": "**Step 1 — Compare the top powers.** Both top and bottom are degree 2. **Step 2 — Ratio of leading coefficients.** $\\frac{4}{2} = 2$. *Why: dividing by $x^2$ leaves $\\frac{4 - 3/x}{2 + 7/x^2}$, and the small terms vanish.*"
+  "explain": "**Step 1 — Compare the top powers.** Both top and bottom are degree 2. **Step 2 — Ratio of leading coefficients.** $\\frac{4}{2} = 2$. *Why: dividing by $x^2$ leaves $\\frac{4 - 3/x}{2 + 7/x^2}$, and the small terms vanish.*",
+  "why_wrong": [
+   "Thinks all terms vanish as $x$ grows, but same-degree terms leave the ratio of leading coefficients.",
+   null,
+   "Divides the lower-order coefficients $-3$ and $7$ instead of the leading ones.",
+   "Sees $x^2$ on top and expects blow-up, ignoring that the bottom grows just as fast."
+  ],
+  "lesson": "calculus-trig/limits",
+  "check": {
+   "expr": "4/2",
+   "values": [
+    0,
+    2,
+    -0.42857142857142855,
+    null
+   ]
+  }
  },
  {
+  "id": "calc-002",
   "topic": "Calculus & trig",
   "q": "What is $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$?",
   "options": [
@@ -859,9 +2138,26 @@
    "$\\tfrac{2}{5}$"
   ],
   "answer": 2,
-  "explain": "**Step 1 — Make the special limit appear.** $\\frac{\\sin(5x)}{2x} = \\frac{5}{2} \\cdot \\frac{\\sin(5x)}{5x}$. **Step 2 — Use $\\frac{\\sin u}{u} \\to 1$.** The limit is $\\frac{5}{2} \\cdot 1 = \\frac{5}{2}$."
+  "explain": "**Step 1 — Make the special limit appear.** $\\frac{\\sin(5x)}{2x} = \\frac{5}{2} \\cdot \\frac{\\sin(5x)}{5x}$. **Step 2 — Use $\\frac{\\sin u}{u} \\to 1$.** The limit is $\\frac{5}{2} \\cdot 1 = \\frac{5}{2}$.",
+  "why_wrong": [
+   "Applies $\\frac{\\sin u}{u} \\to 1$ without matching the $5x$ inside to the $2x$ below.",
+   "Uses $\\sin 0 = 0$ on top and ignores that the bottom is also $0$.",
+   null,
+   "Flips the ratio, writing $\\frac{2}{5}$ instead of $\\frac{5}{2}$."
+  ],
+  "lesson": "calculus-trig/limits",
+  "check": {
+   "expr": "5/2",
+   "values": [
+    1,
+    0,
+    2.5,
+    0.4
+   ]
+  }
  },
  {
+  "id": "calc-003",
   "topic": "Calculus & trig",
   "q": "If $f(x) = (2x + 1)^4$, what is $f'(0)$?",
   "options": [
@@ -871,9 +2167,26 @@
    "$1$"
   ],
   "answer": 0,
-  "explain": "**Chain rule** (*outside derivative times inside derivative*): $f'(x) = 4(2x + 1)^3 \\cdot 2 = 8(2x + 1)^3$. **At $x = 0$:** $8 \\cdot 1^3 = 8$. Forgetting the inner factor $2$ gives $4$."
+  "explain": "**Chain rule** (*outside derivative times inside derivative*): $f'(x) = 4(2x + 1)^3 \\cdot 2 = 8(2x + 1)^3$. **At $x = 0$:** $8 \\cdot 1^3 = 8$. Forgetting the inner factor $2$ gives $4$.",
+  "why_wrong": [
+   null,
+   "Forgets to multiply by the inner derivative $2$ of $(2x + 1)$.",
+   "Keeps only the inner derivative $2$ and drops the power-rule factor $4$.",
+   "Evaluates $f(0) = 1^4$ instead of the derivative."
+  ],
+  "lesson": "calculus-trig/derivatives",
+  "check": {
+   "expr": "4*(2*0 + 1)**3*2",
+   "values": [
+    8,
+    4,
+    2,
+    1
+   ]
+  }
  },
  {
+  "id": "calc-004",
   "topic": "Calculus & trig",
   "q": "If $g(x) = x^2 \\ln x$, what is $g'(e)$?",
   "options": [
@@ -883,9 +2196,26 @@
    "$3e$"
   ],
   "answer": 3,
-  "explain": "**Product rule** $u'v + uv'$ with $u = x^2$, $v = \\ln x$: $g'(x) = 2x \\ln x + x^2 \\cdot \\frac{1}{x} = 2x \\ln x + x$. **At $x = e$** ($\\ln e = 1$): $2e \\cdot 1 + e = 3e$."
+  "explain": "**Product rule** $u'v + uv'$ with $u = x^2$, $v = \\ln x$: $g'(x) = 2x \\ln x + x^2 \\cdot \\frac{1}{x} = 2x \\ln x + x$. **At $x = e$** ($\\ln e = 1$): $2e \\cdot 1 + e = 3e$.",
+  "why_wrong": [
+   "Keeps only the $u'v = 2x\\ln x$ term and drops $uv' = x^2 \\cdot \\frac{1}{x}$.",
+   "Keeps only the $uv' = x$ term and drops $u'v = 2x\\ln x$.",
+   "Adds $g(e) = e^2$ and $\\ln e = 1$ instead of applying the product rule.",
+   null
+  ],
+  "lesson": "calculus-trig/derivatives",
+  "check": {
+   "expr": "2*2.718281828459045*1 + 2.718281828459045",
+   "values": [
+    5.43656365691809,
+    2.718281828459045,
+    8.389056098930649,
+    8.154845485377136
+   ]
+  }
  },
  {
+  "id": "calc-005",
   "topic": "Calculus & trig",
   "q": "What is $\\frac{d}{dx}\\sin(x^2)$?",
   "options": [
@@ -895,9 +2225,17 @@
    "$\\cos(2x)$"
   ],
   "answer": 1,
-  "explain": "**Chain rule:** outside derivative $\\cos(x^2)$ (inside left alone), times inside derivative $2x$, gives $2x\\cos(x^2)$."
+  "explain": "**Chain rule:** outside derivative $\\cos(x^2)$ (inside left alone), times inside derivative $2x$, gives $2x\\cos(x^2)$.",
+  "why_wrong": [
+   "Forgets to multiply by the inner derivative $2x$.",
+   null,
+   "Adds a minus sign: the derivative of $\\sin$ is $+\\cos$; the minus belongs to $\\cos$.",
+   "Differentiates the inside first, then takes its cosine, mixing up the chain rule's two parts."
+  ],
+  "lesson": "calculus-trig/derivatives"
  },
  {
+  "id": "calc-006",
   "topic": "Calculus & trig",
   "q": "Where does $f(x) = 2x^3 - 6x + 1$ have a local maximum?",
   "options": [
@@ -907,9 +2245,26 @@
    "$x = 3$"
   ],
   "answer": 0,
-  "explain": "**Step 1 — Slope zero.** $f'(x) = 6x^2 - 6 = 0$ gives $x = \\pm 1$. **Step 2 — Bend.** $f''(x) = 12x$. $f''(-1) = -12 < 0$ (bends down: max). $f''(1) = 12 > 0$ (bends up: min)."
+  "explain": "**Step 1 — Slope zero.** $f'(x) = 6x^2 - 6 = 0$ gives $x = \\pm 1$. **Step 2 — Bend.** $f''(x) = 12x$. $f''(-1) = -12 < 0$ (bends down: max). $f''(1) = 12 > 0$ (bends up: min).",
+  "why_wrong": [
+   null,
+   "Picks the critical point where $f''(1) = 12 > 0$, which is the local minimum.",
+   "Uses $f''(x) = 0$, which marks the bend change, not a maximum; $f'(0) = -6 \\neq 0$.",
+   "Not a critical point: $f'(3) = 48 \\neq 0$."
+  ],
+  "lesson": "calculus-trig/optimization-in-one-variable",
+  "check": {
+   "expr": "[x for x in (-1, 1) if 6*x**2 - 6 == 0 and 12*x < 0][0]",
+   "values": [
+    -1,
+    1,
+    0,
+    3
+   ]
+  }
  },
  {
+  "id": "calc-007",
   "topic": "Calculus & trig",
   "q": "A farmer has 60 m of fence to enclose a rectangle against a long wall, so only three sides need fence. What is the largest possible area?",
   "options": [
@@ -919,9 +2274,26 @@
    "450 m²"
   ],
   "answer": 3,
-  "explain": "**Step 1 — Constraint.** Two sides $x$ and one side $y$: $2x + y = 60$, so $y = 60 - 2x$. **Step 2 — Area.** $A = x(60 - 2x)$. **Step 3 — Slope zero.** $A' = 60 - 4x = 0$ gives $x = 15$, $y = 30$. $A'' = -4 < 0$, so a max. **Answer:** $A = 15 \\cdot 30 = 450$ m². $225$ m² is the four-sided square."
+  "explain": "**Step 1 — Constraint.** Two sides $x$ and one side $y$: $2x + y = 60$, so $y = 60 - 2x$. **Step 2 — Area.** $A = x(60 - 2x)$. **Step 3 — Slope zero.** $A' = 60 - 4x = 0$ gives $x = 15$, $y = 30$. $A'' = -4 < 0$, so a max. **Answer:** $A = 15 \\cdot 30 = 450$ m². $225$ m² is the four-sided square.",
+  "why_wrong": [
+   "Fences all four sides: a $15 \\times 15$ square uses 60 m but ignores the free wall.",
+   "Uses a non-optimal split, such as sides $10$ and $30$, instead of solving $A'(x) = 0$.",
+   "Splits the fence into equal thirds ($20 \\times 20$), assuming a square is still best with a wall.",
+   null
+  ],
+  "lesson": "calculus-trig/optimization-in-one-variable",
+  "check": {
+   "expr": "max(x*(60 - 2*x) for x in range(0, 31))",
+   "values": [
+    225,
+    300,
+    400,
+    450
+   ]
+  }
  },
  {
+  "id": "calc-008",
   "topic": "Calculus & trig",
   "q": "For $f(x, y) = x^2 y + y^3$, what is $\\nabla f$ at $(1, 2)$?",
   "options": [
@@ -931,9 +2303,17 @@
    "$(13, 4)$"
   ],
   "answer": 2,
-  "explain": "**Step 1 — $\\frac{\\partial f}{\\partial x}$** ($y$ frozen): $2xy = 2 \\cdot 1 \\cdot 2 = 4$. **Step 2 — $\\frac{\\partial f}{\\partial y}$** ($x$ frozen): $x^2 + 3y^2 = 1 + 12 = 13$. **Answer:** $\\nabla f = (4, 13)$, in the order $(x, y)$."
+  "explain": "**Step 1 — $\\frac{\\partial f}{\\partial x}$** ($y$ frozen): $2xy = 2 \\cdot 1 \\cdot 2 = 4$. **Step 2 — $\\frac{\\partial f}{\\partial y}$** ($x$ frozen): $x^2 + 3y^2 = 1 + 12 = 13$. **Answer:** $\\nabla f = (4, 13)$, in the order $(x, y)$.",
+  "why_wrong": [
+   "Drops the $x^2$ term in $\\frac{\\partial f}{\\partial y}$ and the frozen $y$ in $\\frac{\\partial f}{\\partial x}$.",
+   "Drops the $x^2$ term in $\\frac{\\partial f}{\\partial y}$, keeping only $3y^2 = 12$.",
+   null,
+   "Right partials, wrong order: the gradient lists $\\frac{\\partial f}{\\partial x}$ first."
+  ],
+  "lesson": "calculus-trig/multivariable-calculus-and-gradient-descent"
  },
  {
+  "id": "calc-009",
   "topic": "Calculus & trig",
   "q": "Gradient descent on $L(w) = w^2 - 4w$ starts at $w = 5$ with learning rate $\\eta = 0.1$. What is $w$ after one step?",
   "options": [
@@ -943,9 +2323,26 @@
    "$2.0$"
   ],
   "answer": 0,
-  "explain": "**Step 1 — Slope.** $L'(w) = 2w - 4$, so $L'(5) = 6$. **Step 2 — Step downhill.** $w \\leftarrow 5 - 0.1 \\cdot 6 = 5 - 0.6 = 4.4$. Adding the gradient gives $5.6$ (ascent). The minimum itself is at $2$."
+  "explain": "**Step 1 — Slope.** $L'(w) = 2w - 4$, so $L'(5) = 6$. **Step 2 — Step downhill.** $w \\leftarrow 5 - 0.1 \\cdot 6 = 5 - 0.6 = 4.4$. Adding the gradient gives $5.6$ (ascent). The minimum itself is at $2$.",
+  "why_wrong": [
+   null,
+   "Adds the gradient (gradient ascent) instead of subtracting it.",
+   "Drops the $-4$ in $L'(w)$, using slope $2w = 10$.",
+   "Jumps to the minimum $w = 2$; one step only moves $\\eta \\cdot L'(5) = 0.6$."
+  ],
+  "lesson": "calculus-trig/multivariable-calculus-and-gradient-descent",
+  "check": {
+   "expr": "5 - 0.1*(2*5 - 4)",
+   "values": [
+    4.4,
+    5.6,
+    4.0,
+    2.0
+   ]
+  }
  },
  {
+  "id": "calc-010",
   "topic": "Calculus & trig",
   "q": "What is $\\displaystyle \\int_0^3 (2x + 1)\\,dx$?",
   "options": [
@@ -955,9 +2352,26 @@
    "$2$"
   ],
   "answer": 2,
-  "explain": "**Step 1 — Antiderivative.** $x^2 + x$. **Step 2 — Top minus bottom.** At $3$: $9 + 3 = 12$. At $0$: $0$. So the answer is $12 - 0 = 12$. $7$ is the integrand at $x = 3$, not the integral."
+  "explain": "**Step 1 — Antiderivative.** $x^2 + x$. **Step 2 — Top minus bottom.** At $3$: $9 + 3 = 12$. At $0$: $0$. So the answer is $12 - 0 = 12$. $7$ is the integrand at $x = 3$, not the integral.",
+  "why_wrong": [
+   "Evaluates the integrand $2x + 1$ at $x = 3$ instead of integrating.",
+   "Integrates $2x$ to $x^2$ but drops the $+\\,x$ from integrating the constant $1$.",
+   null,
+   "Differentiates instead of integrating: the derivative of $2x + 1$ is $2$."
+  ],
+  "lesson": "calculus-trig/basic-integrals",
+  "check": {
+   "expr": "(3**2 + 3) - (0**2 + 0)",
+   "values": [
+    7,
+    9,
+    12,
+    2
+   ]
+  }
  },
  {
+  "id": "calc-011",
   "topic": "Calculus & trig",
   "q": "What is $\\sin\\frac{\\pi}{3} \\cdot \\cos\\frac{\\pi}{6} + \\tan\\frac{\\pi}{4}$?",
   "options": [
@@ -967,9 +2381,26 @@
    "$\\tfrac{7}{4}$"
   ],
   "answer": 3,
-  "explain": "**Step 1 — Table values.** $\\sin\\frac{\\pi}{3} = \\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$ and $\\tan\\frac{\\pi}{4} = 1$. **Step 2 — Multiply.** $\\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{3}{4}$. **Step 3 — Add.** $\\frac{3}{4} + 1 = \\frac{7}{4}$."
+  "explain": "**Step 1 — Table values.** $\\sin\\frac{\\pi}{3} = \\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$ and $\\tan\\frac{\\pi}{4} = 1$. **Step 2 — Multiply.** $\\frac{\\sqrt{3}}{2} \\cdot \\frac{\\sqrt{3}}{2} = \\frac{3}{4}$. **Step 3 — Add.** $\\frac{3}{4} + 1 = \\frac{7}{4}$.",
+  "why_wrong": [
+   "Drops the product term and keeps only $\\tan\\frac{\\pi}{4} = 1$.",
+   "Takes the product as $\\frac{1}{2}$ by mixing up the $\\frac{\\pi}{3}$ and $\\frac{\\pi}{6}$ table values.",
+   "Uses only one factor $\\frac{\\sqrt{3}}{2}$, forgetting to multiply by the second.",
+   null
+  ],
+  "lesson": "calculus-trig/trigonometry",
+  "check": {
+   "expr": "(3**0.5/2)*(3**0.5/2) + 1",
+   "values": [
+    1,
+    1.5,
+    1.8660254037844386,
+    1.75
+   ]
+  }
  },
  {
+  "id": "calc-012",
   "topic": "Calculus & trig",
   "q": "What is $225^\\circ$ in radians?",
   "options": [
@@ -979,9 +2410,26 @@
    "$\\tfrac{5\\pi}{2}$"
   ],
   "answer": 1,
-  "explain": "Multiply by $\\frac{\\pi}{180}$: $\\frac{225\\pi}{180} = \\frac{5\\pi}{4}$ (divide top and bottom by 45). *Check: $\\pi + \\frac{\\pi}{4} = 180^\\circ + 45^\\circ = 225^\\circ$.*"
+  "explain": "Multiply by $\\frac{\\pi}{180}$: $\\frac{225\\pi}{180} = \\frac{5\\pi}{4}$ (divide top and bottom by 45). *Check: $\\pi + \\frac{\\pi}{4} = 180^\\circ + 45^\\circ = 225^\\circ$.*",
+  "why_wrong": [
+   "That is $135^\\circ$, the quadrant-II angle, not $225^\\circ$.",
+   null,
+   "Flips the fraction after simplifying $\\frac{225}{180} = \\frac{5}{4}$.",
+   "Divides $225$ by $90$ instead of $180$, doubling the answer."
+  ],
+  "lesson": "calculus-trig/trigonometry",
+  "check": {
+   "expr": "225*3.141592653589793/180",
+   "values": [
+    2.356194490192345,
+    3.9269908169872414,
+    2.5132741228718345,
+    7.853981633974483
+   ]
+  }
  },
  {
+  "id": "calc-013",
   "topic": "Calculus & trig",
   "q": "$\\displaystyle \\lim_{x \\to 0} \\frac{e^x - 1 - x}{x^2}$ equals:",
   "options": [
@@ -991,9 +2439,26 @@
    "$\\infty$"
   ],
   "answer": 0,
-  "explain": "$e^x = 1 + x + \\frac{x^2}{2} + \\cdots$, so the top is $\\frac{x^2}{2} + \\cdots$. Dividing by $x^2$ leaves $\\frac{1}{2}$."
+  "explain": "$e^x = 1 + x + \\frac{x^2}{2} + \\cdots$, so the top is $\\frac{x^2}{2} + \\cdots$. Dividing by $x^2$ leaves $\\frac{1}{2}$.",
+  "why_wrong": [
+   null,
+   "Forgets the $\\frac{1}{2}$ in the Taylor term, using $e^x \\approx 1 + x + x^2$.",
+   "Expands $e^x$ only to $1 + x$, so the top looks like $0$.",
+   "Sees the bottom go to $0$ and assumes blow-up, ignoring that the top also vanishes."
+  ],
+  "lesson": "calculus-trig/limits",
+  "check": {
+   "expr": "1/(1*2)",
+   "values": [
+    0.5,
+    1,
+    0,
+    null
+   ]
+  }
  },
  {
+  "id": "calc-014",
   "topic": "Calculus & trig",
   "sample": true,
   "q": "Find the slope of the line: $5x - 5y = 7$",
@@ -1004,10 +2469,27 @@
    "2"
   ],
   "answer": 1,
-  "fixed": true,
-  "explain": "$5y = 5x - 7$, so $y = x - \\frac{7}{5}$. The coefficient of $x$ is the slope: 1."
+  "explain": "$5y = 5x - 7$, so $y = x - \\frac{7}{5}$. The coefficient of $x$ is the slope: 1.",
+  "why_wrong": [
+   "Assumes the line is horizontal, but it has an $x$ term, so its slope is not $0$.",
+   null,
+   "Mis-solves for $y$, for example dividing by $10$ instead of $5$.",
+   "Adds the coefficients' sizes over $5$ instead of taking the ratio $-\\frac{a}{b} = -\\frac{5}{-5}$."
+  ],
+  "lesson": "calculus-trig/derivatives",
+  "check": {
+   "expr": "-5/(-5)",
+   "values": [
+    0,
+    1,
+    0.5,
+    2
+   ]
+  },
+  "fixed": true
  },
  {
+  "id": "calc-015",
   "topic": "Calculus & trig",
   "q": "What is the slope of the line $3x + 6y = 12$?",
   "options": [
@@ -1017,9 +2499,26 @@
    "$3$"
   ],
   "answer": 0,
-  "explain": "$6y = -3x + 12$, so $y = -\\frac{1}{2}x + 2$. Shortcut: slope $= -\\frac{a}{b} = -\\frac{3}{6}$."
+  "explain": "$6y = -3x + 12$, so $y = -\\frac{1}{2}x + 2$. Shortcut: slope $= -\\frac{a}{b} = -\\frac{3}{6}$.",
+  "why_wrong": [
+   null,
+   "Drops the minus sign when moving $3x$ across the equals sign.",
+   "Flips the fraction, using $-\\frac{b}{a} = -\\frac{6}{3}$ instead of $-\\frac{a}{b}$.",
+   "Reads the coefficient of $x$ as the slope without solving for $y$ first."
+  ],
+  "lesson": "calculus-trig/derivatives",
+  "check": {
+   "expr": "-3/6",
+   "values": [
+    -0.5,
+    0.5,
+    -2,
+    3
+   ]
+  }
  },
  {
+  "id": "calc-016",
   "topic": "Calculus & trig",
   "q": "What is the slope of the line through $(1, 2)$ and $(3, 8)$?",
   "options": [
@@ -1029,9 +2528,26 @@
    "$2$"
   ],
   "answer": 0,
-  "explain": "$\\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3$."
+  "explain": "$\\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3$.",
+  "why_wrong": [
+   null,
+   "Divides the change in $x$ by the change in $y$ (run over rise).",
+   "Uses only the change in $y$, $8 - 2$, and forgets to divide by the change in $x$.",
+   "Uses only the change in $x$, $3 - 1$."
+  ],
+  "lesson": "calculus-trig/derivatives",
+  "check": {
+   "expr": "(8 - 2)/(3 - 1)",
+   "values": [
+    3,
+    0.3333333333333333,
+    6,
+    2
+   ]
+  }
  },
  {
+  "id": "calc-017",
   "topic": "Calculus & trig",
   "q": "A line is perpendicular to $y = 2x + 1$. What is its slope?",
   "options": [
@@ -1041,9 +2557,26 @@
    "$\\frac{1}{2}$"
   ],
   "answer": 0,
-  "explain": "Perpendicular slopes multiply to $-1$: $2 \\cdot m = -1$, so $m = -\\frac{1}{2}$."
+  "explain": "Perpendicular slopes multiply to $-1$: $2 \\cdot m = -1$, so $m = -\\frac{1}{2}$.",
+  "why_wrong": [
+   null,
+   "Gives the slope of a parallel line, not a perpendicular one.",
+   "Negates the slope but forgets to take the reciprocal.",
+   "Takes the reciprocal but forgets the minus sign."
+  ],
+  "lesson": "calculus-trig/derivatives",
+  "check": {
+   "expr": "-1/2",
+   "values": [
+    -0.5,
+    2,
+    -2,
+    0.5
+   ]
+  }
  },
  {
+  "id": "py-012",
   "topic": "Python",
   "q": "What does this print?",
   "code": "s = \"Hello World\"\nprint(s.find(\"o\"), s.find(\"o\", 5), s.find(\"z\"), s[-5:].lower())",
@@ -1054,9 +2587,20 @@
    "4 7 None World"
   ],
   "answer": 0,
-  "explain": "find returns the first index (4), searching from 5 finds the 'o' in World at 7, a missing substring gives -1, and s[-5:] is 'World' lowercased."
+  "explain": "find returns the first index (4), searching from 5 finds the 'o' in World at 7, a missing substring gives -1, and s[-5:] is 'World' lowercased.",
+  "why_wrong": [
+   null,
+   "Ignores the start argument; searching from index 5 skips the first 'o' at index 4.",
+   "Counts indexes from 1 and thinks a missing match returns 0 instead of −1.",
+   "`find` returns −1, not None, when the text is missing, and `.lower()` lowercases the 'W'."
+  ],
+  "lesson": "python/strings",
+  "run": {
+   "stdout": "4 7 -1 world\n"
+  }
  },
  {
+  "id": "py-013",
   "topic": "Python",
   "q": "What does this print?",
   "code": "a = [1, 2]\nb = [1, 2]\na.append([3, 4])\nb.extend([3, 4])\nprint(len(a), len(b), a[-1])",
@@ -1067,9 +2611,20 @@
    "4 3 4"
   ],
   "answer": 1,
-  "explain": "append adds the whole list as one item (length 3, last item [3, 4]); extend adds each item (length 4)."
+  "explain": "append adds the whole list as one item (length 3, last item [3, 4]); extend adds each item (length 4).",
+  "why_wrong": [
+   "Treats `append([3, 4])` like `extend`; append adds the list as one item.",
+   null,
+   "Gets the lengths right but forgets that `a[-1]` is the whole appended list.",
+   "Swaps what `append` and `extend` do."
+  ],
+  "lesson": "python/lists-and-mutation-traps",
+  "run": {
+   "stdout": "3 4 [3, 4]\n"
+  }
  },
  {
+  "id": "py-014",
   "topic": "Python",
   "q": "What does this print?",
   "code": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result, sorted(nums, reverse=True))",
@@ -1080,9 +2635,20 @@
    "None [1, 2, 3]"
   ],
   "answer": 2,
-  "explain": ".sort() sorts in place and returns None; sorted(..., reverse=True) returns a new descending list."
+  "explain": ".sort() sorts in place and returns None; sorted(..., reverse=True) returns a new descending list.",
+  "why_wrong": [
+   "Thinks `.sort()` returns the sorted list; it sorts in place and returns None.",
+   "Thinks `.sort()` returns the list, and ignores `reverse=True`.",
+   null,
+   "Ignores `reverse=True`, which puts the largest item first."
+  ],
+  "lesson": "python/lists-and-mutation-traps",
+  "run": {
+   "stdout": "None [3, 2, 1]\n"
+  }
  },
  {
+  "id": "py-015",
   "topic": "Python",
   "q": "What does this print?",
   "code": "counts = {}\nfor ch in \"hello\":\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"l\"], counts.get(\"z\", 0), len(counts))",
@@ -1093,9 +2659,20 @@
    "2 0 4"
   ],
   "answer": 3,
-  "explain": "'l' occurs twice, get returns the default 0 for a missing key, and there are 4 distinct letters (h, e, l, o)."
+  "explain": "'l' occurs twice, get returns the default 0 for a missing key, and there are 4 distinct letters (h, e, l, o).",
+  "why_wrong": [
+   "Forgets the default 0 passed to `get`, and counts all 5 letters instead of distinct keys.",
+   "Counts 'l' once; 'hello' has two l's.",
+   "`len(counts)` counts distinct keys (h, e, l, o), not the 5 letters.",
+   null
+  ],
+  "lesson": "python/dictionaries-tuples-and-sets",
+  "run": {
+   "stdout": "2 0 4\n"
+  }
  },
  {
+  "id": "py-016",
   "topic": "Python",
   "q": "What does this print?",
   "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(sorted(a & b), sorted(a - b), sorted(a ^ b))",
@@ -1106,9 +2683,20 @@
    "[3, 4] [5] [1, 2, 5]"
   ],
   "answer": 0,
-  "explain": "& keeps common items, a - b keeps items only in a, ^ keeps items in exactly one set."
+  "explain": "& keeps common items, a - b keeps items only in a, ^ keeps items in exactly one set.",
+  "why_wrong": [
+   null,
+   "Swaps `-` and `^`: a - b keeps items only in a; a ^ b keeps items in exactly one set.",
+   "Reads `&` as union and `^` as intersection.",
+   "Computes b - a instead of a - b."
+  ],
+  "lesson": "python/dictionaries-tuples-and-sets",
+  "run": {
+   "stdout": "[3, 4] [1, 2] [1, 2, 5]\n"
+  }
  },
  {
+  "id": "py-017",
   "topic": "Python",
   "q": "What does this print?",
   "code": "scores = {\"ana\": 82, \"ben\": 95, \"cy\": 82}\nranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)\nname, score = ranked[0]\nprint(name, score, ranked[-1][0])",
@@ -1119,9 +2707,20 @@
    "cy 82 ben"
   ],
   "answer": 1,
-  "explain": "Sorting by value descending puts ben (95) first; the sort is stable, so the tied ana and cy keep their order and cy is last."
+  "explain": "Sorting by value descending puts ben (95) first; the sort is stable, so the tied ana and cy keep their order and cy is last.",
+  "why_wrong": [
+   "Ignores `reverse=True`; sorting largest first puts ben (95) at the front.",
+   null,
+   "Assumes tied items swap order; the stable sort keeps ana before cy, so cy is last.",
+   "Reverses the whole original order instead of sorting by score."
+  ],
+  "lesson": "python/dictionaries-tuples-and-sets",
+  "run": {
+   "stdout": "ben 95 cy\n"
+  }
  },
  {
+  "id": "py-018",
   "topic": "Python",
   "q": "What does this print?",
   "code": "a = [1, 2]\nb = a[:]\nprint(a == b, a is b, [] or \"empty\", 0 and 1 / 0)",
@@ -1132,9 +2731,20 @@
    "An error (ZeroDivisionError)"
   ],
   "answer": 2,
-  "explain": "a[:] is an equal but separate list (== True, is False); or returns the first truthy operand; and stops at the falsy 0, so 1 / 0 never runs."
+  "explain": "a[:] is an equal but separate list (== True, is False); or returns the first truthy operand; and stops at the falsy 0, so 1 / 0 never runs.",
+  "why_wrong": [
+   "`a[:]` makes a new list, so `a is b` is False even though the lists are equal.",
+   "`or` skips the falsy `[]` and returns the truthy 'empty'.",
+   null,
+   "`and` stops at the falsy 0, so `1 / 0` never runs."
+  ],
+  "lesson": "python/truthiness-comparison-and-errors",
+  "run": {
+   "stdout": "True False empty 0\n"
+  }
  },
  {
+  "id": "py-019",
   "topic": "Python",
   "q": "What does this print?",
   "code": "def f(x):\n    try:\n        print(\"A\", end=\" \")\n        r = 10 // x\n        print(\"B\", end=\" \")\n    except ZeroDivisionError:\n        print(\"C\", end=\" \")\n        r = -1\n    finally:\n        print(\"D\", end=\" \")\n    return r\n\nprint(f(0))",
@@ -1145,9 +2755,20 @@
    "A C D -1"
   ],
   "answer": 3,
-  "explain": "10 // 0 raises, so B is skipped; the except block prints C and sets r = -1; finally always prints D; then -1 is returned."
+  "explain": "10 // 0 raises, so B is skipped; the except block prints C and sets r = -1; finally always prints D; then -1 is returned.",
+  "why_wrong": [
+   "B is skipped: the error at `10 // x` jumps straight to `except`.",
+   "Forgets that `finally` always runs, so D is printed.",
+   "The `except` block sets r = -1, and that value is returned, not None.",
+   null
+  ],
+  "lesson": "python/truthiness-comparison-and-errors",
+  "run": {
+   "stdout": "A C D -1\n"
+  }
  },
  {
+  "id": "py-020",
   "topic": "Python",
   "q": "What does this print?",
   "code": "print(6 & 3, 6 | 3, 6 ^ 3, ~6, 1 << 3)",
@@ -1158,9 +2779,20 @@
    "9 7 5 -7 3"
   ],
   "answer": 2,
-  "explain": "110 & 011 = 010 (2), 110 | 011 = 111 (7), 110 ^ 011 = 101 (5), ~6 = -6 - 1 = -7, and 1 << 3 = 8."
+  "explain": "110 & 011 = 010 (2), 110 | 011 = 111 (7), 110 ^ 011 = 101 (5), ~6 = -6 - 1 = -7, and 1 << 3 = 8.",
+  "why_wrong": [
+   "Uses ~n = −n; the rule is ~n = −n − 1, so ~6 = −7.",
+   "XOR slip: 110 ^ 011 = 101, which is 5, not 4.",
+   null,
+   "Treats `&` as addition and reads `1 << 3` as 3; 6 & 3 = 2 and 1 << 3 = 8."
+  ],
+  "lesson": "python/binary-and-bitwise",
+  "run": {
+   "stdout": "2 7 5 -7 8\n"
+  }
  },
  {
+  "id": "py-021",
   "topic": "Python",
   "q": "What does this print?",
   "code": "x = 5\ndef f():\n    x = 1\n    return x\ndef g():\n    global x\n    x += 10\n    return x\nprint(f(), x, g(), x)",
@@ -1171,9 +2803,20 @@
    "1 5 11 11"
   ],
   "answer": 1,
-  "explain": "f's x is local, so the global stays 5; g changes the global to 15; arguments are evaluated left to right, so the second x is still 5 and the last is 15."
+  "explain": "f's x is local, so the global stays 5; g changes the global to 15; arguments are evaluated left to right, so the second x is still 5 and the last is 15.",
+  "why_wrong": [
+   "Thinks f's `x = 1` changes the global; without `global` it is local to f.",
+   null,
+   "Arguments are evaluated left to right, so the last x is read after g() set it to 15.",
+   "Starts g from f's local x = 1; g adds 10 to the global 5."
+  ],
+  "lesson": "python/functions-scope-and-recursion",
+  "run": {
+   "stdout": "1 5 15 15\n"
+  }
  },
  {
+  "id": "py-022",
   "topic": "Python",
   "q": "What happens when you run this file?",
   "code": "print(\"start\")\nx = 3\nif x > 2\n    print(\"big\")",
@@ -1184,9 +2827,20 @@
    "start, then an IndentationError"
   ],
   "answer": 0,
-  "explain": "The missing colon after `if x > 2` is a syntax error. Python parses the whole file before running it, so even the first print never runs."
+  "explain": "The missing colon after `if x > 2` is a syntax error. Python parses the whole file before running it, so even the first print never runs.",
+  "why_wrong": [
+   null,
+   "Python parses the whole file before running it, so 'start' never prints.",
+   "Misses the missing colon after `if x > 2`, which is a syntax error.",
+   "The problem is the missing colon, and no line runs before a syntax error is reported."
+  ],
+  "lesson": "python/truthiness-comparison-and-errors",
+  "run": {
+   "error": "SyntaxError"
+  }
  },
  {
+  "id": "py-023",
   "topic": "Python",
   "sample": true,
   "q": "What is the output of the following code?",
@@ -1198,10 +2852,27 @@
    "Infinite loop"
   ],
   "answer": 1,
-  "fixed": true,
-  "explain": "Trace it: i = 23 adds 2 (s = 2), i = 16 adds 1 (s = 3), i = 9 adds 0 (s = 3), i = 2 adds 2 (s = 5). Then i = −5 < 0, so the loop breaks and prints 5."
+  "explain": "Trace it: i = 23 adds 2 (s = 2), i = 16 adds 1 (s = 3), i = 9 adds 0 (s = 3), i = 2 adds 2 (s = 5). Then i = −5 < 0, so the loop breaks and prints 5.",
+  "why_wrong": [
+   "Stops one pass early and misses the last remainder, 2 mod 3 = 2.",
+   null,
+   "Miscomputes a remainder; the passes add 2, 1, 0 and 2.",
+   "i drops by 7 each pass and goes below 0, so `break` runs."
+  ],
+  "lesson": "python/loops-and-ranges",
+  "check": {
+   "expr": "sum(i % 3 for i in range(23, -1, -7))",
+   "values": [
+    3,
+    5,
+    7,
+    null
+   ]
+  },
+  "fixed": true
  },
  {
+  "id": "py-024",
   "topic": "Python",
   "q": "This is pseudocode, where mod is the remainder. What does it print?",
   "code": "i = 10\ns = 0\nwhile (i > 0)\n    s = s + mod(i, 4)\n    i = i - 3\nend while\nprint(s)",
@@ -1212,10 +2883,27 @@
    "Infinite loop"
   ],
   "answer": 0,
-  "fixed": true,
-  "explain": "i = 10 adds 2 (s = 2), i = 7 adds 3 (s = 5), i = 4 adds 0 (s = 5), i = 1 adds 1 (s = 6). Then i = −2, the condition fails, and it prints 6."
+  "explain": "i = 10 adds 2 (s = 2), i = 7 adds 3 (s = 5), i = 4 adds 0 (s = 5), i = 1 adds 1 (s = 6). Then i = −2, the condition fails, and it prints 6.",
+  "why_wrong": [
+   null,
+   "Stops before the pass at i = 1, which adds 1 mod 4 = 1.",
+   "Miscomputes a remainder or adds an extra pass; the passes add 2, 3, 0 and 1.",
+   "i drops by 3 every pass, so `i > 0` becomes false at i = −2."
+  ],
+  "lesson": "python/loops-and-ranges",
+  "check": {
+   "expr": "sum(i % 4 for i in range(10, 0, -3))",
+   "values": [
+    6,
+    5,
+    7,
+    null
+   ]
+  },
+  "fixed": true
  },
  {
+  "id": "py-025",
   "topic": "Python",
   "q": "What does this pseudocode do?",
   "code": "i = 1\nwhile (i != 10)\n    i = i + 2\nend while\nprint(i)",
@@ -1226,10 +2914,18 @@
    "Infinite loop"
   ],
   "answer": 3,
-  "fixed": true,
-  "explain": "i takes the values 1, 3, 5, 7, 9, 11, 13, … It is always odd, so it never equals 10 and the loop never stops."
+  "explain": "i takes the values 1, 3, 5, 7, 9, 11, 13, … It is always odd, so it never equals 10 and the loop never stops.",
+  "why_wrong": [
+   "Assumes the loop stops near 10; it only stops when i equals 10 exactly.",
+   "i is always odd (1, 3, 5, …), so it can never equal 10.",
+   "`!=` is not `<`; at 11 the condition is still true and the loop keeps going.",
+   null
+  ],
+  "lesson": "python/loops-and-ranges",
+  "fixed": true
  },
  {
+  "id": "dsa-011",
   "topic": "DSA",
   "q": "What does this code print?",
   "code": "class Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\n\nhead = None\nfor v in [4, 8, 15]:\n    head = Node(v, head)\nhead.next = head.next.next\nnode = head\nwhile node:\n    print(node.val, end=\" \")\n    node = node.next",
@@ -1240,9 +2936,20 @@
    "4 8 15"
   ],
   "answer": 1,
-  "explain": "Inserting at the head builds 15 → 8 → 4. Then head.next = head.next.next unlinks 8."
+  "explain": "Inserting at the head builds 15 → 8 → 4. Then head.next = head.next.next unlinks 8.",
+  "why_wrong": [
+   "Assumes the list keeps insertion order, but inserting at the head reverses it.",
+   null,
+   "Forgets that head.next = head.next.next unlinks the node holding 8.",
+   "Ignores both the reversal and the deletion."
+  ],
+  "lesson": "dsa/linked-lists-in-python",
+  "run": {
+   "stdout": "15 4 "
+  }
  },
  {
+  "id": "dsa-012",
   "topic": "DSA",
   "q": "Bubble sort (ascending, swapping adjacent elements that are out of order) runs on [6, 1, 5, 3, 2]. What is the array after the first full pass?",
   "options": [
@@ -1252,9 +2959,17 @@
    "[1, 5, 3, 2, 6]"
   ],
   "answer": 3,
-  "explain": "6 is swapped with 1, 5, 3 and 2 in turn, so it ends up last. The other values keep their relative order."
+  "explain": "6 is swapped with 1, 5, 3 and 2 in turn, so it ends up last. The other values keep their relative order.",
+  "why_wrong": [
+   "Stops after the first swap instead of finishing the pass.",
+   "Gives the fully sorted array, which takes several passes.",
+   "Swaps 3 and 2 as well, but 6 had already moved past them in this pass.",
+   null
+  ],
+  "lesson": "dsa/sorting"
  },
  {
+  "id": "dsa-013",
   "topic": "DSA",
   "q": "Insertion sort (ascending) runs on [7, 4, 9, 2, 5]. Each pass inserts the next element into the sorted prefix, starting with the element at index 1. What is the array after 3 passes?",
   "options": [
@@ -1264,9 +2979,17 @@
    "[2, 4, 7, 5, 9]"
   ],
   "answer": 0,
-  "explain": "Pass 1 gives [4, 7, 9, 2, 5]. Pass 2 leaves it unchanged, because 9 is already in place. Pass 3 inserts 2 at the front. The 5 is not touched yet."
+  "explain": "Pass 1 gives [4, 7, 9, 2, 5]. Pass 2 leaves it unchanged, because 9 is already in place. Pass 3 inserts 2 at the front. The 5 is not touched yet.",
+  "why_wrong": [
+   null,
+   "Gives the fully sorted array; the 5 is not inserted until pass 4.",
+   "Moves 2 only one place left in pass 3, instead of all the way to the front.",
+   "Inserts the 5 as well, which only happens in pass 4."
+  ],
+  "lesson": "dsa/sorting"
  },
  {
+  "id": "dsa-014",
   "topic": "DSA",
   "q": "Which statement about standard top-down merge sort on an array is true?",
   "options": [
@@ -1276,9 +2999,17 @@
    "It is not stable, because merging can reorder equal keys"
   ],
   "answer": 2,
-  "explain": "The merge step copies into an auxiliary array, which takes O(n) space. Taking from the left half on ties keeps it stable. It is O(n log n) even on sorted input."
+  "explain": "The merge step copies into an auxiliary array, which takes O(n) space. Taking from the left half on ties keeps it stable. It is O(n log n) even on sorted input.",
+  "why_wrong": [
+   "Merging copies into an auxiliary array, so merge sort needs O(n) extra memory.",
+   "Merge sort always splits and merges fully, so sorted input is still O(n log n).",
+   null,
+   "Taking from the left half on ties keeps equal keys in order, so it is stable."
+  ],
+  "lesson": "dsa/sorting"
  },
  {
+  "id": "dsa-015",
   "topic": "DSA",
   "q": "An undirected graph has these adjacency lists: P: Q, R; Q: P, S; R: P, S, T; S: Q, R, U; T: R, U; U: S, T. BFS starts at P and visits neighbours in the order listed. What is the visit order?",
   "options": [
@@ -1288,9 +3019,17 @@
    "P, Q, R, S, T, U"
   ],
   "answer": 3,
-  "explain": "The queue goes [P] → [Q, R] → [R, S] → [S, T] → [T, U]. Nodes are visited in order of distance from P."
+  "explain": "The queue goes [P] → [Q, R] → [R, S] → [S, T] → [T, U]. Nodes are visited in order of distance from P.",
+  "why_wrong": [
+   "Visits Q's neighbour S before P's other neighbour R, which is DFS-like.",
+   "Visits R before Q, ignoring the listed neighbour order.",
+   "Follows each path deep before backtracking, which is DFS, not BFS.",
+   null
+  ],
+  "lesson": "dsa/graphs-bfs-and-dfs"
  },
  {
+  "id": "dsa-016",
   "topic": "DSA",
   "q": "An undirected graph has these adjacency lists: 1: 2, 4; 2: 1, 3, 5; 3: 2; 4: 1, 5; 5: 2, 4, 6; 6: 5. DFS starts at 1 and always goes to the smallest unvisited neighbour first. What is the visit order?",
   "options": [
@@ -1300,10 +3039,18 @@
    "1, 4, 5, 6, 2, 3"
   ],
   "answer": 1,
-  "explain": "The search goes 1 → 2 → 3 (a dead end), back to 2 → 5 → 4 (its neighbours are already visited), then back to 5 → 6. Option A is the BFS order.",
+  "explain": "The search goes 1 → 2 → 3 (a dead end), back to 2 → 5 → 4 (its neighbours are already visited), then back to 5 → 6. The order 1, 2, 4, 3, 5, 6 is the BFS order.",
+  "why_wrong": [
+   "Lists all neighbours of 1 before going deeper, which is the BFS order.",
+   null,
+   "Assumes nodes are visited in numeric order, ignoring the edges.",
+   "Starts with the largest neighbour, 4, instead of the smallest, 2."
+  ],
+  "lesson": "dsa/graphs-bfs-and-dfs",
   "fixed": true
  },
  {
+  "id": "dsa-017",
   "topic": "DSA",
   "q": "A binary tree has root A. A's children are B (left) and C (right). B's children are D (left) and E (right). E has a left child G. C has only a right child, F. What are the preorder and postorder traversals?",
   "options": [
@@ -1313,10 +3060,18 @@
    "Preorder D, B, G, E, A, C, F; postorder D, G, E, B, F, C, A"
   ],
   "answer": 0,
-  "explain": "Preorder is node, left, right. Postorder is left, right, node, so A comes last. Option D's first sequence is the inorder, and option B's first is the level order.",
+  "explain": "Preorder is node, left, right. Postorder is left, right, node, so A comes last. D, B, G, E, A, C, F is the inorder, and A, B, C, D, E, F, G is the level order.",
+  "why_wrong": [
+   null,
+   "Uses level order for preorder; postorder also misplaces G, which is a child of E.",
+   "Postorder must visit G before its parent E, and F before its parent C.",
+   "The first sequence is the inorder (left, node, right), not the preorder."
+  ],
+  "lesson": "dsa/trees-and-traversals",
   "fixed": true
  },
  {
+  "id": "dsa-018",
   "topic": "DSA",
   "q": "Why can Dijkstra's algorithm return a wrong shortest-path distance on a graph with negative edge weights?",
   "options": [
@@ -1326,9 +3081,17 @@
    "It only works on trees"
   ],
   "answer": 0,
-  "explain": "Dijkstra assumes no path can come back cheaper once a node is finalised. A negative edge breaks that. Bellman–Ford handles negative weights."
+  "explain": "Dijkstra assumes no path can come back cheaper once a node is finalised. A negative edge breaks that. Bellman–Ford handles negative weights.",
+  "why_wrong": [
+   null,
+   "Dijkstra works on directed graphs; the direction of edges is not the issue.",
+   "Negative weights don't change the queue size; the problem is finalising too early.",
+   "Dijkstra works on any graph with non-negative weights, not just trees."
+  ],
+  "lesson": "dsa/graphs-bfs-and-dfs"
  },
  {
+  "id": "dsa-019",
   "topic": "DSA",
   "q": "A stack is used to check whether this string is balanced. What is the largest number of items on the stack at any moment?",
   "code": "(()(()))",
@@ -1339,9 +3102,26 @@
    "8"
   ],
   "answer": 0,
-  "explain": "Count +1 for each opener and −1 for each closer: 1, 2, 1, 2, 3, 2, 1, 0. The peak is 3."
+  "explain": "Count +1 for each opener and −1 for each closer: 1, 2, 1, 2, 3, 2, 1, 0. The peak is 3.",
+  "why_wrong": [
+   null,
+   "Misses the third level of nesting inside the second group.",
+   "Counts every opening bracket (4 pushes) instead of the peak depth.",
+   "Counts every character in the string, not items on the stack."
+  ],
+  "lesson": "dsa/stacks-and-queues",
+  "check": {
+   "expr": "max(sum(1 if c == '(' else -1 for c in s[:i+1]) for s in ['(()(()))'] for i in range(len(s)))",
+   "values": [
+    3,
+    2,
+    4,
+    8
+   ]
+  }
  },
  {
+  "id": "dsa-020",
   "topic": "DSA",
   "sample": true,
   "q": "Which of the following principles is followed in a stack data structure?",
@@ -1352,9 +3132,17 @@
    "First in first out"
   ],
   "answer": 0,
-  "explain": "A stack adds and removes at the same end, so the last item pushed is the first popped (LIFO). First in, first out (FIFO) is a queue."
+  "explain": "A stack adds and removes at the same end, so the last item pushed is the first popped (LIFO). First in, first out (FIFO) is a queue.",
+  "why_wrong": [
+   null,
+   "The last item in is removed first, not last.",
+   "Describes the same order in words, but the standard name for a stack is LIFO.",
+   "FIFO describes a queue, where items leave from the opposite end."
+  ],
+  "lesson": "dsa/stacks-and-queues"
  },
  {
+  "id": "dsa-021",
   "topic": "DSA",
   "q": "Which principle does a queue follow?",
   "options": [
@@ -1364,9 +3152,17 @@
    "Random access"
   ],
   "answer": 0,
-  "explain": "Items join at the back and leave from the front, so the first in is the first out (FIFO). A stack is LIFO."
+  "explain": "Items join at the back and leave from the front, so the first in is the first out (FIFO). A stack is LIFO.",
+  "why_wrong": [
+   null,
+   "LIFO describes a stack, where the newest item leaves first.",
+   "First in, last out is the stack order, not the queue order.",
+   "A queue only exposes its front; it does not give random access."
+  ],
+  "lesson": "dsa/stacks-and-queues"
  },
  {
+  "id": "dsa-022",
   "topic": "DSA",
   "q": "Which of these is NOT a typical use of a stack?",
   "options": [
@@ -1376,9 +3172,17 @@
    "Checking balanced brackets"
   ],
   "answer": 0,
-  "explain": "BFS visits nodes level by level, which needs a queue (FIFO). The other three rely on last in, first out."
+  "explain": "BFS visits nodes level by level, which needs a queue (FIFO). The other three rely on last in, first out.",
+  "why_wrong": [
+   null,
+   "Function calls do use a stack: the call stack holds each active frame.",
+   "Undo pops the most recent action first, which is LIFO.",
+   "Bracket matching pushes openers and pops on closers, which is a stack."
+  ],
+  "lesson": "dsa/stacks-and-queues"
  },
  {
+  "id": "cs-004",
   "topic": "OOP, logic & CS",
   "q": "What does this print?",
   "code": "class A:\n    def f(self): return \"A\"\nclass B(A):\n    def f(self): return \"B\" + super().f()\nclass C(A):\n    def f(self): return \"C\"\nclass D(B, C):\n    pass\nprint(D().f())",
@@ -1389,9 +3193,20 @@
    "DBCA"
   ],
   "answer": 1,
-  "explain": "D's MRO is D, B, C, A. In B, super() goes to C, the next class in D's MRO. C does not call super(), so the chain stops: \"B\" + \"C\"."
+  "explain": "D's MRO is D, B, C, A. In B, super() goes to C, the next class in D's MRO. C does not call super(), so the chain stops: \"B\" + \"C\".",
+  "why_wrong": [
+   "Sends B's super() to A, its direct parent, instead of the next class in D's MRO.",
+   null,
+   "Assumes C also calls super(); C returns \"C\" and stops the chain.",
+   "Assumes D adds its own letter and C chains on; D has no f and C does not call super()."
+  ],
+  "lesson": "oop-logic-cs/oop-in-python",
+  "run": {
+   "stdout": "BC\n"
+  }
  },
  {
+  "id": "cs-005",
   "topic": "OOP, logic & CS",
   "q": "What does this print?",
   "code": "class P:\n    x = 1\n\na, b = P(), P()\na.x = 5\nP.x = 10\nprint(a.x, b.x)",
@@ -1402,9 +3217,20 @@
    "5 10"
   ],
   "answer": 3,
-  "explain": "a.x = 5 creates an instance attribute that shadows P.x. b has no x of its own, so it reads the updated class value, 10."
+  "explain": "a.x = 5 creates an instance attribute that shadows P.x. b has no x of its own, so it reads the updated class value, 10.",
+  "why_wrong": [
+   "Thinks a.x = 5 changes the class value for every instance.",
+   "Thinks the later P.x = 10 overrides a's own instance attribute.",
+   "Thinks b keeps the old class value; b reads P.x at print time, which is 10.",
+   null
+  ],
+  "lesson": "oop-logic-cs/oop-in-python",
+  "run": {
+   "stdout": "5 10\n"
+  }
  },
  {
+  "id": "cs-006",
   "topic": "OOP, logic & CS",
   "q": "Which formula is a tautology, true for every truth assignment?",
   "options": [
@@ -1414,9 +3240,17 @@
    "(p → q) ∧ p"
   ],
   "answer": 0,
-  "explain": "This is modus ponens. To make it false you would need p → q true, p true and q false, which is impossible. The other three fail at p = F, q = T, at p = T, q = F, and at p = F respectively."
+  "explain": "This is modus ponens. To make it false you would need p → q true, p true and q false, which is impossible. The other three fail at p = F, q = T, at p = T, q = F, and at p = F respectively.",
+  "why_wrong": [
+   null,
+   "Assumes an implication implies its converse; it fails at p = F, q = T.",
+   "Or does not imply and; it fails at p = T, q = F.",
+   "Not an implication at all; it is false whenever p = F."
+  ],
+  "lesson": "oop-logic-cs/propositional-logic"
  },
  {
+  "id": "cs-007",
   "topic": "OOP, logic & CS",
   "q": "What is the negation of ∀x ∃y P(x, y)?",
   "options": [
@@ -1426,9 +3260,17 @@
    "∀x ∀y ¬P(x, y)"
   ],
   "answer": 2,
-  "explain": "Flip each quantifier and push the ¬ inward: ¬∀x ∃y P ≡ ∃x ¬∃y P ≡ ∃x ∀y ¬P."
+  "explain": "Flip each quantifier and push the ¬ inward: ¬∀x ∃y P ≡ ∃x ¬∃y P ≡ ∃x ∀y ¬P.",
+  "why_wrong": [
+   "Pushes ¬ inside but forgets to flip the quantifiers.",
+   "Flips the outer ∀ but forgets to flip the inner ∃ to ∀.",
+   null,
+   "Turns both into ∀, which is the stronger statement \"P never holds\"."
+  ],
+  "lesson": "oop-logic-cs/quantifiers"
  },
  {
+  "id": "cs-008",
   "topic": "OOP, logic & CS",
   "q": "Which statement about complexity classes is correct?",
   "options": [
@@ -1438,9 +3280,17 @@
    "If any NP-complete problem has a polynomial-time algorithm, then P = NP"
   ],
   "answer": 3,
-  "explain": "Every NP problem reduces in polynomial time to each NP-complete problem. NP means nondeterministic polynomial, some NP-hard problems (such as halting) are not in NP, and P vs NP is still open."
+  "explain": "Every NP problem reduces in polynomial time to each NP-complete problem. NP means nondeterministic polynomial, some NP-hard problems (such as halting) are not in NP, and P vs NP is still open.",
+  "why_wrong": [
+   "Reads NP as \"non-polynomial\"; it means nondeterministic polynomial, and P ⊆ NP.",
+   "Confuses NP-hard with NP-complete; the halting problem is NP-hard but not in NP.",
+   "P vs NP is still an open problem; nothing has been proved.",
+   null
+  ],
+  "lesson": "oop-logic-cs/complexity-classes"
  },
  {
+  "id": "cs-009",
   "topic": "OOP, logic & CS",
   "q": "In an ER model, a weak entity is one that:",
   "options": [
@@ -1450,9 +3300,17 @@
    "Has a primary key made only of its own attributes"
   ],
   "answer": 1,
-  "explain": "For example, an order line is identified by (order_id, line_no). line_no alone is only a partial key."
+  "explain": "For example, an order line is identified by (order_id, line_no). line_no alone is only a partial key.",
+  "why_wrong": [
+   "Weakness is about identification, not about how many attributes the entity has.",
+   null,
+   "Being referenced by a foreign key has nothing to do with being weak.",
+   "Describes a strong entity, which is identified by its own attributes."
+  ],
+  "lesson": "oop-logic-cs/database-basics"
  },
  {
+  "id": "cs-010",
   "topic": "OOP, logic & CS",
   "q": "Why are GPUs usually preferred over CPUs for training neural networks?",
   "options": [
@@ -1462,9 +3320,17 @@
    "They run sequential, branch-heavy code faster"
   ],
   "answer": 0,
-  "explain": "A CPU has a few strong, low-latency cores. A GPU trades per-core power for massive parallel throughput."
+  "explain": "A CPU has a few strong, low-latency cores. A GPU trades per-core power for massive parallel throughput.",
+  "why_wrong": [
+   null,
+   "GPU cores are individually slower than CPU cores; speed comes from parallelism.",
+   "CPU cores have the larger caches; GPUs trade cache size for core count.",
+   "Sequential, branch-heavy code is the CPU's strength, not the GPU's."
+  ],
+  "lesson": "oop-logic-cs/os-and-architecture-basics"
  },
  {
+  "id": "cs-011",
   "topic": "OOP, logic & CS",
   "q": "Which order goes from fastest (and smallest) to slowest (and largest)?",
   "options": [
@@ -1474,6 +3340,13 @@
    "L1 cache → registers → SSD → RAM"
   ],
   "answer": 2,
-  "explain": "The memory hierarchy runs registers → L1/L2/L3 cache → RAM → SSD/disk. Speed falls as size grows."
+  "explain": "The memory hierarchy runs registers → L1/L2/L3 cache → RAM → SSD/disk. Speed falls as size grows.",
+  "why_wrong": [
+   "Lists the hierarchy roughly backwards; registers are the fastest, not RAM.",
+   "Puts RAM before L1 cache; caches sit between registers and RAM.",
+   null,
+   "Puts L1 above registers and SSD above RAM; both pairs are reversed."
+  ],
+  "lesson": "oop-logic-cs/os-and-architecture-basics"
  }
 ]
