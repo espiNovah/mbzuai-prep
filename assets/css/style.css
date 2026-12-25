@@ -463,3 +463,54 @@ main:focus, main:focus-visible { outline: none; }
 .supplement { border-left-color: var(--brand); }
 .supplement h2 { color: var(--brand-text, var(--brand)); }
 .section-title { border-bottom-color: var(--brand); }
+
+/* Feedback: why each wrong option is wrong, and a link back to the lesson */
+.feedback p { margin: 0; }
+.feedback .why-yours { margin-top: 10px; }
+.feedback .why-others { margin-top: 10px; }
+.feedback .why-others summary { cursor: pointer; font-weight: 700; }
+.feedback .why-others ul { margin: 8px 0 0; padding-left: 18px; }
+.feedback .why-others li + li { margin-top: 4px; }
+.feedback .review-link { display: inline-block; margin-top: 12px; }
+
+/* Mock exams: up next and weak spots */
+.up-next { display: grid; gap: 6px; margin: 28px 0 8px; padding: 18px 20px; border: var(--border) solid var(--line); border-left: 6px solid var(--brand); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; }
+.up-next strong { font: 800 1.25rem/1.25 var(--display); }
+.up-next span:last-child { color: var(--muted); }
+.up-next:hover strong, .up-next:focus-visible strong { text-decoration: underline 3px var(--accent); text-underline-offset: 4px; }
+.weak-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.weak-list a { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr 3.5em 6em; gap: 12px; align-items: center; padding: 10px 0; color: var(--text); text-decoration: none; border-top: 1px solid var(--soft-line); }
+.weak-list a:hover span:first-child { text-decoration: underline 2px var(--accent); text-underline-offset: 4px; }
+.weak-list .bar { height: 10px; border-radius: 99px; background: var(--soft-line); overflow: hidden; }
+.weak-list .bar i { display: block; height: 100%; background: var(--red); }
+.weak-list .bar i.ok { background: var(--green); }
+.weak-list strong { text-align: right; font-variant-numeric: tabular-nums; }
+.weak-list small { color: var(--muted); }
+@media (max-width: 560px) { .weak-list a { grid-template-columns: 1fr 3.5em; } .weak-list .bar, .weak-list small { display: none; } }
+
+/* Lessons: practise links and step-by-step worked examples */
+.prose .practise { margin: 28px 0 8px; }
+.prose .practise .btn { font-size: .9375rem; padding: 10px 16px; }
+.step-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 8px 0 20px; }
+.step-controls .btn { font-size: .9375rem; padding: 10px 16px; }
+.step-controls .text-link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 700; }
+
+/* Formula sheet */
+.formulas-head { display: grid; gap: 12px; justify-items: start; }
+.prose.formulas h3 { margin-top: 36px; }
+.prose.formulas table { font-size: .9375rem; }
+@media print {
+  .topbar, .footer, .crumbs, .no-print, .to-top, .toc { display: none !important; }
+  body { background: #fff; color: #000; }
+  .lesson-head, .formulas-head { margin-bottom: 8px; padding-bottom: 8px; }
+  @page { margin: 12mm; }
+  main, .container { max-width: none !important; padding: 0 !important; }
+  .prose.formulas { font-size: 9.5pt; line-height: 1.35; max-width: none; }
+  .prose.formulas ul { margin: 4px 0; }
+  .prose.formulas li { margin: 1px 0; }
+  .prose.formulas table { width: auto; margin: 6px 0; }
+  .prose.formulas th, .prose.formulas td { padding: 3px 10px 3px 0; }
+  .prose.formulas h3 { margin-top: 10px; break-after: avoid; font-size: 12pt; }
+  .prose.formulas table, .prose.formulas li { break-inside: avoid; }
+  .prose.formulas .katex-display { margin: 4px 0; padding: 4px 6px; }
+}

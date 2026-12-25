@@ -8,22 +8,35 @@
   const HOME_TITLE = document.title;
   const DONE_KEY = "mbzuai-prep:completed";
   const BEST_KEY = "mbzuai-prep:best";
+  const MISTAKES_KEY = "mbzuai-prep:mistakes";   // { id: { box, due } }: spaced review of missed questions
+  const HISTORY_KEY = "mbzuai-prep:history";     // { topic: [1, 0, …] }: last results per topic
+  const SESSION_KEY = "mbzuai-prep:session";     // the mock in progress, so a reload can resume it
   const TARGET = 75;
   const SIM = { count: 40, minutes: 60 };
-  let guide = null, questions = null, timer = null;
+  const REVIEW_DAYS = [1, 3, 7, 14];             // a missed question comes back after 1, 3, 7, then 14 days
+  const HISTORY_LEN = 10;
+  const DAY = 864e5;
+  let guide = null, questions = null, byId = null, timer = null;
 
   // ---------- storage ----------
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } };
   let completed = new Set(load(DONE_KEY, []));
   let best = load(BEST_KEY, {});
+  let mistakes = load(MISTAKES_KEY, {});
+  let history = load(HISTORY_KEY, {});
 
   // ---------- helpers ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const code = (s) => `<pre><code class="language-python">${esc(s)}</code></pre>`;
-  const topics = () => [...new Set(questions.map((q) => q.topic))];
+  const topics = () => {
+    const inBank = new Set(questions.map((q) => q.topic));
+    const ordered = guide.lessons.map((l) => l.topic).filter((t) => t && inBank.has(t));
+    return [...new Set([...ordered, ...inBank])];
+  };
+  const lessonForTopic = (t) => guide.lessons.find((l) => l.topic === t);
 
   // ---------- math (KaTeX) ----------
   // Write $...$ for inline math and $$...$$ for a display formula. Math is pulled out before Markdown
@@ -49,6 +62,9 @@
     String(s).replace(MATH_RE, (m, d, t, at) => { out += after(esc(s.slice(last, at))) + tex(d ?? t, d != null); last = at + m.length; return m; });
     return out + after(esc(String(s).slice(last)));
   };
+
+  // Multi-line quiz text (e.g. a stem with a table) goes through the same Markdown + KaTeX pipeline as lessons.
+  const mdBlock = (s) => { const m = protectMath(s); return m.restore(DOMPurify.sanitize(marked.parse(m.md))); };
 
   // ---------- matrices ----------
   // Math text writes matrices row by row, e.g. [[2, 1], [4, 3]] or an augmented [[1, 0, 2|3], [0, 1, −1|1]].
@@ -86,10 +102,15 @@
   }
   // Shuffle each question's options so the answer letter can't be memorised. "fixed" questions
   // (e.g. "Both of the above", or explanations that name a letter) keep their order.
-  const prep = (q) => {
-    if (q.fixed) return q;
-    const order = shuffle([0, 1, 2, 3].slice(0, q.options.length));
-    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
+  const prep = (q, order) => {
+    const idx = [...q.options.keys()];
+    order = order || (q.fixed ? idx : shuffle(idx));
+    return {
+      ...q, order,
+      options: order.map((i) => q.options[i]),
+      why_wrong: q.why_wrong ? order.map((i) => q.why_wrong[i]) : null,
+      answer: order.indexOf(q.answer),
+    };
   };
   const LETTERS = "ABCD";
   function setTitle(t) { document.title = t ? `${t} | MBZUAI Screening Prep` : HOME_TITLE; }
@@ -165,6 +186,7 @@
     body.querySelectorAll("a[href^='#']:not([href^='#/'])").forEach((a) => {
       a.setAttribute("href", `#/lessons/${id}/${a.getAttribute("href").slice(1)}`);
     });
+    if (lesson.topic) { addPractiseLinks(body, id, lesson.topic); revealSteps(body); }
     if (heads.length > 1) {
       document.getElementById("toc").innerHTML = `<div class="eyebrow">On this page</div><ol>${heads.map((h) => `<li><a href="#/lessons/${id}/${h.id}">${esc(h.textContent)}</a></li>`).join("")}</ol>`;
     }
@@ -178,11 +200,138 @@
     });
   }
 
+  // At the end of each topic section: a link to the questions that test it (or to the topic quiz).
+  function addPractiseLinks(body, lessonId, topic) {
+    body.querySelectorAll("h3").forEach((h) => {
+      // only teaching sections, i.e. those with H4 parts before the next H3
+      let el = h.nextElementSibling, hasParts = false;
+      while (el && el.tagName !== "H3") { if (el.tagName === "H4") hasParts = true; el = el.nextElementSibling; }
+      if (!hasParts) return;
+      const key = `${lessonId}/${h.id}`;
+      const n = questions.filter((q) => q.lesson === key).length;
+      const p = document.createElement("p");
+      p.className = "practise";
+      p.innerHTML = n
+        ? `<a class="btn secondary" href="#/quiz/${encodeURIComponent(`section:${key}`)}">Practise this · ${n} question${n > 1 ? "s" : ""} →</a>`
+        : `<a class="btn secondary" href="#/quiz/${encodeURIComponent(topic)}">Practise ${esc(topic)} →</a>`;
+      if (el) el.before(p); else body.appendChild(p);
+    });
+  }
+
+  // Worked examples: show Step 1, then reveal one step at a time so you can predict the next move.
+  // An example starts at a "**Example N. …**" paragraph; each "**Step N — …**" paragraph starts a step,
+  // and anything after it (code, tables) belongs to that step. Without JavaScript every step shows.
+  function revealSteps(body) {
+    const isStep = (el) => el.tagName === "P" && /^Step \d+/.test(el.querySelector(":scope > strong:first-child")?.textContent || "");
+    const isExample = (el) => el.tagName === "P" && /^Example \d+/.test(el.querySelector(":scope > strong:first-child")?.textContent || "");
+    body.querySelectorAll("h4").forEach((h4) => {
+      if (!/^Worked example/i.test(h4.textContent)) return;
+      const groups = [];
+      let g = null;
+      for (let el = h4.nextElementSibling; el && !/^H[1-4]$/.test(el.tagName); el = el.nextElementSibling) {
+        if (isExample(el) || !g) { g = { steps: [] }; groups.push(g); if (isExample(el)) continue; }
+        if (isStep(el)) g.steps.push([el]);
+        else if (g.steps.length) g.steps[g.steps.length - 1].push(el);
+      }
+      groups.forEach((grp) => {
+        if (grp.steps.length < 2) return;
+        let shown = 1;
+        grp.steps.slice(1).flat().forEach((el) => { el.hidden = true; });
+        const bar = document.createElement("div");
+        bar.className = "step-controls";
+        bar.innerHTML = `<button type="button" class="btn secondary" data-step="next">Show step 2 of ${grp.steps.length}</button><button type="button" class="text-link" data-step="all">Show all steps</button>`;
+        const last = grp.steps[grp.steps.length - 1];
+        last[last.length - 1].after(bar);
+        const update = () => {
+          if (shown >= grp.steps.length) return bar.remove();
+          bar.querySelector('[data-step="next"]').textContent = `Show step ${shown + 1} of ${grp.steps.length}`;
+        };
+        bar.addEventListener("click", (e) => {
+          const which = e.target.closest("[data-step]")?.dataset.step;
+          if (!which) return;
+          const upto = which === "all" ? grp.steps.length : shown + 1;
+          for (; shown < upto; shown++) grp.steps[shown].forEach((el) => { el.hidden = false; });
+          update();
+        });
+      });
+    });
+  }
+
+  // ---------- formula sheet ----------
+  async function viewFormulas() {
+    setTitle("Formula sheet"); setNav("home");
+    main.innerHTML = `<p class="loading">Loading…</p>`;
+    let md;
+    try {
+      const res = await fetch("content/formulas.md");
+      if (!res.ok) throw new Error(res.status);
+      md = await res.text();
+    } catch (e) { return showError("Couldn't load the formula sheet."); }
+    const math = protectMath(md);
+    const html = math.restore(DOMPurify.sanitize(marked.parse(math.md), { ADD_ATTR: ["target"] }));
+    main.innerHTML = `
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Lessons</a><span>/</span><span>Formula sheet</span></nav>
+      <header class="lesson-head formulas-head">
+        <div class="eyebrow">Revision · not allowed in the exam</div>
+        <h1>Formula sheet</h1>
+        <button class="btn secondary no-print" type="button" id="printBtn">Print or save as PDF</button>
+      </header>
+      <div class="prose formulas" id="lessonBody">${html}</div>`;
+    const b = document.getElementById("lessonBody");
+    highlight(b); drawMatrices(b);
+    b.querySelectorAll("h3").forEach((h) => { h.id = slug(h.textContent); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+  }
+
+  // ---------- progress: mistakes, history, sessions ----------
+  const dueMistakes = () => Object.keys(mistakes).filter((id) => byId[id] && mistakes[id].due <= Date.now());
+  const fmtTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  // After a quiz: misses go into the review deck; right answers on due reviews move up a step.
+  function recordResults(set, answers, mode) {
+    const now = Date.now();
+    set.forEach((q, i) => {
+      const ok = answers[i] === q.answer;
+      const h = (history[q.topic] ||= []);
+      h.push(ok ? 1 : 0);
+      if (h.length > HISTORY_LEN) h.splice(0, h.length - HISTORY_LEN);
+      const m = mistakes[q.id];
+      if (!ok) mistakes[q.id] = { box: 0, due: now + REVIEW_DAYS[0] * DAY };
+      else if (m && (m.due <= now || mode === "mistakes")) {
+        const box = m.box + 1;
+        if (box >= REVIEW_DAYS.length) delete mistakes[q.id];
+        else mistakes[q.id] = { box, due: now + REVIEW_DAYS[box] * DAY };
+      }
+    });
+    save(MISTAKES_KEY, mistakes); save(HISTORY_KEY, history);
+  }
+  function topicStats() {
+    return topics().map((t) => {
+      const h = history[t] || [];
+      return { t, n: h.length, pct: h.length ? Math.round((100 * h.reduce((a, b) => a + b, 0)) / h.length) : null };
+    });
+  }
+  function upNext() {
+    const session = load(SESSION_KEY, null);
+    if (session && session.deadline > Date.now()) return { href: "#/quiz/resume", title: `Resume your ${session.name.toLowerCase()}`, desc: `${fmtTime(Math.round((session.deadline - Date.now()) / 1000))} left on the clock` };
+    const due = dueMistakes().length;
+    if (due) return { href: "#/quiz/mistakes", title: `Review ${due} mistake${due > 1 ? "s" : ""}`, desc: "Questions you missed, back for spaced review." };
+    const weak = topicStats().filter((s) => s.n >= 3 && s.pct < TARGET).sort((a, b) => a.pct - b.pct)[0];
+    if (weak) {
+      const l = lessonForTopic(weak.t);
+      return { href: `#/quiz/${encodeURIComponent(weak.t)}`, title: `Practise ${weak.t}`, desc: `Your weakest topic: ${weak.pct}% in your last ${weak.n} answers.${l ? " Reread the lesson first if it's been a while." : ""}` };
+    }
+    if (!Object.keys(history).length) return { href: "#/quiz/sim", title: "Take the simulation cold", desc: "40 questions in 60 minutes, to find your weak topics." };
+    return { href: "#/quiz/sim", title: "Take another simulation", desc: `All topics are at ${TARGET}% or more in your recent answers. Keep it that way.` };
+  }
+
   // ---------- quiz menu ----------
   function bestLabel(k) { return best[k] != null ? ` · best ${best[k]}%` : ""; }
   function viewQuizStart() {
     setTitle("Mock exams"); setNav("quiz");
     const simN = Math.min(SIM.count, questions.length);
+    const next = upNext();
+    const due = dueMistakes().length, saved = Object.keys(mistakes).filter((id) => byId[id]).length;
+    const stats = topicStats().filter((s) => s.n).sort((a, b) => a.pct - b.pct);
     main.innerHTML = `
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Lessons</a><span>/</span><span>Mock exams</span></nav>
       <header class="path-head">
@@ -190,13 +339,23 @@
         <h1>Mock exams</h1>
         <p class="lead">Four options, no negative marking, a timer, and a numbered navigator with flagging, like the real exam. Target: <mark>${TARGET}% or more</mark>.</p>
       </header>
+      <a class="up-next" href="${next.href}"><span class="eyebrow">Up next</span><strong>${esc(next.title)} →</strong><span>${esc(next.desc)}</span></a>
+      ${stats.length ? `<section class="course-section">
+        <h2>Your weak spots</h2>
+        <p>Your last ${HISTORY_LEN} answers in each topic, weakest first. Saved in this browser only.</p>
+        <ul class="weak-list">${stats.map((s) => `<li><a href="#/quiz/${encodeURIComponent(s.t)}"><span>${esc(s.t)}</span><span class="bar" aria-hidden="true"><i style="width:${s.pct}%" class="${s.pct >= TARGET ? "ok" : ""}"></i></span><strong>${s.pct}%</strong><small>${s.n} answers</small></a></li>`).join("")}</ul>
+      </section>` : ""}
       <section class="course-section">
         <h2>Exam modes</h2>
         <ol class="lesson-list">
           <li><a class="lesson-row" href="#/quiz/sim">
             <span class="dot${(best.sim ?? 0) >= TARGET ? " done" : ""}"></span>
-            <span><span class="title">Real exam simulation</span><span class="desc">${simN} random questions · ${SIM.minutes} min${bestLabel("sim")}</span></span>
+            <span><span class="title">Real exam simulation</span><span class="desc">${simN} questions across every topic, weighted like the exam · ${SIM.minutes} min${bestLabel("sim")}</span></span>
             <span class="tag project">Recommended</span></a></li>
+          <li><a class="lesson-row" href="#/quiz/mistakes">
+            <span class="dot${saved && !due ? " done" : ""}"></span>
+            <span><span class="title">Mistakes review</span><span class="desc">${due ? `${due} due now` : "None due now"} · ${saved} in your deck · missed questions return after ${REVIEW_DAYS.join(", ")} days</span></span>
+            <span class="tag">${due ? "Due" : "Start"}</span></a></li>
           <li><a class="lesson-row" href="#/quiz/all">
             <span class="dot${(best.all ?? 0) >= TARGET ? " done" : ""}"></span>
             <span><span class="title">Full question bank</span><span class="desc">All ${questions.length} questions · ${questions.length} min${bestLabel("all")}</span></span>
@@ -205,7 +364,7 @@
       </section>
       <section class="course-section">
         <h2>Practise one topic</h2>
-        <p>Timed at 1 minute per question. Your best scores are saved in this browser.</p>
+        <p>Timed at 1 minute per question. Your best scores are saved in this browser. Revise from the <a href="#/formulas">formula sheet</a>.</p>
         <ol class="lesson-list">
           ${topics().map((t) => {
             const n = questions.filter((q) => q.topic === t).length;
@@ -219,19 +378,55 @@
   }
 
   // ---------- quiz ----------
+  // The simulation draws each topic's share (the "sim" counts in guide.json), so every mock covers
+  // every topic like the real exam. If a topic runs short, the rest is filled at random.
+  function simSet() {
+    const picked = [];
+    guide.lessons.filter((l) => l.topic && l.sim).forEach((l) => {
+      picked.push(...shuffle(questions.filter((q) => q.topic === l.topic)).slice(0, l.sim));
+    });
+    const ids = new Set(picked.map((q) => q.id));
+    picked.push(...shuffle(questions.filter((q) => !ids.has(q.id))).slice(0, Math.max(0, SIM.count - picked.length)));
+    return shuffle(picked.slice(0, SIM.count));
+  }
+
   function viewQuiz(mode) {
-    let set, name, seconds;
-    if (mode === "sim") { set = shuffle(questions).slice(0, SIM.count); name = "Real exam simulation"; seconds = SIM.minutes * 60; }
-    else if (mode === "all") { set = shuffle(questions); name = "Full question bank"; seconds = set.length * 60; }
-    else { set = shuffle(questions.filter((q) => q.topic === mode)); name = mode; seconds = set.length * 60; }
-    if (!set.length) return showError("That quiz doesn't exist.");
-    set = set.map(prep);
+    let set, name, seconds, restored = null;
+    // Reloading the page on a running mock continues it instead of starting over.
+    const live = load(SESSION_KEY, null);
+    if (mode !== "resume" && live && live.mode === mode && live.deadline > Date.now()) mode = "resume";
+    if (mode === "resume") {
+      restored = load(SESSION_KEY, null);
+      if (!restored || !restored.ids.every((id) => byId[id])) { save(SESSION_KEY, null); return showError("There is no mock to resume."); }
+      mode = restored.mode; name = restored.name;
+      set = restored.ids.map((id, i) => prep(byId[id], restored.orders[i]));
+    } else {
+      if (mode === "sim") { set = simSet(); name = "Real exam simulation"; seconds = SIM.minutes * 60; }
+      else if (mode === "all") { set = shuffle(questions); name = "Full question bank"; }
+      else if (mode === "mistakes" || mode === "mistakes-all") {
+        const ids = mode === "mistakes" ? dueMistakes() : Object.keys(mistakes).filter((id) => byId[id]);
+        if (!ids.length) return viewNoMistakes();
+        set = shuffle(ids.map((id) => byId[id])); name = "Mistakes review"; mode = "mistakes";
+      } else if (mode.startsWith("section:")) {
+        const key = mode.slice(8);
+        set = shuffle(questions.filter((q) => q.lesson === key));
+        const h = key.split("/")[1] || "";
+        name = `Practice: ${h.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase())}`;
+      } else { set = shuffle(questions.filter((q) => q.topic === mode)); name = mode; }
+      if (!set.length) return showError("That quiz doesn't exist.");
+      set = set.map((q) => prep(q));
+      seconds = seconds || set.length * 60;
+    }
     setTitle(name); setNav("quiz");
 
     const n = set.length;
-    const answers = new Array(n).fill(null);
-    const flags = new Set();
-    let cur = 0, done = false, left = seconds;
+    const answers = restored ? restored.answers.slice() : new Array(n).fill(null);
+    const flags = new Set(restored ? restored.flags : []);
+    let cur = restored ? restored.cur || 0 : 0, done = false;
+    const deadline = restored ? restored.deadline : Date.now() + seconds * 1000;
+    const persist = () => {
+      if (!done) save(SESSION_KEY, { mode, name, ids: set.map((q) => q.id), orders: set.map((q) => q.order), answers, flags: [...flags], cur, deadline });
+    };
 
     main.innerHTML = `
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#/quiz">Mock exams</a><span>/</span><span>${esc(name)}</span></nav>
@@ -250,7 +445,7 @@
         <button class="btn secondary" type="button" id="nextBtn">Next →</button>
         <button class="btn" type="button" id="submitBtn">Submit</button>
       </div>
-      <p class="hint">Keys: A–D or 1–4 to answer · F to flag · ← → to move</p>`;
+      <p class="hint">Keys: A–D or 1–4 to answer · F to flag · ← → to move · Your progress is saved if you reload</p>`;
 
     const $ = (id) => document.getElementById(id);
     const navEl = $("qnav"), cardEl = $("card");
@@ -271,19 +466,23 @@
       $("progress").textContent = done ? "Review mode" : `${answered}/${n} answered · ${flags.size} flagged`;
     }
 
+    function feedbackHTML(q, picked, fmt) {
+      const ok = picked === q.answer;
+      const head = ok ? "Correct." : picked != null ? `Wrong. The answer is ${LETTERS[q.answer]}.` : `Not answered. The answer is ${LETTERS[q.answer]}.`;
+      const yours = !ok && picked != null && q.why_wrong?.[picked] ? `<p class="why-yours"><strong>Why ${LETTERS[picked]} is wrong:</strong> ${fmt(q.why_wrong[picked])}</p>` : "";
+      const others = q.why_wrong ? q.options.map((o, j) => (j === q.answer || j === picked || !q.why_wrong[j] ? "" : `<li><strong>${LETTERS[j]}:</strong> ${fmt(q.why_wrong[j])}</li>`)).join("") : "";
+      const lesson = q.lesson ? `<a class="text-link review-link" href="#/lessons/${q.lesson}">Review this in the lesson →</a>` : "";
+      return `<div class="feedback ${ok ? "ok" : "bad"}"><p><strong>${head}</strong> ${fmt(q.explain)}</p>${yours}${others ? `<details class="why-others"><summary>Why the other options are wrong</summary><ul>${others}</ul></details>` : ""}${lesson}</div>`;
+    }
+
     function renderCard() {
       const q = set[cur];
       const fmt = (t) => mathText(t, MATRIX_TOPICS.has(q.topic) ? withMatrices : undefined);
       const picked = answers[cur];
-      let feedback = "";
-      if (done) {
-        const ok = picked === q.answer;
-        feedback = `<div class="feedback ${ok ? "ok" : "bad"}"><strong>${ok ? "Correct." : picked != null ? `Wrong. The answer is ${LETTERS[q.answer]}.` : `Not answered. The answer is ${LETTERS[q.answer]}.`}</strong> ${fmt(q.explain)}</div>`;
-      }
       cardEl.innerHTML = `
         <fieldset class="question${done ? (picked === q.answer ? " right" : " wrong") : ""}">
           <legend><span class="qnum">Question ${cur + 1} of ${n}</span>${q.sample ? ' <span class="tag">Official sample</span>' : ""} <span class="tag">${esc(q.topic)}</span>${flags.has(cur) && !done ? ' <span class="tag flag-tag">⚑ Flagged</span>' : ""}</legend>
-          <p class="qtext">${fmt(q.q)}</p>
+          ${q.q.includes("\n") ? `<div class="qtext prose">${mdBlock(q.q)}</div>` : `<p class="qtext">${fmt(q.q)}</p>`}
           ${q.code ? code(q.code) : ""}
           <div class="options">
             ${q.options.map((o, j) => {
@@ -293,10 +492,10 @@
               return `<label class="${cls.join(" ")}"><input type="radio" name="opt" value="${j}"${picked === j ? " checked" : ""}${done ? " disabled" : ""}><span class="letter">${LETTERS[j]}</span>${q.code_options ? code(o) : `<span>${fmt(o)}</span>`}</label>`;
             }).join("")}
           </div>
-          ${feedback}
+          ${done ? feedbackHTML(q, picked, fmt) : ""}
         </fieldset>`;
       highlight(cardEl);
-      cardEl.querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => { answers[cur] = Number(inp.value); renderNav(); }));
+      cardEl.querySelectorAll("input").forEach((inp) => inp.addEventListener("change", () => { answers[cur] = Number(inp.value); persist(); renderNav(); }));
       $("prevBtn").disabled = cur === 0;
       $("nextBtn").disabled = cur === n - 1;
       $("flagBtn").hidden = done;
@@ -304,6 +503,7 @@
       $("flagBtn").setAttribute("aria-pressed", flags.has(cur));
       $("flagBtn").textContent = flags.has(cur) ? "⚑ Unflag" : "⚑ Flag";
       renderNav();
+      persist();
     }
 
     function go(i) { cur = Math.max(0, Math.min(n - 1, i)); renderCard(); }
@@ -333,26 +533,33 @@
     };
     document.addEventListener("keydown", onKey);
 
+    // The clock runs from a fixed deadline, so a reload (or a sleeping laptop) can't add time.
     const tick = () => {
-      $("timer").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+      const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+      $("timer").textContent = fmtTime(left);
       $("timer").classList.toggle("low", left <= 300);
-      if (left-- <= 0) grade(true);
+      if (left <= 0) grade(true);
     };
 
     function grade(timeUp) {
+      if (done) return;
       stopTimer();
       done = true;
+      save(SESSION_KEY, null);
       const right = set.filter((q, i) => answers[i] === q.answer).length;
       const pct = Math.round((right / n) * 100);
-      if (best[mode] == null || pct > best[mode]) { best[mode] = pct; save(BEST_KEY, best); }
+      const bestKey = mode.startsWith("section:") ? null : mode;
+      if (bestKey && (best[bestKey] == null || pct > best[bestKey])) { best[bestKey] = pct; save(BEST_KEY, best); }
+      recordResults(set, answers, mode);
       const byTopic = {};
       set.forEach((q, i) => { const t = (byTopic[q.topic] ||= { r: 0, n: 0 }); t.n++; if (answers[i] === q.answer) t.r++; });
       const pass = pct >= TARGET;
+      const missed = set.filter((q, i) => answers[i] !== q.answer).length;
       $("result").innerHTML = `
         <div class="score ${pass ? "pass" : "fail"}">
           <div class="eyebrow">${timeUp ? "Time's up" : "Result"}</div>
           <h2>${right}/${n} · ${pct}%</h2>
-          <p>${pass ? `At or above the ${TARGET}% target.` : `Below the ${TARGET}% target.`} Click any number below to review it. Green is right and red is wrong.</p>
+          <p>${pass ? `At or above the ${TARGET}% target.` : `Below the ${TARGET}% target.`} Click any number below to review it. Green is right and red is wrong.${missed ? ` The ${missed} you missed are in your <a href="#/quiz">mistakes deck</a> and come back tomorrow.` : ""}</p>
           <ul class="topic-scores">${Object.entries(byTopic).map(([t, s]) => `<li><span>${esc(t)}</span><strong>${s.r}/${s.n}</strong></li>`).join("")}</ul>
           <div class="actions"><a class="btn" href="#/quiz/${encodeURIComponent(mode)}" id="retry">Try again</a><a class="btn secondary" href="#/quiz">All modes</a></div>
         </div>`;
@@ -364,18 +571,31 @@
     }
 
     renderCard();
-    stopTimer(); tick(); timer = setInterval(tick, 1000);
+    stopTimer(); tick(); if (!done) timer = setInterval(tick, 1000);
+  }
+
+  function viewNoMistakes() {
+    setTitle("Mistakes review"); setNav("quiz");
+    const ids = Object.keys(mistakes).filter((id) => byId[id]);
+    const next = ids.map((id) => mistakes[id].due).sort((a, b) => a - b)[0];
+    main.innerHTML = `
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#/quiz">Mock exams</a><span>/</span><span>Mistakes review</span></nav>
+      <header class="path-head"><h1>Nothing due right now</h1>
+        <p class="lead">${ids.length ? `${ids.length} question${ids.length > 1 ? "s are" : " is"} in your deck. The next one is due ${new Date(next).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" })}.` : "Questions you get wrong in any quiz land here, then come back after 1, 3, 7 and 14 days until you get them right each time."}</p></header>
+      <div class="actions">${ids.length ? `<a class="btn" href="#/quiz/mistakes-all">Review all ${ids.length} anyway</a>` : ""}<a class="btn secondary" href="#/quiz/sim">Take a simulation</a></div>`;
   }
 
   // ---------- router ----------
-  // Routes: #/  ·  #/lessons/:id[/:anchor]  ·  #/quiz  ·  #/quiz/sim|all|:topic
+  // Routes: #/  ·  #/lessons/:id[/:anchor]  ·  #/formulas  ·  #/quiz
+  //         #/quiz/sim|all|mistakes|mistakes-all|resume|:topic|section:<lesson>/<anchor>
   async function route() {
     stopTimer();
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
     if (parts[0] === "lessons" && parts[1]) {
       if (main.dataset.lesson !== parts[1]) { await viewLesson(parts[1]); main.dataset.lesson = parts[1]; }
       if (parts[2]) { document.getElementById(parts[2])?.scrollIntoView(); return; }
-    } else if (parts[0] === "quiz" && parts[1]) viewQuiz(parts[1]);
+    } else if (parts[0] === "formulas") { await viewFormulas(); }
+    else if (parts[0] === "quiz" && parts[1]) viewQuiz(parts[1]);
     else if (parts[0] === "quiz") viewQuizStart();
     else viewHome();
     if (parts[0] !== "lessons") delete main.dataset.lesson;
@@ -384,7 +604,7 @@
 
   marked.use({ gfm: true });
   Promise.all([fetch("content/guide.json"), fetch("content/questions.json")])
-    .then(async ([g, q]) => { if (!g.ok || !q.ok) throw new Error(); guide = await g.json(); questions = await q.json(); })
+    .then(async ([g, q]) => { if (!g.ok || !q.ok) throw new Error(); guide = await g.json(); questions = await q.json(); byId = Object.fromEntries(questions.map((x) => [x.id, x])); })
     .then(() => { window.addEventListener("hashchange", route); route(); })
     .catch(() => showError("Couldn't load the content files. If you opened index.html directly from your disk, run a local server instead (see the README)."));
 })();
