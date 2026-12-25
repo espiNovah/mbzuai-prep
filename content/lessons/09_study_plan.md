@@ -18,13 +18,13 @@ This section contains a general overview of topics that you will learn in this l
 | [An Intuitive Introduction to Probability](https://www.coursera.org/learn/introductiontoprobability) (University of Zurich) | Basic and conditional probability, Bayes, discrete random variables, expectation and variance, the Normal distribution | [03 · Probability & Statistics](#/lessons/probability) | **Drill.** Skip the long applied case studies. |
 | [Programming for Everybody](https://www.coursera.org/learn/python) (University of Michigan, Py4E ch. 1–5) | Variables, expressions, conditionals, functions, loops | [05 · Python](#/lessons/python), the operators and loops sections | **Skim** if you already code. Drill loop tracing. |
 | [Python Data Structures](https://www.coursera.org/learn/python-data) (University of Michigan, Py4E ch. 6–10) | Strings, files, lists, dictionaries, tuples | [05 · Python](#/lessons/python), the strings, lists and dicts sections | **Drill** the mutation traps. Skip file handling. |
-| Not covered by the four courses | Data structures and algorithms; calculus and trig; OOP; logic; CS theory | [06 · DSA](#/lessons/dsa), [04 · Calculus & Trig](#/lessons/calculus-trig), [07 · OOP, Logic & CS](#/lessons/oop-logic-cs) | **Drill DSA.** Review the others quickly. |
+| Not covered by the four courses | Data structures and algorithms; machine learning basics; calculus and trig; OOP; logic; CS theory | [06 · DSA](#/lessons/dsa), [07 · ML Basics](#/lessons/ml-basics), [04 · Calculus & Trig](#/lessons/calculus-trig), [08 · OOP, Logic & CS](#/lessons/oop-logic-cs) | **Drill DSA and ML basics** (two of the six official samples are ML). Review the others quickly. |
 
 Coursera module names change between course versions, so the mapping is by topic, not module number. Auditing the courses is free if you want a video on a single topic.
 
 ### Day 0: baseline (1 hour)
 
-Take the [real exam simulation](#/quiz/sim) cold: 40 questions in 60 minutes. Write down your score and your two weakest topics from the result screen, and start each day with those.
+Take the [real exam simulation](#/quiz/sim) cold: 40 questions in 60 minutes. Write down your score and your two weakest topics from the result screen, and start each day with those. The **Mock exams** page also tracks your weakest topics and keeps a **Mistakes** list: every question you miss comes back after 1, 3, 7 and 14 days. Clear the due mistakes at the start of each day.
 
 ### Day 1: math (4–5 hours)
 
@@ -38,12 +38,13 @@ Take the [real exam simulation](#/quiz/sim) cold: 40 questions in 60 minutes. Wr
 
 ### Day 3: the rest, then a full simulation (3–4 hours)
 
-- Work through [Calculus & Trig](#/lessons/calculus-trig) and [OOP, Logic & CS](#/lessons/oop-logic-cs), and take their quizzes.
-- Take the exam simulation again, using the **flag-and-return** method from Lesson 09. **Aim for 75% or more.**
+- Work through [ML Basics](#/lessons/ml-basics), [Calculus & Trig](#/lessons/calculus-trig) and [OOP, Logic & CS](#/lessons/oop-logic-cs), and take their quizzes.
+- Read the [formula sheet](#/formulas) once, then try to write it out from memory.
+- Take the exam simulation again, using the **flag-and-return** method from Lesson 10. **Aim for 75% or more.**
 
 ### Day 4: setup and rest (2 hours)
 
-- Install Inspera, run the system check and take the demo exam (see Lesson 09 for the antivirus warning).
+- Install Inspera, run the system check and take the demo exam (see Lesson 10 for the antivirus warning).
 - Take one last simulation, then stop. Sleep beats a late cram.
 
 ### Assignment

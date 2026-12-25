@@ -13,7 +13,8 @@
       "description": "Vectors and projections, determinants, elimination, rank–nullity, basis change, eigenvectors and diagonalisation.",
       "file": "lessons/02_linear_algebra.md",
       "topic": "Linear algebra",
-      "weight": "~25%"
+      "weight": "~20%",
+      "sim": 8
     },
     {
       "id": "probability",
@@ -21,7 +22,8 @@
       "description": "Counting, Bayes with frequency tables, PMFs, expectation, variance, Binomial and the Normal distribution.",
       "file": "lessons/03_probability.md",
       "topic": "Probability",
-      "weight": "~20%"
+      "weight": "~20%",
+      "sim": 8
     },
     {
       "id": "calculus-trig",
@@ -29,7 +31,8 @@
       "description": "Limits, derivatives, gradients, maxima and minima, basic integrals and exact trig values.",
       "file": "lessons/04_calculus_trig.md",
       "topic": "Calculus & trig",
-      "weight": "~5–10%"
+      "weight": "~5–10%",
+      "sim": 3
     },
     {
       "id": "python",
@@ -37,7 +40,8 @@
       "description": "Tracing loops, strings, lists, dicts, sets, scope, truthiness, errors and bitwise operators.",
       "file": "lessons/05_python.md",
       "topic": "Python",
-      "weight": "~20%"
+      "weight": "~20%",
+      "sim": 8
     },
     {
       "id": "dsa",
@@ -45,27 +49,38 @@
       "description": "Big-O, linked lists in code, sorting traces, binary search, trees, BFS and DFS.",
       "file": "lessons/06_dsa.md",
       "topic": "DSA",
-      "weight": "~15%"
+      "weight": "~15%",
+      "sim": 6
+    },
+    {
+      "id": "ml-basics",
+      "title": "Machine Learning Basics",
+      "description": "Supervised vs unsupervised, linear vs logistic regression, gradient descent, overfitting and evaluation metrics.",
+      "file": "lessons/07_ml_basics.md",
+      "topic": "ML basics",
+      "weight": "~10%",
+      "sim": 4
     },
     {
       "id": "oop-logic-cs",
       "title": "OOP, Logic, ML & CS Theory",
       "description": "MRO and attribute lookup, truth tables, quantifiers, basic ML, P vs NP, databases and OS basics.",
-      "file": "lessons/07_oop_logic_cs.md",
+      "file": "lessons/08_oop_logic_cs.md",
       "topic": "OOP, logic & CS",
-      "weight": "~10%"
+      "weight": "~5–10%",
+      "sim": 3
     },
     {
       "id": "study-plan",
       "title": "Study Plan & Coursera Mapping",
       "description": "A four-day plan, and which Coursera modules each lesson covers.",
-      "file": "lessons/08_study_plan.md"
+      "file": "lessons/09_study_plan.md"
     },
     {
       "id": "exam-day",
       "title": "Exam-Day Strategy",
       "description": "Inspera setup, pacing, the two-pass flagging method and proctoring.",
-      "file": "lessons/09_exam_day.md"
+      "file": "lessons/10_exam_day.md"
     }
   ]
 }

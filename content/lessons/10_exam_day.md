@@ -28,7 +28,8 @@ The exam runs in Inspera's locked-down Integrity Browser. Applicants report that
 </div>
 
 - On your desk: blank paper, a pen, a calculator, your photo ID and a charger. Nothing else.
-- Log in **30 minutes early**. Unplug any second monitor.
+- Log in **30 minutes early** for the system, face and ID checks. Unplug any second monitor.
+- The calculator is allowed, but MBZUAI's instructions advise minimal use. Most questions are built to be done by hand.
 
 ### Pacing and the two-pass method
 
@@ -38,6 +39,8 @@ With about 30–40 questions in 60 minutes, you have roughly 1.5 minutes each. U
 2. **Second pass (about 20 minutes):** use the question navigator to jump straight to the flagged questions and work them properly.
 3. **Last 3–5 minutes:** check the navigator for any unanswered question, guess on it, then submit.
 4. **Answer every question.** There is no negative marking, so a blank always scores zero.
+
+Two official rules shape this plan. The **Submit** button appears only after you answer the last question, so your first pass must reach the end. And there is **one attempt** with no retake for any reason, so a guessed answer you can revisit is always better than a blank you run out of time for. The exam ends by itself at 60 minutes.
 
 The [exam simulation](#/quiz/sim) on this site has the same flag button and numbered navigator, so you can practise this method before the real exam.
 
