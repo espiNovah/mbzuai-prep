@@ -186,7 +186,7 @@
     body.querySelectorAll("a[href^='#']:not([href^='#/'])").forEach((a) => {
       a.setAttribute("href", `#/lessons/${id}/${a.getAttribute("href").slice(1)}`);
     });
-    if (lesson.topic) { addPractiseLinks(body, id, lesson.topic); revealSteps(body); }
+    if (lesson.topic) { addPractiseLinks(body, id, lesson.topic); buildExamples(body); }
     if (heads.length > 1) {
       document.getElementById("toc").innerHTML = `<div class="eyebrow">On this page</div><ol>${heads.map((h) => `<li><a href="#/lessons/${id}/${h.id}">${esc(h.textContent)}</a></li>`).join("")}</ol>`;
     }
@@ -218,41 +218,103 @@
     });
   }
 
-  // Worked examples: show Step 1, then reveal one step at a time so you can predict the next move.
-  // An example starts at a "**Example N. …**" paragraph; each "**Step N — …**" paragraph starts a step,
-  // and anything after it (code, tables) belongs to that step. Without JavaScript every step shows.
-  function revealSteps(body) {
-    const isStep = (el) => el.tagName === "P" && /^Step \d+/.test(el.querySelector(":scope > strong:first-child")?.textContent || "");
-    const isExample = (el) => el.tagName === "P" && /^Example \d+/.test(el.querySelector(":scope > strong:first-child")?.textContent || "");
+  // Worked examples become cards. Steps sit on a numbered track. Step 1 is shown; the next step
+  // shows only its name ("Step 2 · Condition on B") so you work it out yourself, then "Check my
+  // step" reveals the working. Markdown stays plain (**Example N. …**, **Step N — …**), so the
+  // lesson still reads in full without JavaScript.
+  function buildExamples(body) {
+    const lead = (el) => (el.tagName === "P" ? el.querySelector(":scope > strong:first-child") : null);
+    const isStep = (el) => /^Step \d+/.test(lead(el)?.textContent || "");
+    const isExample = (el) => /^Example \d+/.test(lead(el)?.textContent || "");
     body.querySelectorAll("h4").forEach((h4) => {
       if (!/^Worked example/i.test(h4.textContent)) return;
+      // collect the nodes up to the next heading, split into examples
       const groups = [];
       let g = null;
-      for (let el = h4.nextElementSibling; el && !/^H[1-4]$/.test(el.tagName); el = el.nextElementSibling) {
-        if (isExample(el) || !g) { g = { steps: [] }; groups.push(g); if (isExample(el)) continue; }
-        if (isStep(el)) g.steps.push([el]);
-        else if (g.steps.length) g.steps[g.steps.length - 1].push(el);
+      for (let el = h4.nextElementSibling; el && !/^H[1-4]$/.test(el.tagName) && !el.matches(".practise"); el = el.nextElementSibling) {
+        if (isExample(el) || !g) { g = { title: isExample(el) ? el : null, setup: [], steps: [] }; groups.push(g); if (g.title) continue; }
+        if (isStep(el)) g.steps.push({ head: el, rest: [] });
+        else if (g.steps.length) g.steps[g.steps.length - 1].rest.push(el);
+        else g.setup.push(el);
       }
-      groups.forEach((grp) => {
-        if (grp.steps.length < 2) return;
-        let shown = 1;
-        grp.steps.slice(1).flat().forEach((el) => { el.hidden = true; });
-        const bar = document.createElement("div");
-        bar.className = "step-controls";
-        bar.innerHTML = `<button type="button" class="btn secondary" data-step="next">Show step 2 of ${grp.steps.length}</button><button type="button" class="text-link" data-step="all">Show all steps</button>`;
-        const last = grp.steps[grp.steps.length - 1];
-        last[last.length - 1].after(bar);
-        const update = () => {
-          if (shown >= grp.steps.length) return bar.remove();
-          bar.querySelector('[data-step="next"]').textContent = `Show step ${shown + 1} of ${grp.steps.length}`;
-        };
-        bar.addEventListener("click", (e) => {
-          const which = e.target.closest("[data-step]")?.dataset.step;
-          if (!which) return;
-          const upto = which === "all" ? grp.steps.length : shown + 1;
-          for (; shown < upto; shown++) grp.steps[shown].forEach((el) => { el.hidden = false; });
-          update();
+      groups.forEach((grp, gi) => {
+        if (!grp.title && !grp.steps.length) return;
+        const card = document.createElement("section");
+        card.className = "example";
+        const anchor = grp.title || grp.setup[0] || grp.steps[0].head;
+        anchor.before(card);
+
+        // header: "Example 1" label + the problem as a title
+        const header = document.createElement("header");
+        header.className = "example-head";
+        const m = (lead(grp.title)?.textContent || "").match(/^Example (\d+)\.?\s*(.*)$/s);
+        header.innerHTML = `<span class="example-label">Example ${m ? m[1] : gi + 1}</span>`;
+        if (grp.title) {
+          const t = document.createElement("div");
+          t.className = "example-title";
+          const strong = lead(grp.title);
+          strong.innerHTML = strong.innerHTML.replace(/^\s*Example \d+\.?\s*/, "");
+          while (grp.title.firstChild) t.appendChild(grp.title.firstChild);
+          grp.title.remove();
+          header.appendChild(t);
+        }
+        card.appendChild(header);
+        if (grp.setup.length) {
+          const setup = document.createElement("div");
+          setup.className = "example-setup";
+          grp.setup.forEach((el) => setup.appendChild(el));
+          card.appendChild(setup);
+        }
+
+        // steps on a numbered track
+        const track = document.createElement("ol");
+        track.className = "step-track";
+        const items = grp.steps.map((s, i) => {
+          const li = document.createElement("li");
+          li.className = "step";
+          const strong = lead(s.head);
+          const name = strong.textContent.replace(/^Step \d+\s*[—–-]\s*/, "").replace(/\.\s*$/, "");
+          strong.remove();
+          const isFinal = i === grp.steps.length - 1;
+          li.innerHTML = `<span class="step-num" aria-hidden="true">${i + 1}</span><div class="step-main"><div class="step-name"><span class="visually-hidden">Step ${i + 1}: </span>${esc(name)}</div><div class="step-body"></div></div>`;
+          const bodyEl = li.querySelector(".step-body");
+          if (s.head.textContent.trim() || s.head.querySelector(".katex, img")) bodyEl.appendChild(s.head); else s.head.remove();
+          s.rest.forEach((el) => bodyEl.appendChild(el));
+          if (isFinal) li.classList.add("final");
+          track.appendChild(li);
+          return li;
         });
+        if (items.length) card.appendChild(track);
+
+        if (items.length < 2) return;
+        // progressive reveal
+        let shown = 1;
+        const foot = document.createElement("footer");
+        foot.className = "example-foot";
+        foot.innerHTML = `<span class="pips" aria-hidden="true">${items.map(() => "<i></i>").join("")}</span><span class="pips-label"></span><button type="button" class="reveal-all">Show full solution</button>`;
+        card.appendChild(foot);
+        const render = () => {
+          items.forEach((li, i) => {
+            li.hidden = i > shown;                       // later steps stay out of sight
+            li.classList.toggle("locked", i === shown);  // the next step: name only
+            const btn = li.querySelector(".check-step");
+            if (i === shown && !btn) {
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "check-step";
+              b.innerHTML = `Work this step out, then <strong>check my step</strong> ↓`;
+              b.addEventListener("click", () => { shown++; render(); li.querySelector(".step-body").focus?.(); });
+              li.querySelector(".step-main").appendChild(b);
+            } else if (i !== shown && btn) btn.remove();
+          });
+          foot.querySelectorAll(".pips i").forEach((p, i) => p.classList.toggle("on", i < shown));
+          const all = shown >= items.length;
+          foot.querySelector(".pips-label").textContent = all ? "Solved" : `${shown} of ${items.length} steps`;
+          foot.querySelector(".reveal-all").hidden = all;
+          card.classList.toggle("solved", all);
+        };
+        foot.querySelector(".reveal-all").addEventListener("click", () => { shown = items.length; render(); });
+        render();
       });
     });
   }

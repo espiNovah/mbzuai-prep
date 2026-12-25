@@ -491,9 +491,42 @@ main:focus, main:focus-visible { outline: none; }
 /* Lessons: practise links and step-by-step worked examples */
 .prose .practise { margin: 28px 0 8px; }
 .prose .practise .btn { font-size: .9375rem; padding: 10px 16px; }
-.step-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 8px 0 20px; }
-.step-controls .btn { font-size: .9375rem; padding: 10px 16px; }
-.step-controls .text-link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Worked examples: one card per example, steps on a numbered track, try-first reveal */
+.example { margin: 22px 0 34px; border: var(--border) solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 5px 5px 0 var(--shadow); overflow: hidden; }
+.example + .example { margin-top: 30px; }
+.example-head { padding: 16px 20px 14px; border-bottom: var(--border) solid var(--line); background: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
+.example-label { display: inline-block; font: 600 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--on-brand); background: var(--brand); padding: 5px 9px; border-radius: 6px; }
+.example-title { margin-top: 10px; font: 800 1.1875rem/1.4 var(--display); color: var(--ink); }
+.example-title strong { font-weight: inherit; }
+.example-setup { padding: 14px 20px 0; }
+.example-setup > :first-child { margin-top: 0; }
+.step-track { list-style: none; margin: 0; padding: 18px 20px 6px; counter-reset: none; }
+.step { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding-bottom: 18px; }
+.step:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: var(--soft-line); }
+.step-num { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: var(--border) solid var(--line); background: var(--accent); color: var(--on-accent); font: 800 .9375rem/1 var(--display); }
+.step.final .step-num { background: var(--ink); color: var(--bg); }
+.step-name { font-weight: 800; font-size: 1.0625rem; padding-top: 5px; }
+.step-body > :first-child { margin-top: 6px; }
+.step-body > :last-child { margin-bottom: 0; }
+.step[hidden] { display: none; }
+.step.locked::before { display: none; }
+.step.locked .step-num { background: var(--surface); color: var(--muted); border-style: dashed; }
+.step.locked .step-name { color: var(--muted); }
+.step.locked .step-body { display: none; }
+.check-step { margin-top: 10px; padding: 10px 14px; width: 100%; text-align: left; font: inherit; font-size: .9375rem; color: var(--text); background: repeating-linear-gradient(-45deg, transparent 0 8px, color-mix(in srgb, var(--accent) 12%, transparent) 8px 16px); border: var(--border) dashed var(--accent); border-radius: var(--radius); cursor: pointer; }
+.check-step strong { color: var(--accent); }
+.check-step:hover, .check-step:focus-visible { border-style: solid; outline: none; }
+.example-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--soft-line); font: 500 .8125rem/1 var(--mono); color: var(--muted); }
+.pips { display: flex; gap: 5px; }
+.pips i { width: 22px; height: 6px; border-radius: 99px; background: var(--soft-line); }
+.pips i.on { background: var(--accent); }
+.example.solved .pips i { background: var(--accent); }
+.reveal-all { margin-left: auto; background: none; border: 0; padding: 0; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.reveal-all:hover { color: var(--text); }
+@media (max-width: 560px) { .example-head, .step-track, .example-setup, .example-foot { padding-left: 14px; padding-right: 14px; } .step { grid-template-columns: 28px 1fr; gap: 10px; } .step-num { width: 28px; height: 28px; } .step:not(:last-child)::before { left: 13px; top: 28px; } }
+@media print { .example { box-shadow: none; } .step[hidden] { display: grid !important; } .step.locked .step-body { display: block !important; } .check-step, .example-foot { display: none; } }
 
 /* Formula sheet */
 .formulas-head { display: grid; gap: 12px; justify-items: start; }
