@@ -1,8 +1,8 @@
 ### Introduction
 
-The programming questions show you a short piece of Python and ask what it prints. You cannot run anything in the exam, so the skill is careful tracing: keep a small table of every variable, update it line by line, and know the handful of Python behaviours that catch people out. This lesson is a complete crash course. It covers everything the exam needs from an introductory Python course, so you do not need any videos.
+The programming questions show you a short piece of Python and ask what it prints. You cannot run anything in the exam, so the skill is careful tracing: keep a small table of every variable, update it line by line, and know the handful of Python behaviours that catch people out. This lesson covers everything the exam needs from an introductory Python course, so you do not need any videos.
 
-How to use it: read each "Rules and formulas" part, then cover the output of each worked example and trace it yourself before you look. Finish each subtopic with the three self-check questions.
+How to use it: read each "Rules and formulas" part, then cover the output of each worked example and trace it yourself before you look. Finish each subtopic with its self-check questions.
 
 ### Lesson overview
 
@@ -52,11 +52,20 @@ This section contains a general overview of topics that you will learn in this l
 | `round(2.5)` | `2` | rounds halves to the even number |
 | `True + True` | `2` | `True` is 1, `False` is 0 |
 
-- **Precedence**, highest first: `**` → unary `-` → `*  /  //  %` → `+  -` → bitwise `&` → `^` → `|` → comparisons (`<`, `==`, `in`, `is`) → `not` → `and` → `or`.
+- **Precedence**, highest first: `**` → unary `-` and `~` → `*  /  //  %` → `+  -` → shifts `<<  >>` → bitwise `&` → `^` → `|` → comparisons (`<`, `==`, `in`, `is`) → `not` → `and` → `or`.
 - **Identity:** `a == (a // b) * b + a % b` is always true. Use it to find `%` once you know `//`.
 - **int vs float:** `int op int` gives an int for `+ - * // % **` (with a non-negative power). Any float in the operation gives a float.
 
+#### Spot it
+
+- **A negative number next to `//` or `%`** → floor toward minus infinity, then get `%` from `a - (a // b) * b`. The options will include the "round toward zero" answer as a trap.
+- **A `/` anywhere in the printed expression** → the result is a float. Prefer options that show `.0` (for example `2.0`, not `2`).
+- **A minus sign or a chain of `**`** (`-3 ** 2`, `2 ** 3 ** 2`) → do `**` first and group right to left. The minus applies afterwards.
+- **A long expression with no brackets** → add the brackets yourself using the precedence ladder, then evaluate left to right within each level.
+
 #### Worked example
+
+**Example 1. Floor division and `%` with a negative divisor, then powers.**
 
 ```python
 a = 17
@@ -67,17 +76,13 @@ print(q, r, q * b + r)
 print(2 ** 3 ** 2, (2 ** 3) ** 2, -3 ** 2)
 ```
 
-| Step | Expression | Value |
-| --- | --- | --- |
-| 1 | `17 / -5` | −3.4 |
-| 2 | `q = 17 // -5` | floor(−3.4) = −4 |
-| 3 | `r = 17 - (-4)(-5)` | 17 − 20 = −3 (sign of the divisor) |
-| 4 | `q * b + r` | 20 − 3 = 17 (the identity holds) |
-| 5 | `2 ** 3 ** 2` | 2 ** 9 = 512 |
-| 6 | `(2 ** 3) ** 2` | 8 ** 2 = 64 |
-| 7 | `-3 ** 2` | −(9) = −9 |
+**Step 1 — Floor-divide.** 17 / −5 = −3.4. The floor of −3.4 is −4 (one step further from zero), so `q = -4`.
 
-Output:
+**Step 2 — Remainder from the identity.** r = 17 − (−4)(−5) = 17 − 20 = −3. It is negative because the divisor is negative.
+
+**Step 3 — Check.** `q * b + r` = 20 − 3 = 17, which is `a`, so the identity holds.
+
+**Step 4 — Powers.** `2 ** 3 ** 2` groups right to left: 2 ** 9 = 512. `(2 ** 3) ** 2` = 8 ** 2 = 64. `-3 ** 2` means −(3 ** 2) = −9. **Answer: the two lines below.**
 
 ```text
 -4 -3 17
@@ -99,7 +104,7 @@ Output:
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Warm-up.* What does this print?
 
 ```python
 print(-9 // 4, -9 % 4)
@@ -115,7 +120,7 @@ print(-9 // 4, -9 % 4)
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Warm-up.* What does this print?
 
 ```python
 print(2 ** -1, 10 // 3.0)
@@ -131,7 +136,7 @@ A negative power gives a float. `//` with a float operand gives a float.
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Exam level.* What does this print?
 
 ```python
 print(1 + 2 * 3 ** 2 // 4)
@@ -143,7 +148,27 @@ print(1 + 2 * 3 ** 2 // 4)
 5
 ```
 
-`3 ** 2` = 9, then left to right: `2 * 9` = 18, `18 // 4` = 4, and 1 + 4 = 5.
+1. `**` first: `3 ** 2` = 9.
+2. `*` and `//` share a level, so go left to right: `2 * 9` = 18, then `18 // 4` = 4.
+3. `+` last: 1 + 4 = 5.
+
+</details>
+
+**Q4.** *Exam level.* What does this print?
+
+```python
+print(-17 // 5, -17 % 5, 17 // -5 * -5)
+```
+
+<details><summary>Show answer</summary>
+
+```text
+-4 3 20
+```
+
+1. −17 / 5 = −3.4, whose floor is −4.
+2. `%` from the identity: −17 − (−4)(5) = −17 + 20 = 3. The divisor is positive, so the result is too.
+3. `//` and `*` share a level, left to right: `17 // -5` = −4 (floor of −3.4), then −4 · −5 = 20.
 
 </details>
 
@@ -188,7 +213,17 @@ print(1 + 2 * 3 ** 2 // 4)
 - After a `for` loop ends, the loop variable keeps its **last** value.
 - **Pseudocode:** some questions are not real Python. `mod(i, 3)` means `i % 3`. `while (true) … end while` is `while True:`, and `end if` just closes the `if`. `//` may start a comment there, not mean floor division. Trace it exactly like Python.
 
+#### Spot it
+
+- **"How many times does … run?" or a sum over a `range`** → write the values out (`1, 4, 7`). The stop is never included. For nested loops whose inner range depends on `i`, add up the inner count for each `i`.
+- **`while True` with a `break`, and options like 4950 vs 5050** → apply the while-loop checklist. The order of add, check and increment decides whether the last value is counted.
+- **A `while x != k` condition, or "Infinite loop" among the options** → check that the counter can land on the exit value exactly. A step that jumps over it never stops.
+- **An `else:` lined up under `for` or `while`** → it is a loop `else`. It runs only if no `break` happened.
+- **`mod(...)`, `end while`, `end if`** → pseudocode. Trace it with a table, as for Python.
+
 #### Worked example
+
+**Example 1. A `while` loop with `continue` and `break`.**
 
 ```python
 i = 0
@@ -203,6 +238,10 @@ while i < 10:
 print(i, total)
 ```
 
+**Step 1 — Note the order inside the loop.** Increment first, then skip multiples of 3, then stop at 8, and only then add.
+
+**Step 2 — Trace pass by pass.**
+
 | Pass | `i` after `+= 1` | Action | `total` |
 | --- | --- | --- | --- |
 | 1 | 1 | add | 1 |
@@ -214,11 +253,9 @@ print(i, total)
 | 7 | 7 | add | 19 |
 | 8 | 8 | `break` before adding | 19 |
 
-Output:
+**Step 3 — Read the final values.** The loop ends by `break` with `i = 8` and `total = 19`. **Answer: `8 19`.**
 
-```text
-8 19
-```
+**Example 2. A nested loop count and a loop `else`.**
 
 ```python
 count = 0
@@ -234,6 +271,8 @@ else:
 print(count)
 ```
 
+**Step 1 — Count the inner passes.** `range(i)` has `i` values.
+
 | `i` | Inner `range(i)` | Inner passes | `count` after |
 | --- | --- | --- | --- |
 | 0 | empty | 0 | 0 |
@@ -241,9 +280,11 @@ print(count)
 | 2 | 0, 1 | 2 | 3 |
 | 3 | 0, 1, 2 | 3 | 6 |
 
-No number in `[3, 5, 7]` is even, so `break` never runs and the `else` block runs.
+This matches n(n − 1)/2 = 4·3/2 = 6.
 
-Output:
+**Step 2 — The search loop.** No number in `[3, 5, 7]` is even, so `break` never runs and the `else` block runs.
+
+**Step 3 — Order of output.** The `else` prints before the final `print(count)`. **Answer: the two lines below.**
 
 ```text
 no even number
@@ -266,7 +307,7 @@ no even number
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Exam level.* What does this print?
 
 ```python
 counter, total = 1, 0
@@ -284,11 +325,13 @@ print(total)
 4950
 ```
 
-The check runs before the add, so 100 is never added: 1 + … + 99 = 99·100/2 = 4950.
+1. Each pass checks `counter == 100` **before** adding.
+2. When `counter` reaches 100, the loop breaks, so 100 is never added.
+3. The total is 1 + … + 99 = 99·100/2 = 4950.
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Warm-up.* What does this print?
 
 ```python
 for i in range(3):
@@ -310,7 +353,7 @@ for i in range(3):
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Warm-up.* What does this print?
 
 ```python
 for x in range(2, 5):
@@ -328,7 +371,7 @@ print(x, len(range(10, 0, -2)))
 
 </details>
 
-**Q4.** This is pseudocode, where `mod` is the remainder. What does it print?
+**Q4.** *Exam level.* This is pseudocode, where `mod` is the remainder. What does it print?
 
 ```text
 i = 20
@@ -404,7 +447,16 @@ A string is an **immutable** sequence of characters. Indexing starts at 0, and n
 - `s[0] = "J"` raises `TypeError`, because strings are immutable. Build a new string instead: `"J" + s[1:]`.
 - `"10" + 5` raises `TypeError`. Convert first with `int("10")` or `str(5)`.
 
+#### Spot it
+
+- **Square brackets with colons after a string** → a slice. Number the characters from 0 under the string, stop before `stop`, and a negative step walks backwards. Slices never raise an error.
+- **`find`, `index` or `count` in the code** → `find` gives −1 when missing, `index` raises `ValueError`, and a second argument is the index to start searching from.
+- **A method called on its own line (`s.upper()`)** → nothing is assigned, so `s` is unchanged.
+- **`split` in the code** → check the argument. `split(",")` keeps empty pieces, while `split()` with no argument drops them.
+
 #### Worked example
+
+**Example 1. Strip, split, find and join.**
 
 ```python
 s = "  Data,Science,AI  "
@@ -416,19 +468,15 @@ out = "-".join(p[0] for p in parts)
 print(first, pos, out, len(parts))
 ```
 
-| Variable | Value | Note |
-| --- | --- | --- |
-| `t` | `'Data,Science,AI'` | outer spaces removed |
-| `parts` | `['Data', 'Science', 'AI']` | three pieces |
-| `first` | `'DATA'` | new string; `parts[0]` is unchanged |
-| `pos` | `13` | `Data,` uses 0–4, `Science,` uses 5–12, so `AI` starts at 13 |
-| `out` | `'D-S-A'` | first letter of each part, joined with `-` |
+**Step 1 — Clean and split.** `t = 'Data,Science,AI'` (outer spaces removed). `parts = ['Data', 'Science', 'AI']`, three pieces.
 
-Output:
+**Step 2 — Upper-case a copy.** `first = 'DATA'`. It is a new string, and `parts[0]` is unchanged.
 
-```text
-DATA 13 D-S-A 3
-```
+**Step 3 — Find the index.** In `t`, `Data,` uses indexes 0–4 and `Science,` uses 5–12, so `AI` starts at 13.
+
+**Step 4 — Join first letters.** `out = 'D-S-A'`, the first letter of each part joined with `-`. **Answer: `DATA 13 D-S-A 3`.**
+
+**Example 2. Immutability and character codes.**
 
 ```python
 word = "cat"
@@ -440,15 +488,17 @@ for ch in word:
 print(shifted, f"{len(word)} letters")
 ```
 
+**Step 1 — The lone method call.** `word.upper()` makes a new string that is thrown away, so `word` is still `'cat'`.
+
+**Step 2 — Shift each character by one code.**
+
 | `ch` | `ord(ch)` | `+ 1` | `chr` | `shifted` |
 | --- | --- | --- | --- | --- |
 | `c` | 99 | 100 | `d` | `'d'` |
 | `a` | 97 | 98 | `b` | `'db'` |
 | `t` | 116 | 117 | `u` | `'dbu'` |
 
-`word.upper()` makes a new string that is thrown away, so `word` is still `'cat'`.
-
-Output:
+**Step 3 — The f-string.** `f"{len(word)} letters"` becomes `'3 letters'`. **Answer: the two lines below.**
 
 ```text
 cat
@@ -470,7 +520,7 @@ dbu 3 letters
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Warm-up.* What does this print?
 
 ```python
 s = "mississippi"
@@ -487,7 +537,7 @@ The first "ss" is at index 2. Searching from index 3, the next one starts at 5. 
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Warm-up.* What does this print?
 
 ```python
 print("a b  c".split(" "))
@@ -503,7 +553,7 @@ With an explicit `" "` separator, the two spaces in a row leave an empty string 
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Warm-up.* What does this print?
 
 ```python
 s = "hello"
@@ -518,6 +568,26 @@ hello heLLo ell
 ```
 
 `replace` returns a new string and `s` is unchanged. `s[1:-1]` drops the first and last characters.
+
+</details>
+
+**Q4.** *Exam level.* What does this print?
+
+```python
+s = "Machine Learning"
+words = s.lower().split()
+print(words[1][::-1][:3], s.count("n"), s.find("e", 7))
+```
+
+<details><summary>Show answer</summary>
+
+```text
+gni 3 9
+```
+
+1. `words = ['machine', 'learning']`. Reversing `'learning'` gives `'gninrael'`, and its first 3 characters are `'gni'`.
+2. `s` itself was never changed. It has one "n" in "Machine" and two in "Learning", so the count is 3.
+3. Index 7 is the space and index 8 is "L", so the first "e" from index 7 onwards is at 9.
 
 </details>
 
@@ -559,7 +629,16 @@ A list is **mutable**: methods change it in place and most of them return `None`
 - **Safe 2-D grid:** `[[0] * 3 for _ in range(3)]` builds three separate rows.
 - **List comprehension:** `[expr for x in seq if cond]`. For example, `[x * x for x in range(5) if x % 2 == 0]` gives `[0, 4, 16]`.
 
+#### Spot it
+
+- **`b = a`, then a change through one of the names** → aliasing. Ask: was the list changed in place (`append`, `+=`, `b[0] = …`) or was a name rebound (`a = a + […]`)? Only in-place changes show through both names.
+- **The result of a list method is assigned or printed** (`x = nums.sort()`) → most list methods return `None`. Only `pop` returns an item.
+- **`append` next to `extend`, or `remove` next to `pop`** → `append` adds 1 item and `extend` adds each item. `remove` takes a value and `pop` takes an index.
+- **`[[…] * n] * m`, or a `[:]` copy of a nested list** → the inner lists are shared, so one change shows in every row or copy.
+
 #### Worked example
+
+**Example 1. A chain of list methods.**
 
 ```python
 a = [3, 1, 2]
@@ -572,6 +651,8 @@ a.remove(2)
 print(a, x, y)
 ```
 
+**Step 1 — Track `a` line by line.**
+
 | Line | `a` after the line | Other |
 | --- | --- | --- |
 | `a = [3, 1, 2]` | `[3, 1, 2]` | |
@@ -582,11 +663,9 @@ print(a, x, y)
 | `y = a.pop(1)` | `[9, 1, 2, [4, 5], 6]` | `y = 3` |
 | `remove(2)` | `[9, 1, [4, 5], 6]` | removes the value 2, not index 2 |
 
-Output:
+**Step 2 — Print.** **Answer: `[9, 1, [4, 5], 6] 7 3`.**
 
-```text
-[9, 1, [4, 5], 6] 7 3
-```
+**Example 2. Shared rows, `sort()` and copies.**
 
 ```python
 import copy
@@ -603,15 +682,11 @@ print(result, nums)
 print(shallow, deep)
 ```
 
-| Variable | Value at the end | Why |
-| --- | --- | --- |
-| `grid` | `[[1, 0], [1, 0], [1, 0]]` | all three rows are the same list object |
-| `result` | `None` | `.sort()` returns `None` |
-| `nums` | `[1, 2, 3]` | sorted in place |
-| `shallow` | `[[1, 2, 99], [3]]` | new outer list, but it shares the inner `[1, 2]` |
-| `deep` | `[[1, 2], [3]]` | fully independent |
+**Step 1 — The grid.** `[[0] * 2] * 3` holds the same row three times, so setting `grid[0][0]` changes every row: `[[1, 0], [1, 0], [1, 0]]`.
 
-Output:
+**Step 2 — `sort()`.** It sorts `nums` in place to `[1, 2, 3]` and returns `None`, so `result` is `None`.
+
+**Step 3 — Copies.** `shallow` is a new outer list, but it shares the inner `[1, 2]`, so it shows the 99: `[[1, 2, 99], [3]]`. `deep` is fully independent: `[[1, 2], [3]]`. **Answer: the three lines below.**
 
 ```text
 [[1, 0], [1, 0], [1, 0]]
@@ -634,7 +709,7 @@ None [1, 2, 3]
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Exam level.* What does this print?
 
 ```python
 a = [1, 2]
@@ -649,11 +724,13 @@ print(a, b)
 [1, 2, 3] [1, 2]
 ```
 
-`a + [3]` builds a new list and rebinds `a`. `b` still points at the original list. (With `a += [3]`, both would show `[1, 2, 3]`.)
+1. `b = a` makes `b` a second name for the list `[1, 2]`.
+2. `a + [3]` builds a **new** list, and `a = …` rebinds only the name `a`.
+3. `b` still points at the original `[1, 2]`. (With `a += [3]`, both would show `[1, 2, 3]`.)
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Warm-up.* What does this print?
 
 ```python
 nums = [5, 2, 8]
@@ -671,7 +748,7 @@ None
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Warm-up.* What does this print?
 
 ```python
 a = [1, 2, 3, 2, 1]
@@ -687,6 +764,31 @@ print(a, x)
 ```
 
 `remove(2)` deletes only the first 2, leaving `[1, 3, 2, 1]`. Then `pop()` removes and returns the last 1.
+
+</details>
+
+**Q4.** *Exam level.* What does this print?
+
+```python
+a = [1, 2]
+b = a
+a += [3]
+c = a[:]
+c.append(4)
+grid = [[0] * 2] * 2
+grid[1][0] = a[-1]
+print(b, c, grid)
+```
+
+<details><summary>Show answer</summary>
+
+```text
+[1, 2, 3] [1, 2, 3, 4] [[3, 0], [3, 0]]
+```
+
+1. `a += [3]` extends the shared list in place, so `b` also shows `[1, 2, 3]`.
+2. `c = a[:]` is a copy, so appending 4 changes only `c`.
+3. Both rows of `grid` are the same list, so setting `grid[1][0] = 3` shows in both rows.
 
 </details>
 
@@ -732,7 +834,16 @@ A **dict** maps unique keys to values. `d[k]` raises `KeyError` for a missing ke
 - **Unpacking:** `a, b = b, a` evaluates the whole right side first, then assigns. `first, *rest = [1, 2, 3]` gives `first = 1` and `rest = [2, 3]`.
 - Keys and set items must be immutable (hashable): ints, strings and tuples work, but lists do not (`TypeError`).
 
+#### Spot it
+
+- **A loop with `d.get(k, 0) + 1`** → a frequency count. Keep a running table of the dict. Keys stay in first-seen order.
+- **`sorted(d.items(), key=lambda kv: kv[1], …)`** → sort the pairs by value. Ties keep their insertion order. Plain `sorted(d)` sorts only the keys.
+- **`a, b = b, a + b`** → compute the whole right side with the old values, then assign. Compare it with two separate lines, which use the new `a`.
+- **`&`, `|`, `-` or `^` between sets, or `x in d`** → set operations. `in` on a dict searches the keys only, and `{}` is an empty dict, not a set.
+
 #### Worked example
+
+**Example 1. Count words, then rank them.**
 
 ```python
 words = "to be or not to be".split()
@@ -744,6 +855,8 @@ top = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)
 print(top[0], top[:2])
 ```
 
+**Step 1 — Build the counts.**
+
 | `w` | `counts.get(w, 0)` | `counts` after |
 | --- | --- | --- |
 | `to` | 0 | `{'to': 1}` |
@@ -753,14 +866,16 @@ print(top[0], top[:2])
 | `to` | 1 | `{'to': 2, 'be': 1, 'or': 1, 'not': 1}` |
 | `be` | 1 | `{'to': 2, 'be': 2, 'or': 1, 'not': 1}` |
 
-Sorting by count, largest first, gives `[('to', 2), ('be', 2), ('or', 1), ('not', 1)]`. The tie between `to` and `be` keeps the insertion order.
+**Step 2 — Sort by count, largest first.** This gives `[('to', 2), ('be', 2), ('or', 1), ('not', 1)]`. The tie between `to` and `be` keeps the insertion order.
 
-Output:
+**Step 3 — Index and slice.** `top[0]` is `('to', 2)` and `top[:2]` is the first two pairs. **Answer: the two lines below.**
 
 ```text
 {'to': 2, 'be': 2, 'or': 1, 'not': 1}
 ('to', 2) [('to', 2), ('be', 2)]
 ```
+
+**Example 2. Unpacking and sets.**
 
 ```python
 a, b = 1, 2
@@ -773,15 +888,11 @@ for x in [3, 1, 3, 2, 1]:
 print(len(seen), {1, 2} | {2, 5}, {1, 2} ^ {2, 5})
 ```
 
-| Step | Values |
-| --- | --- |
-| `a, b = 1, 2` | a = 1, b = 2 |
-| right side `b, a + b` | (2, 3), computed before any assignment |
-| `a, b = (2, 3)` | a = 2, b = 3 |
-| `first, *rest` | first = 10, rest = `[20, 30]` (a list) |
-| `seen` | `{1, 2, 3}`: the duplicates are ignored |
+**Step 1 — Swap-style assignment.** Starting from a = 1, b = 2, the right side `b, a + b` is (2, 3), computed before any assignment. So a = 2 and b = 3.
 
-Output:
+**Step 2 — Star unpacking.** `first = 10`, and `rest = [20, 30]` (a list, even though the source is a tuple).
+
+**Step 3 — Sets.** `seen` ends as `{1, 2, 3}` because duplicates are ignored, so `len(seen)` is 3. The union is `{1, 2, 5}`, and the symmetric difference drops the shared 2: `{1, 5}`. **Answer: the two lines below.**
 
 ```text
 2 3 10 [20, 30]
@@ -803,7 +914,7 @@ Output:
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Warm-up.* What does this print?
 
 ```python
 d = {}
@@ -822,7 +933,7 @@ The keys appear in first-seen order: b, then a, then n. "a" appears 3 times and 
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Warm-up.* What does this print?
 
 ```python
 d = {"b": 2, "a": 3, "c": 1}
@@ -839,7 +950,7 @@ print(sorted(d), sorted(d, key=d.get))
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Exam level.* What does this print?
 
 ```python
 t = (1, 2, 3)
@@ -853,7 +964,34 @@ print(len(t2), {1, 2, 3} - {3, 4}, 2 in {"a": 2})
 4 {1, 2} False
 ```
 
-Adding tuples builds a new 4-item tuple. Set difference keeps only the items in the left set. `in` on a dict checks the keys, and 2 is a value, not a key.
+1. Adding tuples builds a new 4-item tuple, so the length is 4.
+2. Set difference keeps only the items in the left set: `{1, 2}`.
+3. `in` on a dict checks the keys, and 2 is a value, not a key, so the result is `False`.
+
+</details>
+
+**Q4.** *Exam level.* What does this print?
+
+```python
+a, b = 0, 1
+for _ in range(5):
+    a, b = b, a + b
+x, y = 0, 1
+for _ in range(5):
+    x = y
+    y = x + y
+print(a, y)
+```
+
+<details><summary>Show answer</summary>
+
+```text
+5 32
+```
+
+1. The tuple assignment uses the old values each pass: (a, b) goes (1, 1), (1, 2), (2, 3), (3, 5), (5, 8). So `a` is 5, a Fibonacci number.
+2. In the second loop, `x = y` runs first, so `y = x + y` is really `y + y`. `y` doubles each pass: 2, 4, 8, 16, 32.
+3. The output is `5 32`.
 
 </details>
 
@@ -885,7 +1023,16 @@ Python looks up a name in this order: **L**ocal, **E**nclosing function, **G**lo
 - **Trace recursion** by expanding the calls: f(7) = 7 · f(5) = 7 · 5 · f(3) = 7 · 5 · 3 · f(1) = 105.
 - **Prime check:** test divisors only up to √n, because any factor larger than √n pairs with one smaller than √n. The loop condition is `i * i <= n`.
 
+#### Spot it
+
+- **A global name that is assigned inside a function** → it is local there unless the function says `global`. `x += 1` without `global x` raises `UnboundLocalError`.
+- **A default argument that is a list or dict (`lst=[]`)** → it is created once and shared, so each call adds to the previous calls' items.
+- **A function that calls itself** → first find the base case, then expand the calls in a table and multiply or add back up. If some input never reaches the base case, the answer is `RecursionError`.
+- **"Which divisors must you test?" or a `while i * i <= n` loop** → it is a prime check, and testing up to √n is enough.
+
 #### Worked example
+
+**Example 1. Scope and a mutable default.**
 
 ```python
 x = 10
@@ -907,23 +1054,19 @@ add(1)
 print(add(2), add(3, []))
 ```
 
-| Call | Result | Global `x` | Shared default `bucket` |
-| --- | --- | --- | --- |
-| `show()` | 10 (reads the global) | 10 | `[]` |
-| `local_only()` | 99 (a local `x`) | 10 | `[]` |
-| `change()` | `None` | 20 | `[]` |
-| `show()` | 20 | 20 | `[]` |
-| `add(1)` | `[1]` | 20 | `[1]` |
-| `add(2)` | `[1, 2]` | 20 | `[1, 2]` |
-| `add(3, [])` | `[3]` (a fresh list was passed in) | 20 | `[1, 2]` |
+**Step 1 — First line.** `show()` reads the global, 10. `local_only()` makes its own local `x`, so it returns 99 and the global stays 10.
 
-Output:
+**Step 2 — After `change()`.** `global x` lets `change` set the module-level `x` to 20, so `show()` and `x` both give 20.
+
+**Step 3 — The shared default.** `add(1)` puts 1 into the one default list. `add(2)` adds to the same list and returns `[1, 2]`. `add(3, [])` gets a fresh list, so it returns `[3]` and the default stays `[1, 2]`. **Answer: the three lines below.**
 
 ```text
 10 99 10
 20 20
 [1, 2] [3]
 ```
+
+**Example 2. Expanding a recursion, and a prime check.**
 
 ```python
 def f(n):
@@ -944,6 +1087,8 @@ def is_prime(n):
 print(f(7), [n for n in range(10, 20) if is_prime(n)])
 ```
 
+**Step 1 — Expand the calls down to the base case.**
+
 | Call | Waits for | Returns |
 | --- | --- | --- |
 | `f(7)` | 7 · f(5) | 7 · 15 = 105 |
@@ -951,13 +1096,9 @@ print(f(7), [n for n in range(10, 20) if is_prime(n)])
 | `f(3)` | 3 · f(1) | 3 · 1 = 3 |
 | `f(1)` | base case | 1 |
 
-For `is_prime(15)`, `i` takes 2 and then 3. Since 3 · 3 = 9 ≤ 15 and 15 % 3 == 0, it returns `False`. For `is_prime(17)`, `i` goes 2, 3, 4 and stops at 5 (25 > 17) without finding a divisor, so it returns `True`.
+**Step 2 — Test the primes.** For `is_prime(15)`, `i` takes 2 and then 3. Since 3 · 3 = 9 ≤ 15 and 15 % 3 == 0, it returns `False`. For `is_prime(17)`, `i` goes 2, 3, 4 and stops at 5 (25 > 17) without finding a divisor, so it returns `True`.
 
-Output:
-
-```text
-105 [11, 13, 17, 19]
-```
+**Step 3 — Collect.** Between 10 and 19 the primes are 11, 13, 17 and 19. **Answer: `105 [11, 13, 17, 19]`.**
 
 #### Exam traps and shortcuts
 
@@ -973,7 +1114,7 @@ Output:
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Exam level.* What does this print?
 
 ```python
 count = 0
@@ -993,11 +1134,13 @@ error
 0
 ```
 
-`count += 1` assigns to `count`, so it is local inside `bump`, and it is read before it has a value. The global `count` stays 0.
+1. `count += 1` assigns to `count`, so `count` is local inside `bump`.
+2. The local `count` is read before it has a value, which raises `UnboundLocalError`, and the `except` prints "error".
+3. The global `count` was never touched, so it is still 0.
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Exam level.* What does this print?
 
 ```python
 def g(n):
@@ -1013,11 +1156,13 @@ print(g(4096))
 19
 ```
 
-The function sums the digits: 6 + 9 + 0 + 4 = 19. Each call strips the last digit until `n` is 0.
+1. `n % 10` takes the last digit, and `n // 10` drops it.
+2. The calls go g(4096) → g(409) → g(40) → g(4) → g(0) = 0.
+3. Adding back up: 6 + 9 + 0 + 4 + 0 = 19. The function sums the digits.
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Warm-up.* What does this print?
 
 ```python
 def countdown(n):
@@ -1101,7 +1246,16 @@ These values count as **false**: `False`, `None`, `0`, `0.0`, `""`, `[]`, `()`, 
 - **Flow:** `try` → (on error) the first matching `except` → `finally`. With no error: `try` → `else` → `finally`. The rest of the `try` block after the failing line is skipped.
 - An `except` clause that does not match lets the error go up to the caller. Order matters: a broad `except Exception` listed first catches everything.
 
+#### Spot it
+
+- **`and` or `or` between values that are not `True`/`False`** → the result is one of the operands. `or` returns the first truthy one and `and` the first falsy one, and the rest is never evaluated.
+- **`is` next to `==` on lists or other objects** → `==` compares contents. `is` is `True` only for the very same object, such as an alias or `None`.
+- **`try` with several `except` clauses, `else` or `finally`** → name the exact exception the failing line raises. Skip the rest of `try`, run the first matching `except`, and `finally` always runs last.
+- **Options like "Nothing prints" or "SyntaxError"** → before tracing, scan every line for a missing colon, an unclosed bracket or `=` used as `==`. A syntax error means no output at all.
+
 #### Worked example
+
+**Example 1. Identity and short-circuiting.**
 
 ```python
 a = [1, 2]
@@ -1118,16 +1272,13 @@ name = "" or "guest"
 print(name)
 ```
 
-| Line | What runs | Result |
-| --- | --- | --- |
-| `a == b` | compare values | `True` |
-| `a is b` | two different list objects | `False` |
-| `a is c` | the same object | `True` |
-| `loud(0) and loud(1)` | `loud(0)` is falsy, so it stops | `r = 0`; prints `eval 0` once |
-| `loud(0) or loud(2) or loud(3)` | 0 is falsy, so try 2; 2 is truthy, so it stops | `s = 2`; `loud(3)` never runs |
-| `"" or "guest"` | `""` is falsy | `'guest'` |
+**Step 1 — `==` vs `is`.** `a == b` is `True` (same values). `a is b` is `False` (two separate lists). `a is c` is `True` (one list, two names).
 
-Output:
+**Step 2 — `and` stops early.** `loud(0)` prints `eval 0` and returns 0, which is falsy, so `loud(1)` never runs and `r = 0`.
+
+**Step 3 — `or` stops at the first truthy value.** `loud(0)` prints `eval 0` again. `loud(2)` prints `eval 2` and returns 2, which is truthy, so `loud(3)` never runs and `s = 2`.
+
+**Step 4 — Default with `or`.** `""` is falsy, so `name` is `'guest'`. **Answer: the six lines below.**
 
 ```text
 True False True
@@ -1137,6 +1288,8 @@ eval 2
 0 2
 guest
 ```
+
+**Example 2. `try`, `except`, `else` and `finally` inside a function.**
 
 ```python
 def safe_div(a, b):
@@ -1156,14 +1309,14 @@ print(safe_div(7, 2))
 print(safe_div(1, 0))
 ```
 
+**Step 1 — Trace each call's path.**
+
 | Call | Path | Printed inside | Returned |
 | --- | --- | --- | --- |
 | `safe_div(7, 2)` | try → else → finally | computed, no error, finally | 3 |
 | `safe_div(1, 0)` | try (fails at `//`) → except → finally | div by zero, finally | `None` |
 
-`finally` runs **before** the function hands back its return value, so it prints before the outer `print` does.
-
-Output:
+**Step 2 — When does the outer `print` run?** `finally` runs **before** the function hands back its return value, so "finally" appears before the returned value is printed. **Answer: the seven lines below.**
 
 ```text
 computed
@@ -1191,7 +1344,7 @@ None
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Exam level.* What does this print?
 
 ```python
 print(0 or [] or "end", 3 and 0 and 5)
@@ -1203,11 +1356,12 @@ print(0 or [] or "end", 3 and 0 and 5)
 end 0
 ```
 
-`or` skips the falsy `0` and `[]` and returns `"end"`. `and` stops at the first falsy value, 0.
+1. `or` skips the falsy `0` and `[]` and returns the first truthy operand, `"end"`.
+2. `and` passes the truthy 3 and stops at the first falsy value, 0. The 5 is never looked at.
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Exam level.* What does this print?
 
 ```python
 try:
@@ -1229,11 +1383,13 @@ key
 done
 ```
 
-A missing dict key raises `KeyError`, so `"after"` is skipped and the `KeyError` clause runs. `finally` always runs.
+1. `d["b"]` is a missing dict key, which raises `KeyError`, not `IndexError`.
+2. The rest of the `try` block is skipped, so `"after"` never prints.
+3. The `KeyError` clause prints "key", and `finally` always prints "done".
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Warm-up.* What does this print?
 
 ```python
 x = None
@@ -1250,7 +1406,7 @@ True False True True
 
 </details>
 
-**Q4.** What happens when you run this file?
+**Q4.** *Exam level.* What happens when you run this file?
 
 ```python
 print("start")
@@ -1306,8 +1462,18 @@ Integers are stored in binary. `bin(n)` shows the bits with a `0b` prefix, and `
 - `n & (n - 1) == 0` (with n > 0) is true exactly when n is a power of two.
 - `n & 1` is 1 for odd n and 0 for even n.
 - `x & -x` keeps only the lowest set bit.
+- Arithmetic binds tighter than shifts, and shifts bind tighter than `&`: `13 & 13 - 1` is `13 & 12`, and `1 << 2 + 1` is `1 << 3`.
+
+#### Spot it
+
+- **`&`, `|` or `^` between two integers** → write both numbers in binary, line up the columns and combine bit by bit. `^` is XOR, not power.
+- **`~n` in the code** → use ~n = −n − 1 directly. There is no need to think about bit patterns.
+- **`<<` or `>>`** → multiply or floor-divide by 2 for each place. Do any `+` or `-` next to the shift first.
+- **`n & (n - 1)` in a loop or tested against 0** → it clears the lowest 1 bit. In a loop it counts the 1 bits, and `== 0` tests for a power of two.
 
 #### Worked example
+
+**Example 1. The basic operators on 5 and 3.**
 
 ```python
 a, b = 5, 3
@@ -1316,24 +1482,26 @@ print(a & b, a | b, a ^ b, ~a)
 print(1 << 4, 40 >> 3, int("101", 2))
 ```
 
+**Step 1 — Write the bits.** `a` = 101 and `b` = 011. `bin` drops leading zeros, so it shows `0b101` and `0b11`.
+
+**Step 2 — Combine column by column.**
+
 | Operation | Bits | Decimal |
 | --- | --- | --- |
-| `a` | 101 | 5 |
-| `b` | 011 | 3 |
 | `a & b` | 001 | 1 |
 | `a \| b` | 111 | 7 |
 | `a ^ b` | 110 | 6 |
 | `~a` | −5 − 1 | −6 |
-| `1 << 4` | 10000 | 16 |
-| `40 >> 3` | 101000 → 101 | 5 |
 
-Output:
+**Step 3 — Shifts and parsing.** `1 << 4` = 10000 = 16. `40 >> 3` = 101000 → 101 = 5 (that is, 40 // 8). `int("101", 2)` = 5. **Answer: the three lines below.**
 
 ```text
 0b101 0b11
 1 7 6 -6
 16 5 5
 ```
+
+**Example 2. Counting 1 bits and testing powers of two.**
 
 ```python
 def count_ones(n):
@@ -1349,19 +1517,15 @@ def is_power_of_two(n):
 print(count_ones(13), is_power_of_two(16), is_power_of_two(12))
 ```
 
+**Step 1 — Trace `count_ones(13)`.** Each pass clears the lowest 1 bit.
+
 | Pass | `n` (bits) | `n - 1` | `n & (n - 1)` | `count` |
 | --- | --- | --- | --- | --- |
 | 1 | 1101 (13) | 1100 | 1100 (12) | 1 |
 | 2 | 1100 (12) | 1011 | 1000 (8) | 2 |
 | 3 | 1000 (8) | 0111 | 0000 (0) | 3 |
 
-16 & 15 = 10000 & 01111 = 0, so 16 is a power of two. 12 & 11 = 8 ≠ 0, so 12 is not.
-
-Output:
-
-```text
-3 True False
-```
+**Step 2 — Power-of-two tests.** 16 & 15 = 10000 & 01111 = 0, so 16 is a power of two. 12 & 11 = 8 ≠ 0, so 12 is not. **Answer: `3 True False`.**
 
 #### Exam traps and shortcuts
 
@@ -1377,7 +1541,7 @@ Output:
 
 #### Quick self-check
 
-**Q1.** What does this print?
+**Q1.** *Warm-up.* What does this print?
 
 ```python
 print(6 & 5, 6 | 5, 6 ^ 5)
@@ -1393,7 +1557,7 @@ print(6 & 5, 6 | 5, 6 ^ 5)
 
 </details>
 
-**Q2.** What does this print?
+**Q2.** *Warm-up.* What does this print?
 
 ```python
 print(~0, ~-3, 3 << 2)
@@ -1409,7 +1573,7 @@ print(~0, ~-3, 3 << 2)
 
 </details>
 
-**Q3.** What does this print?
+**Q3.** *Exam level.* What does this print?
 
 ```python
 x = 0b1011
@@ -1422,7 +1586,26 @@ print(x, x >> 1, bin(x ^ 0b1111))
 11 5 0b100
 ```
 
-1011 is 8 + 2 + 1 = 11. Shifting right gives 101 (5). XOR with 1111 flips all four bits: 0100, which `bin` shows as `0b100`.
+1. 1011 is 8 + 2 + 1 = 11.
+2. Shifting right drops the last bit: 101, which is 5.
+3. XOR with 1111 flips all four bits: 0100. `bin` drops the leading zero and shows `0b100`.
+
+</details>
+
+**Q4.** *Exam level.* What does this print?
+
+```python
+print(13 & 13 - 1, 1 << 2 + 1)
+```
+
+<details><summary>Show answer</summary>
+
+```text
+12 8
+```
+
+1. `-` binds tighter than `&`, so the first value is `13 & 12`: 1101 & 1100 = 1100, which is 12.
+2. `+` binds tighter than `<<`, so the second value is `1 << 3` = 8.
 
 </details>
 

@@ -67,9 +67,16 @@ $$
 
 *In words: close to 0, each function is almost a short polynomial. Swap the function for that polynomial, cancel what you can, and the smallest power of $x$ that survives gives the limit.*
 
+#### Spot it
+
+- **$x \to \infty$ and a fraction of polynomials** → compare the highest powers. Same degree: divide the leading coefficients. No plugging in, no L'Hôpital needed.
+- **$x \to$ a number, plugging in gives $\tfrac{0}{0}$, and the top is a polynomial** → factor the top, cancel the bad factor, then plug in.
+- **$x \to 0$ with $\sin$, $\cos$, $e^x$ or $\ln(1 + x)$ in a $\tfrac{0}{0}$ fraction** → special limit $\frac{\sin u}{u} \to 1$ or Taylor terms. L'Hôpital is a good cross-check.
+- **A power that grows with $n$, like $\left(1 + \frac{a}{n}\right)^n$** → it is $e^a$. Never answer $1$.
+
 #### Worked example
 
-**Example 1.** $\displaystyle \lim_{x \to \infty} \frac{3x^2 + 5x}{6x^2 - 1}$
+**Example 1. Find $\displaystyle \lim_{x \to \infty} \frac{3x^2 + 5x}{6x^2 - 1}$.**
 
 **Step 1 — Divide top and bottom by the highest power, $x^2$.**
 
@@ -79,9 +86,9 @@ $$
 
 **Step 2 — Let $x$ grow.** $\frac{5}{x} \to 0$ and $\frac{1}{x^2} \to 0$, because a fixed number divided by a huge number is tiny.
 
-**Step 3 — Read off the answer.** $\frac{3}{6} = \mathbf{\tfrac{1}{2}}$.
+**Step 3 — Read off the answer.** Only $\frac{3}{6}$ is left. **Answer: $\tfrac{1}{2}$.**
 
-**Example 2.** $\displaystyle \lim_{x \to 2} \frac{x^2 - 4}{x - 2}$
+**Example 2. Find $\displaystyle \lim_{x \to 2} \frac{x^2 - 4}{x - 2}$.**
 
 **Step 1 — Try plugging in.** $\frac{4 - 4}{2 - 2} = \frac{0}{0}$. That is not an answer, so simplify.
 
@@ -89,11 +96,11 @@ $$
 
 **Step 3 — Cancel $(x - 2)$.** The expression becomes $x + 2$. *Why allowed: near $x = 2$ (but not at it), $x - 2 \neq 0$, so cancelling is fine.*
 
-**Step 4 — Plug in now.** $2 + 2 = \mathbf{4}$.
+**Step 4 — Plug in now.** $2 + 2 = 4$.
 
-**Check with L'Hôpital.** Derivative of the top is $2x$, of the bottom is $1$, so the limit is $\frac{2 \cdot 2}{1} = 4$.
+**Step 5 — Check with L'Hôpital.** Derivative of the top is $2x$, of the bottom is $1$, so the limit is $\frac{2 \cdot 2}{1} = 4$. Same result. **Answer: $4$.**
 
-**Example 3.** $\displaystyle \lim_{x \to 0} \frac{e^x - 1 - x}{x^2}$
+**Example 3. Find $\displaystyle \lim_{x \to 0} \frac{e^x - 1 - x}{x^2}$.**
 
 **Step 1 — Try plugging in.** $\frac{1 - 1 - 0}{0} = \frac{0}{0}$, so expand.
 
@@ -101,9 +108,9 @@ $$
 
 **Step 3 — Divide by $x^2$.** $\frac{1}{2} + \frac{x}{6} + \cdots$
 
-**Step 4 — Let $x \to 0$.** Every term with an $x$ in it vanishes, leaving $\mathbf{\tfrac{1}{2}}$.
+**Step 4 — Let $x \to 0$.** Every term with an $x$ in it vanishes, leaving $\frac{1}{2}$.
 
-**Check with L'Hôpital (twice).** $\frac{e^x - 1}{2x}$ is still $\tfrac{0}{0}$, then $\frac{e^x}{2} \to \frac{1}{2}$.
+**Step 5 — Check with L'Hôpital (twice).** $\frac{e^x - 1}{2x}$ is still $\tfrac{0}{0}$, then $\frac{e^x}{2} \to \frac{1}{2}$. **Answer: $\tfrac{1}{2}$.**
 
 #### Exam traps and shortcuts
 
@@ -121,7 +128,7 @@ $$
 
 #### Quick self-check
 
-1. $\displaystyle \lim_{x \to 0} \frac{\sin(3x)}{x}$?
+1. *Warm-up.* $\displaystyle \lim_{x \to 0} \frac{\sin(3x)}{x}$?
 
 <details><summary>Show answer</summary>
 
@@ -131,7 +138,7 @@ $$
 
 </details>
 
-2. $\displaystyle \lim_{n \to \infty} \left(1 + \frac{2}{n}\right)^n$?
+2. *Warm-up.* $\displaystyle \lim_{n \to \infty} \left(1 + \frac{2}{n}\right)^n$?
 
 <details><summary>Show answer</summary>
 
@@ -139,7 +146,7 @@ Use $\left(1 + \frac{a}{n}\right)^n \to e^a$ with $a = 2$. The limit is $\mathbf
 
 </details>
 
-3. $\displaystyle \lim_{x \to 3} \frac{x^2 - x - 6}{x - 3}$?
+3. *Warm-up.* $\displaystyle \lim_{x \to 3} \frac{x^2 - x - 6}{x - 3}$?
 
 <details><summary>Show answer</summary>
 
@@ -151,13 +158,25 @@ Use $\left(1 + \frac{a}{n}\right)^n \to e^a$ with $a = 2$. The limit is $\mathbf
 
 </details>
 
-4. $\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2}$?
+4. *Exam level.* $\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x^2}$?
 
 <details><summary>Show answer</summary>
 
 **Step 1 — Expand.** $1 - \cos x = 1 - \left(1 - \frac{x^2}{2} + \cdots\right) = \frac{x^2}{2} - \cdots$
 
 **Step 2 — Divide by $x^2$ and let $x \to 0$.** $\frac{1}{2} - \cdots \to \mathbf{\tfrac{1}{2}}$.
+
+</details>
+
+5. *Exam level.* $\displaystyle \lim_{x \to 0} \frac{\ln(1 + x) - x}{x^2}$? Options: $0$, $\tfrac{1}{2}$, $-\tfrac{1}{2}$, $-1$.
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Plug in.** $\frac{\ln 1 - 0}{0} = \frac{0}{0}$, so expand.
+
+**Step 2 — Taylor terms up to $x^2$.** $\ln(1 + x) - x = \left(x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots\right) - x = -\frac{x^2}{2} + \frac{x^3}{3} - \cdots$
+
+**Step 3 — Divide by $x^2$ and let $x \to 0$.** $-\frac{1}{2} + \frac{x}{3} - \cdots \to \mathbf{-\tfrac{1}{2}}$. *Trap: stopping at $\ln(1 + x) \approx x$ gives $\tfrac{0}{x^2}$ and the wrong answer $0$; dropping the minus sign gives $\tfrac{1}{2}$.*
 
 </details>
 
@@ -214,6 +233,14 @@ $$
 
 *In words: differentiate the first and keep the second, plus keep the first and differentiate the second.*
 
+The quotient rule:
+
+$$
+\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}
+$$
+
+*In words: (bottom times derivative of top, minus top times derivative of bottom), all over the bottom squared.*
+
 **Straight lines.** The slope is the derivative of a line, and it is the same everywhere along it.
 
 | Given | Slope $m$ |
@@ -225,11 +252,20 @@ $$
 | Perpendicular lines | $m_1 m_2 = -1$, so $m_2 = -\frac{1}{m_1}$ |
 | Horizontal / vertical line | $0$ / undefined |
 
+*In words: get $y$ alone; the number multiplying $x$ is the slope.*
+
 *Example:* $5x - 5y = 7$ gives $5y = 5x - 7$, so $y = x - \frac{7}{5}$ and the slope is $\mathbf{1}$.
+
+#### Spot it
+
+- **A function inside another function** ($(3x^2 + 1)^5$, $\sin(x^2)$, $e^{3x}$, $\ln(x^2 + 1)$) → chain rule. Always multiply by the derivative of the inside.
+- **Two different functions of $x$ multiplied** ($x^2 e^x$, $x\sin x$, $x^2\ln x$) → product rule $u'v + uv'$.
+- **A fraction with $x$ on top and bottom** ($\frac{x}{x + 1}$) → quotient rule, or rewrite with a negative power and use the chain rule.
+- **"Slope of the line" with $ax + by = c$, two points, or "parallel/perpendicular"** → no calculus. Solve for $y$, use rise over run, or the negative reciprocal.
 
 #### Worked example
 
-**Example 1 (chain rule).** $f(x) = (3x^2 + 1)^5$. Find $f'(1)$.
+**Example 1. Chain rule: $f(x) = (3x^2 + 1)^5$. Find $f'(1)$.**
 
 **Step 1 — Split into outside and inside.** Outside: $u^5$, with inside $u = 3x^2 + 1$.
 
@@ -241,15 +277,15 @@ $$
 f'(x) = 5(3x^2 + 1)^4 \cdot 6x = 30x(3x^2 + 1)^4
 $$
 
-**Step 4 — Plug in $x = 1$.** Inside: $3 \cdot 1 + 1 = 4$, and $4^4 = 256$. So $f'(1) = 30 \cdot 1 \cdot 256 = \mathbf{7680}$.
+**Step 4 — Plug in $x = 1$.** Inside: $3 \cdot 1 + 1 = 4$, and $4^4 = 256$. So $f'(1) = 30 \cdot 1 \cdot 256 = 7680$. **Answer: $7680$.**
 
-**Example 2 (product rule).** $g(x) = x^2 e^x$. Find $g'(1)$.
+**Example 2. Product rule: $g(x) = x^2 e^x$. Find $g'(1)$.**
 
 **Step 1 — Name the two factors.** $u = x^2$, $u' = 2x$. $v = e^x$, $v' = e^x$.
 
 **Step 2 — Apply $u'v + uv'$.** $g'(x) = 2x e^x + x^2 e^x = e^x(x^2 + 2x)$.
 
-**Step 3 — Plug in $x = 1$.** $e^1(1 + 2) = \mathbf{3e} \approx 8.155$.
+**Step 3 — Plug in $x = 1$.** $e^1(1 + 2) = 3e$. **Answer: $3e \approx 8.155$.**
 
 #### Exam traps and shortcuts
 
@@ -267,7 +303,7 @@ $$
 
 #### Quick self-check
 
-1. $\frac{d}{dx}\ln(x^2 + 1)$ at $x = 1$?
+1. *Exam level.* $\frac{d}{dx}\ln(x^2 + 1)$ at $x = 1$?
 
 <details><summary>Show answer</summary>
 
@@ -277,7 +313,7 @@ $$
 
 </details>
 
-2. $\frac{d}{dx}(x \sin x)$ at $x = \pi$?
+2. *Exam level.* $\frac{d}{dx}(x \sin x)$ at $x = \pi$?
 
 <details><summary>Show answer</summary>
 
@@ -287,7 +323,7 @@ $$
 
 </details>
 
-3. What is the slope of $2x + 4y = 9$?
+3. *Warm-up.* What is the slope of $2x + 4y = 9$?
 
 <details><summary>Show answer</summary>
 
@@ -297,11 +333,23 @@ $$
 
 </details>
 
-3. $\frac{d}{dx}e^{3x}$?
+4. *Warm-up.* $\frac{d}{dx}e^{3x}$?
 
 <details><summary>Show answer</summary>
 
 Outside $e^u$ gives $e^u$. Inside $u = 3x$ gives $3$. So the answer is $\mathbf{3e^{3x}}$.
+
+</details>
+
+5. *Exam level.* $h(x) = \frac{x}{x + 1}$. What is $h'(1)$? Options: $\tfrac{1}{4}$, $\tfrac{1}{2}$, $1$, $-\tfrac{1}{4}$.
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Name the parts.** Top $u = x$, $u' = 1$. Bottom $v = x + 1$, $v' = 1$.
+
+**Step 2 — Quotient rule.** $h'(x) = \frac{1 \cdot (x + 1) - x \cdot 1}{(x + 1)^2} = \frac{1}{(x + 1)^2}$.
+
+**Step 3 — Plug in $x = 1$.** $\frac{1}{2^2} = \mathbf{\tfrac{1}{4}}$. *Trap: the order $uv' - u'v$ gives $-\tfrac{1}{4}$; forgetting to square the bottom gives $\tfrac{1}{2}$.*
 
 </details>
 
@@ -336,9 +384,18 @@ In a word problem, first use the constraint to write the quantity as a function 
 | $f'' = 0$ | Test fails. Check the sign of $f'$ on each side. |
 | Closed interval $[a, b]$ | Also check $f(a)$ and $f(b)$. The global max or min may be at an endpoint. |
 
+*In words: flat slope finds the candidates; the bend ($f''$) or the endpoints decide which one wins.*
+
+#### Spot it
+
+- **"Largest", "smallest", "maximise" or "minimise" with a formula given** → solve $f'(x) = 0$, then classify each point with $f''$.
+- **A word problem with a fixed total** (fence length, fixed sum) → use the constraint to write the quantity in one variable before differentiating.
+- **"On the interval $[a, b]$"** → also evaluate $f$ at both endpoints. The answer is the biggest (or smallest) of all the values.
+- **A plain quadratic $ax^2 + bx + c$** → skip calculus. The vertex is at $x = -\frac{b}{2a}$.
+
 #### Worked example
 
-**Example 1 (fence word problem).** You have 40 m of fence for a rectangle. What is the largest area?
+**Example 1. Fence word problem: you have 40 m of fence for a rectangle. What is the largest area?**
 
 **Step 1 — Use the constraint to remove one variable.** Sides $x$ and $y$. Perimeter $2x + 2y = 40$, so $y = 20 - x$.
 
@@ -348,9 +405,9 @@ In a word problem, first use the constraint to write the quantity as a function 
 
 **Step 4 — Check it is a max.** $A''(x) = -2 < 0$ (bends down), so yes.
 
-**Step 5 — Answer.** $y = 20 - 10 = 10$. A $10 \times 10$ square, with $A = \mathbf{100\ m^2}$.
+**Step 5 — Finish.** $y = 20 - 10 = 10$, so the best shape is a $10 \times 10$ square. **Answer: $100\ \text{m}^2$.**
 
-**Example 2 (classify critical points).** $f(x) = x^3 - 3x^2 + 1$.
+**Example 2. Classify the critical points of $f(x) = x^3 - 3x^2 + 1$.**
 
 **Step 1 — Find where the slope is zero.** $f'(x) = 3x^2 - 6x = 3x(x - 2) = 0$, so $x = 0$ or $x = 2$.
 
@@ -358,7 +415,7 @@ In a word problem, first use the constraint to write the quantity as a function 
 
 **Step 3 — Classify $x = 0$.** $f''(0) = -6 < 0$, so a local max, with $f(0) = 1$.
 
-**Step 4 — Classify $x = 2$.** $f''(2) = 12 - 6 = 6 > 0$, so a local min, with $f(2) = 8 - 12 + 1 = -3$.
+**Step 4 — Classify $x = 2$.** $f''(2) = 12 - 6 = 6 > 0$, so a local min, with $f(2) = 8 - 12 + 1 = -3$. **Answer: local max at $x = 0$ (value $1$), local min at $x = 2$ (value $-3$).**
 
 #### Exam traps and shortcuts
 
@@ -374,7 +431,7 @@ In a word problem, first use the constraint to write the quantity as a function 
 
 #### Quick self-check
 
-1. Minimum value of $f(x) = x^2 - 6x + 10$?
+1. *Warm-up.* Minimum value of $f(x) = x^2 - 6x + 10$?
 
 <details><summary>Show answer</summary>
 
@@ -386,7 +443,7 @@ In a word problem, first use the constraint to write the quantity as a function 
 
 </details>
 
-2. Two positive numbers add to 10. What is the largest possible product?
+2. *Exam level.* Two positive numbers add to 10. What is the largest possible product?
 
 <details><summary>Show answer</summary>
 
@@ -398,11 +455,25 @@ In a word problem, first use the constraint to write the quantity as a function 
 
 </details>
 
-3. For $f(x) = x^4$, what does the second-derivative test say at $x = 0$?
+3. *Warm-up.* For $f(x) = x^4$, what does the second-derivative test say at $x = 0$?
 
 <details><summary>Show answer</summary>
 
 $f' = 4x^3 = 0$ at $x = 0$. $f'' = 12x^2 = 0$ there, so the **test is inconclusive**. Look at the slope instead: $f' < 0$ to the left and $f' > 0$ to the right (down, then up), so $x = 0$ is in fact a minimum.
+
+</details>
+
+4. *Exam level.* What is the largest value of $f(x) = x^3 - 3x$ on the interval $[0, 2]$? Options: $-2$, $0$, $2$, $1$.
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Critical points.** $f'(x) = 3x^2 - 3 = 0$ gives $x = \pm 1$. Only $x = 1$ is inside $[0, 2]$.
+
+**Step 2 — Value there.** $f(1) = 1 - 3 = -2$. Since $f''(1) = 6 > 0$, this is a minimum, not a maximum.
+
+**Step 3 — Endpoints.** $f(0) = 0$ and $f(2) = 8 - 6 = 2$.
+
+**Step 4 — Compare.** The largest of $-2$, $0$, $2$ is $\mathbf{2}$, at the endpoint $x = 2$. *Trap: answering $-2$ just because it came from $f' = 0$.*
 
 </details>
 
@@ -463,17 +534,24 @@ $$
 
 *In words: new weights = old weights minus a small step in the uphill direction, which means a step downhill.* In ML, the derivative is taken **with respect to the weights (parameters)**, not the inputs.
 
+#### Spot it
+
+- **"Partial derivative" or "gradient" of a formula in $x$ and $y$** → differentiate one variable at a time with the others frozen. The answer is a vector, in the order $(x, y)$.
+- **"Learning rate", "one step" or "update"** → compute the gradient at the current point, then $w - \eta\nabla L$. Subtract, never add.
+- **"Critical point", "saddle", "minimum or maximum" with two variables** → set both partials to $0$, then use $D = f_{xx}f_{yy} - f_{xy}^2$.
+- **"With respect to what does gradient descent differentiate?"** → the model's parameters (weights), not the inputs or the data.
+
 #### Worked example
 
-**Example 1 (gradient).** $f(x, y) = x^2 y + 3y^2$. Find $\nabla f$ at $(1, 2)$.
+**Example 1. Gradient: $f(x, y) = x^2 y + 3y^2$. Find $\nabla f$ at $(1, 2)$.**
 
 **Step 1 — $\frac{\partial f}{\partial x}$, with $y$ frozen.** $x^2 y \to 2xy$, and $3y^2$ has no $x$, so it gives $0$. Result: $2xy$.
 
 **Step 2 — $\frac{\partial f}{\partial y}$, with $x$ frozen.** $x^2 y \to x^2$, and $3y^2 \to 6y$. Result: $x^2 + 6y$.
 
-**Step 3 — Plug in $(1, 2)$.** $2 \cdot 1 \cdot 2 = 4$ and $1 + 12 = 13$, so $\nabla f(1, 2) = \mathbf{(4, 13)}$.
+**Step 3 — Plug in $(1, 2)$.** $2 \cdot 1 \cdot 2 = 4$ and $1 + 12 = 13$. **Answer: $\nabla f(1, 2) = (4, 13)$.**
 
-**Example 2 (one gradient-descent step).** $L(w_1, w_2) = w_1^2 + 3w_2^2$. Start at $w = (2, 1)$, with $\eta = 0.1$.
+**Example 2. One gradient-descent step: $L(w_1, w_2) = w_1^2 + 3w_2^2$, start at $w = (2, 1)$, $\eta = 0.1$.**
 
 **Step 1 — Gradient.** $\nabla L = (2w_1,\ 6w_2)$.
 
@@ -481,11 +559,11 @@ $$
 
 **Step 3 — Scale by $\eta$.** $0.1 \cdot (4, 6) = (0.4, 0.6)$.
 
-**Step 4 — Subtract.** New $w = (2 - 0.4,\ 1 - 0.6) = \mathbf{(1.6, 0.4)}$.
+**Step 4 — Subtract.** New $w = (2 - 0.4,\ 1 - 0.6) = (1.6, 0.4)$.
 
-**Check.** $L$ went from $4 + 3 = 7$ to $2.56 + 3 \cdot 0.16 = 2.56 + 0.48 = 3.04$. The loss fell, as it should.
+**Step 5 — Check the loss fell.** $L$ went from $4 + 3 = 7$ to $2.56 + 3 \cdot 0.16 = 2.56 + 0.48 = 3.04$. It fell, as it should. **Answer: $w = (1.6, 0.4)$.**
 
-**Example 3 (Hessian test).** $f(x, y) = x^2 + xy + y^2 - 3x$.
+**Example 3. Hessian test: find and classify the critical point of $f(x, y) = x^2 + xy + y^2 - 3x$.**
 
 **Step 1 — Partials.** $f_x = 2x + y - 3$ and $f_y = x + 2y$.
 
@@ -493,7 +571,7 @@ $$
 
 **Step 3 — Second partials.** $f_{xx} = 2$, $f_{yy} = 2$, $f_{xy} = 1$, so $D = 2 \cdot 2 - 1^2 = 3 > 0$.
 
-**Step 4 — Verdict.** $D > 0$ and $f_{xx} > 0$, so a **minimum**, with $f(2, -1) = 4 - 2 + 1 - 6 = -3$.
+**Step 4 — Verdict.** $D > 0$ and $f_{xx} > 0$, so it is a minimum. Its value is $f(2, -1) = 4 - 2 + 1 - 6 = -3$. **Answer: a local minimum at $(2, -1)$, value $-3$.**
 
 #### Exam traps and shortcuts
 
@@ -509,7 +587,7 @@ $$
 
 #### Quick self-check
 
-1. $\frac{\partial}{\partial y}\left(x^3 y^2\right)$?
+1. *Warm-up.* $\frac{\partial}{\partial y}\left(x^3 y^2\right)$?
 
 <details><summary>Show answer</summary>
 
@@ -517,7 +595,7 @@ Treat $x^3$ as a constant: $x^3 \cdot 2y = \mathbf{2x^3 y}$.
 
 </details>
 
-2. Classify the critical point of $f(x, y) = x^2 - y^2$ at $(0, 0)$.
+2. *Exam level.* Classify the critical point of $f(x, y) = x^2 - y^2$ at $(0, 0)$.
 
 <details><summary>Show answer</summary>
 
@@ -527,7 +605,7 @@ Treat $x^3$ as a constant: $x^3 \cdot 2y = \mathbf{2x^3 y}$.
 
 </details>
 
-3. $L(w) = (w - 3)^2$, $w = 0$, $\eta = 0.25$. What is $w$ after one step?
+3. *Exam level.* $L(w) = (w - 3)^2$, $w = 0$, $\eta = 0.25$. What is $w$ after one step?
 
 <details><summary>Show answer</summary>
 
@@ -577,9 +655,24 @@ $$
 
 *In words: find any function $F$ whose derivative is $f$, then take "value at the top end minus value at the bottom end".*
 
+The power rule for integrals:
+
+$$
+\int x^n\,dx = \frac{x^{n+1}}{n+1} + C \quad (n \neq -1)
+$$
+
+*In words: raise the power by one, then divide by the new power.*
+
+#### Spot it
+
+- **Numbers on the $\int$ sign ($\int_a^b$)** → definite integral. The answer is a number, $F(b) - F(a)$, with no $+\,C$.
+- **No numbers on the $\int$ sign** → indefinite integral. The answer is a function plus $C$.
+- **"Area under the curve" or "total distance from a speed"** → a definite integral between the two given points.
+- **$\frac{1}{x}$, $e^{kx}$, $\sin$ or $\cos$ inside** → use their own table rows ($\ln\lvert x\rvert$, divide by $k$, watch the signs), not the power rule.
+
 #### Worked example
 
-**Example 1.** $\displaystyle \int_0^2 (3x^2 + 2x)\,dx$
+**Example 1. Find $\displaystyle \int_0^2 (3x^2 + 2x)\,dx$.**
 
 **Step 1 — Antiderivative (raise the power by 1, divide by it).** $3 \cdot \frac{x^3}{3} + 2 \cdot \frac{x^2}{2} = x^3 + x^2$.
 
@@ -587,13 +680,13 @@ $$
 
 **Step 3 — Bottom end, $x = 0$.** $0$.
 
-**Step 4 — Subtract.** $12 - 0 = \mathbf{12}$.
+**Step 4 — Subtract.** $12 - 0 = 12$. **Answer: $12$.**
 
-**Example 2.** $\displaystyle \int_1^e \frac{1}{x}\,dx$ and $\displaystyle \int_0^1 e^x\,dx$
+**Example 2. Find $\displaystyle \int_1^e \frac{1}{x}\,dx$ and $\displaystyle \int_0^1 e^x\,dx$.**
 
-**Step 1 — First integral.** $\int \frac{1}{x}\,dx = \ln x$. Then $\ln e - \ln 1 = 1 - 0 = \mathbf{1}$.
+**Step 1 — First integral.** $\int \frac{1}{x}\,dx = \ln x$. Then $\ln e - \ln 1 = 1 - 0 = 1$.
 
-**Step 2 — Second integral.** $\int e^x\,dx = e^x$. Then $e^1 - e^0 = \mathbf{e - 1} \approx 1.718$. *Why not $e$: $e^0 = 1$, not $0$.*
+**Step 2 — Second integral.** $\int e^x\,dx = e^x$. Then $e^1 - e^0 = e - 1$. *Why not $e$: $e^0 = 1$, not $0$.* **Answer: $1$ and $e - 1 \approx 1.718$.**
 
 #### Exam traps and shortcuts
 
@@ -609,7 +702,7 @@ $$
 
 #### Quick self-check
 
-1. $\int (4x^3 - 2)\,dx$?
+1. *Warm-up.* $\int (4x^3 - 2)\,dx$?
 
 <details><summary>Show answer</summary>
 
@@ -617,7 +710,7 @@ $4 \cdot \frac{x^4}{4} - 2x + C = \mathbf{x^4 - 2x + C}$.
 
 </details>
 
-2. $\displaystyle \int_0^\pi \sin x\,dx$?
+2. *Warm-up.* $\displaystyle \int_0^\pi \sin x\,dx$?
 
 <details><summary>Show answer</summary>
 
@@ -627,7 +720,7 @@ $4 \cdot \frac{x^4}{4} - 2x + C = \mathbf{x^4 - 2x + C}$.
 
 </details>
 
-3. $\displaystyle \int_1^4 \sqrt{x}\,dx$?
+3. *Exam level.* $\displaystyle \int_1^4 \sqrt{x}\,dx$?
 
 <details><summary>Show answer</summary>
 
@@ -666,6 +759,8 @@ Know the exact values at $0, \tfrac{\pi}{6}, \tfrac{\pi}{4}, \tfrac{\pi}{3}, \tf
 
 - $\pi \text{ rad} = 180^\circ$. Degrees to radians: multiply by $\frac{\pi}{180}$. Radians to degrees: multiply by $\frac{180}{\pi}$.
 
+*In words: half a turn is $\pi$, so $\frac{\text{degrees}}{180}$ tells you how many $\pi$'s the angle is.*
+
 $30^\circ = \frac{\pi}{6}$, $45^\circ = \frac{\pi}{4}$, $60^\circ = \frac{\pi}{3}$, $90^\circ = \frac{\pi}{2}$, $180^\circ = \pi$, $270^\circ = \frac{3\pi}{2}$, $360^\circ = 2\pi$.
 
 | $\theta$ | $0$ | $\frac{\pi}{6}$ ($30^\circ$) | $\frac{\pi}{4}$ ($45^\circ$) | $\frac{\pi}{3}$ ($60^\circ$) | $\frac{\pi}{2}$ ($90^\circ$) | $\pi$ ($180^\circ$) |
@@ -694,10 +789,18 @@ $$
 
 - Memory aid: "All Students Take Calculus" (All, Sin, Tan, Cos are positive in I, II, III, IV).
 - Range: $-1 \le \sin\theta \le 1$ and $-1 \le \cos\theta \le 1$. $\tan$ can be any real number.
+- Angles past $\frac{\pi}{2}$: find the **reference angle** (the distance to the nearest $0$ or $\pi$ on the $x$-axis), read its value from the table, then attach the quadrant's sign.
+
+#### Spot it
+
+- **A linear system whose unknowns are $\sin\alpha$, $\cos\beta$, $\tan\gamma$** → rename them $x, y, z$, solve, then read the angles from the table. With options given, plugging them in is often faster.
+- **An angle in degrees, options in multiples of $\pi$** → multiply by $\frac{\pi}{180}$ and simplify the fraction.
+- **One trig value plus a quadrant** → $\sin^2\theta + \cos^2\theta = 1$ for the size, then the quadrant for the sign.
+- **An angle like $\frac{2\pi}{3}$, $\frac{5\pi}{4}$ or $240^\circ$** → reference angle from the table, then the sign from "All Students Take Calculus".
 
 #### Worked example
 
-**Example 1 (sample-style system).** Solve, for angles in $[0, \tfrac{\pi}{2}]$:
+**Example 1. Sample-style system: solve for angles in $[0, \tfrac{\pi}{2}]$.**
 
 $$
 \begin{aligned}
@@ -721,17 +824,17 @@ $$
 
 **Step 5 — Back-substitute.** $z = 1$. From equation 1: $2x + 0 + 1 = 2$, so $x = \frac{1}{2}$.
 
-**Step 6 — Turn values back into angles (use the table).** $\sin\alpha = \frac{1}{2}$ gives $\mathbf{\alpha = \tfrac{\pi}{6}}$. $\cos\beta = 0$ gives $\mathbf{\beta = \tfrac{\pi}{2}}$. $\tan\gamma = 1$ gives $\mathbf{\gamma = \tfrac{\pi}{4}}$.
+**Step 6 — Turn values back into angles (use the table).** $\sin\alpha = \frac{1}{2}$ gives $\alpha = \frac{\pi}{6}$. $\cos\beta = 0$ gives $\beta = \frac{\pi}{2}$. $\tan\gamma = 1$ gives $\gamma = \frac{\pi}{4}$.
 
-**Check equation 3.** $4 \cdot \frac{1}{2} + 3 \cdot 0 - 1 = 2 - 1 = 1$. Correct.
+**Step 7 — Check equation 3.** $4 \cdot \frac{1}{2} + 3 \cdot 0 - 1 = 2 - 1 = 1$. Correct. **Answer: $\alpha = \tfrac{\pi}{6}$, $\beta = \tfrac{\pi}{2}$, $\gamma = \tfrac{\pi}{4}$.**
 
-**Example 2 (identity and quadrant).** $\sin\theta = \frac{3}{5}$ and $\theta$ is in quadrant II. Find $\cos\theta$ and $\tan\theta$.
+**Example 2. Identity and quadrant: $\sin\theta = \frac{3}{5}$ and $\theta$ is in quadrant II. Find $\cos\theta$ and $\tan\theta$.**
 
 **Step 1 — Use $\sin^2 + \cos^2 = 1$.** $\cos^2\theta = 1 - \frac{9}{25} = \frac{16}{25}$, so $\cos\theta = \pm\frac{4}{5}$.
 
 **Step 2 — Pick the sign.** In quadrant II, $\cos$ is negative: $\cos\theta = -\frac{4}{5}$.
 
-**Step 3 — Divide.** $\tan\theta = \frac{3/5}{-4/5} = \mathbf{-\tfrac{3}{4}}$.
+**Step 3 — Divide.** $\tan\theta = \frac{3/5}{-4/5} = -\frac{3}{4}$. **Answer: $\cos\theta = -\tfrac{4}{5}$, $\tan\theta = -\tfrac{3}{4}$.**
 
 #### Exam traps and shortcuts
 
@@ -748,7 +851,7 @@ $$
 
 #### Quick self-check
 
-1. Convert $240^\circ$ to radians, and find $\sin 240^\circ$.
+1. *Exam level.* Convert $240^\circ$ to radians, and find $\sin 240^\circ$.
 
 <details><summary>Show answer</summary>
 
@@ -760,7 +863,7 @@ $$
 
 </details>
 
-2. $\cos\left(\frac{2\pi}{3}\right)$?
+2. *Warm-up.* $\cos\left(\frac{2\pi}{3}\right)$?
 
 <details><summary>Show answer</summary>
 
@@ -768,7 +871,7 @@ $\frac{2\pi}{3} = \pi - \frac{\pi}{3}$, in quadrant II, where $\cos$ is negative
 
 </details>
 
-3. $\tan\theta = 1$ and $\theta$ is in quadrant III (between $\pi$ and $\frac{3\pi}{2}$). Find $\theta$ and $\sin\theta$.
+3. *Exam level.* $\tan\theta = 1$ and $\theta$ is in quadrant III (between $\pi$ and $\frac{3\pi}{2}$). Find $\theta$ and $\sin\theta$.
 
 <details><summary>Show answer</summary>
 

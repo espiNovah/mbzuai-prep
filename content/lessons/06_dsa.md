@@ -37,7 +37,7 @@ Big-O describes how the running time grows as the input size n grows. Count how 
 | Structure | Access | Search | Insert | Delete |
 | --- | --- | --- | --- | --- |
 | Array | O(1) | O(n) | O(n) | O(n) |
-| Linked list | O(n) | O(n) | O(1) at the head | O(1) given the node |
+| Linked list | O(n) | O(n) | O(1) at the head | O(1) given the previous node |
 | Stack / queue | – | O(n) | O(1) push / enqueue | O(1) pop / dequeue |
 | Hash table | – | O(1) avg, O(n) worst | O(1) avg | O(1) avg |
 | Balanced BST | O(log n) | O(log n) | O(log n) | O(log n) |
@@ -51,8 +51,18 @@ Big-O describes how the running time grows as the input size n grows. Count how 
 | `for i in range(n): for j in range(i, n)` | n + (n − 1) + … + 1 = n(n + 1)/2 | O(n²) |
 | `i = 1; while i < n: i *= 2` | ⌈log₂ n⌉ | O(log n) |
 | Two loops one **after** the other | n + n | O(n) |
+| `for i in range(n)` with a doubling `while` inside | n · log₂ n | O(n log n) |
+
+#### Spot it
+
+- **"What is the time complexity of this code?"** → find the innermost line and count how often it runs. Write the count as a sum, then keep only the biggest term.
+- **The inner loop starts at `i`, or stops at `i`** → it is still O(n²). The sum n + (n − 1) + … + 1 is n(n + 1)/2, and halving does not change the order.
+- **A variable is multiplied or divided by 2 (or any constant)** → that loop is O(log n). If it sits inside an O(n) loop, multiply: O(n log n).
+- **"How many times does it print / what is `count`?"** → the question wants an exact number, not Big-O. Fill in a small table of loop values.
 
 #### Worked example
+
+**Example 1. Count the runs of two loops, with n = 4.**
 
 ```python
 n = 4
@@ -69,6 +79,8 @@ while i < 16:
 print(steps)
 ```
 
+**Step 1 — Tabulate the nested loop.** For each i, list the j values that `range(i, n)` gives.
+
 | i | j values | Inner runs | count after |
 | --- | --- | --- | --- |
 | 0 | 0, 1, 2, 3 | 4 | 4 |
@@ -76,14 +88,11 @@ print(steps)
 | 2 | 2, 3 | 2 | 9 |
 | 3 | 3 | 1 | 10 |
 
-So 4 + 3 + 2 + 1 = 10 = 4 · 5 / 2. In the second loop, i takes the values 1 → 2 → 4 → 8 → 16, which is 4 doublings, so steps = 4 = log₂ 16.
+**Step 2 — Check with the formula.** 4 + 3 + 2 + 1 = 4 · 5 / 2 = 10. In general n(n + 1)/2, which is O(n²).
 
-Printed output:
+**Step 3 — Trace the doubling loop.** i goes 1 → 2 → 4 → 8 → 16. That is 4 doublings, and then `i < 16` fails. So steps = 4 = log₂ 16, which is O(log n).
 
-```
-10
-4
-```
+**Step 4 — Write the output.** The program prints `10`, then `4`. **Answer: 10 and 4.**
 
 #### Exam traps and shortcuts
 
@@ -98,7 +107,7 @@ Printed output:
 
 #### Quick self-check
 
-1. What is the Big-O of 5n³ + 2n² + 1000?
+1. *Warm-up.* What is the Big-O of 5n³ + 2n² + 1000?
 
 <details><summary>Show answer</summary>
 
@@ -106,7 +115,7 @@ O(n³). Keep the fastest-growing term and drop the constant 5.
 
 </details>
 
-2. How many times does the body of `for i in range(n): for j in range(n):` run when n = 5?
+2. *Warm-up.* How many times does the body of `for i in range(n): for j in range(n):` run when n = 5?
 
 <details><summary>Show answer</summary>
 
@@ -114,11 +123,30 @@ O(n³). Keep the fastest-growing term and drop the constant 5.
 
 </details>
 
-3. What is the complexity of `while n > 1: n = n // 2`?
+3. *Warm-up.* What is the complexity of `while n > 1: n = n // 2`?
 
 <details><summary>Show answer</summary>
 
 O(log n). n halves on every iteration, so it takes about log₂ n steps to reach 1.
+
+</details>
+
+4. *Exam level.* In this code, with n = 8, how many times does `j *= 2` run, and what is the Big-O?
+
+```python
+for i in range(n):
+    j = 1
+    while j < n:
+        j *= 2
+```
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Inner loop.** j goes 1 → 2 → 4 → 8, so `j *= 2` runs 3 times (log₂ 8 = 3).
+
+**Step 2 — Outer loop.** The inner loop restarts for each of the 8 values of i.
+
+**Step 3 — Multiply.** 8 × 3 = 24 runs. In general n · log₂ n, so the answer is **24, O(n log n)**.
 
 </details>
 
@@ -151,9 +179,18 @@ A **stack** is LIFO (last in, first out): push and pop happen at the same end, l
 - **Balanced brackets:** scan left to right. Push each opening bracket. On a closing bracket, the stack must be non-empty and its top must be the matching opener, which you then pop. The string is balanced only if the stack is empty at the end.
 - **Peak stack depth:** the largest number of items on the stack at any moment. For brackets it equals the deepest nesting. Keep a running count, +1 on an opener and −1 on a closer, and note its maximum.
 
+#### Spot it
+
+- **"Which principle…?" / "which structure for undo, recursion, brackets?"** → stack (LIFO). For "BFS, printer jobs, waiting line" → queue (FIFO).
+- **A list of push/pop (or enqueue/dequeue) operations, then "what is popped / on top / at the front?"** → write the whole structure after every operation. Pops come from the same end as pushes; dequeues come from the other end.
+- **"Is this string balanced?"** → run the stack check. Equal counts are not enough.
+- **"Largest stack size" / "maximum depth"** → keep a running count (+1 opener, −1 closer) and take its maximum. Do not count total pushes.
+
 #### Worked example
 
-Check `{[()]}` and then `([)]`.
+**Example 1. Check `{[()]}` and then `([)]` with a stack.**
+
+**Step 1 — Scan `{[()]}`.** Push each opener; on each closer, the top must match.
 
 | Char | Action | Stack (top on the right) |
 | --- | --- | --- |
@@ -164,7 +201,9 @@ Check `{[()]}` and then `([)]`.
 | `]` | top is `[`, so pop | `{` |
 | `}` | top is `{`, so pop | empty |
 
-The stack is empty at the end, so the string is **balanced**.
+**Step 2 — Read the result.** The stack is empty at the end, so `{[()]}` is **balanced**.
+
+**Step 3 — Scan `([)]`.**
 
 | Char | Action | Stack |
 | --- | --- | --- |
@@ -172,9 +211,13 @@ The stack is empty at the end, so the string is **balanced**.
 | `[` | push | `( [` |
 | `)` | top is `[`, not `(` | **mismatch** |
 
-So `([)]` is **not balanced**, even though it has the same number of each bracket.
+**Step 4 — Read the result.** The `)` meets `[` on top, so `([)]` is **not balanced**, even though it has the same number of each bracket. **Answer: the first is balanced, the second is not.**
 
-**Peak depth of `(()(()))`.** The running count after each character is 1, 2, 1, 2, 3, 2, 1, 0. The maximum is **3**, and the count ends at 0, so the string is also balanced. (In `{[()]}` above, the peak is 3 as well.)
+**Example 2. Peak stack depth while checking `(()(()))`.**
+
+**Step 1 — Running count.** +1 for `(`, −1 for `)`: 1, 2, 1, 2, 3, 2, 1, 0.
+
+**Step 2 — Take the maximum.** The largest value is 3. The count ends at 0 and never goes negative, so the string is also balanced. **Answer: 3.** (In `{[()]}` above, the peak is 3 as well.)
 
 #### Exam traps and shortcuts
 
@@ -190,7 +233,7 @@ So `([)]` is **not balanced**, even though it has the same number of each bracke
 
 #### Quick self-check
 
-1. Push a, b, c, then pop twice, then push d. What is on top of the stack?
+1. *Warm-up.* Push a, b, c, then pop twice, then push d. What is on top of the stack?
 
 <details><summary>Show answer</summary>
 
@@ -198,7 +241,7 @@ d. After the two pops (c, then b) only a is left. Pushing d puts it on top, so t
 
 </details>
 
-2. Enqueue 5, 6, 7, then dequeue once, then enqueue 8. What does the queue hold, from front to back?
+2. *Warm-up.* Enqueue 5, 6, 7, then dequeue once, then enqueue 8. What does the queue hold, from front to back?
 
 <details><summary>Show answer</summary>
 
@@ -206,7 +249,7 @@ d. After the two pops (c, then b) only a is left. Pushing d puts it on top, so t
 
 </details>
 
-3. Is `(()` balanced?
+3. *Warm-up.* Is `(()` balanced?
 
 <details><summary>Show answer</summary>
 
@@ -214,11 +257,13 @@ No. After the scan, one `(` is still on the stack, and the stack must be empty a
 
 </details>
 
-4. While checking `([]{()})`, what is the largest size the stack reaches?
+4. *Exam level.* While checking `([]{()})`, what is the largest size the stack reaches?
 
 <details><summary>Show answer</summary>
 
-3. The running count is 1, 2, 1, 2, 3, 2, 1, 0. The peak comes at `(` inside `{ }`, when the stack holds `( { (`.
+**Step 1 — Running count.** `(` 1, `[` 2, `]` 1, `{` 2, `(` 3, `)` 2, `}` 1, `)` 0.
+
+**Step 2 — Maximum.** The peak is **3**, at the `(` inside `{ }`, when the stack holds `( { (`.
 
 </details>
 
@@ -250,9 +295,16 @@ A singly linked list is a chain of nodes. Each node holds a value and a referenc
 
 When inserting after `p`, the order matters: the new node must point at `p.next` **before** `p.next` is changed. `Node(x, p.next)` handles this in one step.
 
+#### Spot it
+
+- **"Worst-case comparisons to search a linked list of n nodes"** → n. No random access, so no binary search; log₂ n options are traps.
+- **A loop of `head = Node(v, head)`** → each value goes to the front, so the list comes out in **reverse** insertion order.
+- **`x.next = x.next.next`** → the node after `x` is skipped (deleted). Find which node `x` is first, then cross out its successor.
+- **"What does this print?" with `while node:`** → draw the boxes and arrows, apply each line, then read from `head` to `None`.
+
 #### Worked example
 
-Predict every printed line before reading the trace.
+**Example 1. Predict every printed line before reading the steps.**
 
 ```python
 class Node:
@@ -291,15 +343,17 @@ head = delete(head, 0)
 show(head)
 ```
 
-| Step | What happens | List afterwards |
-| --- | --- | --- |
-| 1 | Build three nodes | 1 → 2 → 3 |
-| 2 | New node 0 points at the old head, and becomes the head | 0 → 1 → 2 → 3 |
-| 3 | `head.next.next` is node 2. The new node 9 points at 3, and then 2 points at 9 | 0 → 1 → 2 → 9 → 3 |
-| 4 | `delete(head, 2)`: `prev` walks 0 → 1, where `prev.next.val == 2`. Set 1.next = 9 | 0 → 1 → 9 → 3 |
-| 5 | `delete(head, 0)`: the head matches, so return `head.next` | 1 → 9 → 3 |
+**Step 1 — Build.** Three nested `Node` calls give 1 → 2 → 3. First line: `1 -> 2 -> 3`.
 
-Printed output:
+**Step 2 — Insert at the head.** The new node 0 points at the old head and becomes the head: 0 → 1 → 2 → 3.
+
+**Step 3 — Insert after 2.** `head.next.next` is node 2. The new node 9 points at 3, and then 2 points at 9: 0 → 1 → 2 → 9 → 3.
+
+**Step 4 — `delete(head, 2)`.** `prev` walks 0 → 1, where `prev.next.val == 2`. Set 1.next = 9: 0 → 1 → 9 → 3.
+
+**Step 5 — `delete(head, 0)`.** The head matches, so the function returns `head.next`: 1 → 9 → 3.
+
+**Answer:** the five printed lines are
 
 ```
 1 -> 2 -> 3
@@ -323,7 +377,7 @@ Printed output:
 
 #### Quick self-check
 
-1. Starting with `head = None`, run `for v in [1, 2, 3]: head = Node(v, head)`. What does `show(head)` print?
+1. *Warm-up.* Starting with `head = None`, run `for v in [1, 2, 3]: head = Node(v, head)`. What does `show(head)` print?
 
 <details><summary>Show answer</summary>
 
@@ -331,7 +385,7 @@ Printed output:
 
 </details>
 
-2. With the list 1 → 9 → 3, what does `head.next = head.next.next` do?
+2. *Warm-up.* With the list 1 → 9 → 3, what does `head.next = head.next.next` do?
 
 <details><summary>Show answer</summary>
 
@@ -339,11 +393,34 @@ It deletes 9. The list becomes 1 → 3.
 
 </details>
 
-3. How many comparisons does searching a 50-node linked list take in the worst case?
+3. *Warm-up.* How many comparisons does searching a 50-node linked list take in the worst case?
 
 <details><summary>Show answer</summary>
 
-50. The value might be in the last node, or missing, so every node gets checked.
+50 comparisons. The value might be in the last node, or missing, so every node gets checked.
+
+</details>
+
+4. *Exam level.* Using the `Node` class and `show` from the example, what does this print?
+
+```python
+head = None
+for v in [1, 2, 3, 4]:
+    head = Node(v, head)
+p = head.next
+p.next = p.next.next
+show(head)
+```
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Build.** Inserting at the head reverses the order: 4 → 3 → 2 → 1.
+
+**Step 2 — Find `p`.** `head` is 4, so `p = head.next` is node 3.
+
+**Step 3 — Unlink.** `p.next.next` is node 1, so 3 now points at 1 and node 2 is skipped.
+
+**Answer:** `4 -> 3 -> 1`.
 
 </details>
 
@@ -373,9 +450,20 @@ A hash table stores keys in an array of buckets. A hash function maps each key t
 | Resize | when α gets too large, double m and rehash: O(n) once, but O(1) amortised |
 | Ordered operations | min, max and sorted order are **not** efficient. Use a BST or heap for those |
 
+#### Spot it
+
+- **"Average and worst-case lookup"** → O(1) average, O(n) worst. If an option says O(1) worst case, it is wrong.
+- **"h(k) = k mod m, insert these keys"** → compute every k mod m first. Keys with the same remainder collide.
+- **"Linear probing" / "open addressing"** → on a collision, step to the next slot (wrapping round) until one is free. Count each slot you check.
+- **"Chaining"** → colliding keys share one bucket's list. The load factor α = n/m is the average list length.
+
 #### Worked example
 
-Use the hash function h(k) = k mod 7 and insert 10, 17, 24, 5.
+**Example 1. Use h(k) = k mod 7 and insert 10, 17, 24, 5, once with chaining and once with linear probing.**
+
+**Step 1 — Hash every key.** 10 mod 7 = 3, 17 mod 7 = 3, 24 mod 7 = 3, 5 mod 7 = 5.
+
+**Step 2 — Place the keys.**
 
 | Key | k mod 7 | Chaining: bucket contents | Linear probing: slot used |
 | --- | --- | --- | --- |
@@ -384,7 +472,7 @@ Use the hash function h(k) = k mod 7 and insert 10, 17, 24, 5.
 | 24 | 3 | [3]: 10, 17, 24 | 3 and 4 are taken, so 5 |
 | 5 | 5 | [5]: 5 | 5 is taken, so 6 |
 
-With chaining, looking up 24 compares against 10, then 17, then 24: 3 comparisons. That is the start of the O(n) worst case, where every key shares one bucket.
+**Step 3 — Cost of a lookup.** With chaining, looking up 24 compares against 10, then 17, then 24: 3 comparisons. With probing, 24 is found after checking slots 3, 4, 5: also 3. **Answer: 3 comparisons.** That is the start of the O(n) worst case, where every key shares one bucket.
 
 #### Exam traps and shortcuts
 
@@ -399,7 +487,7 @@ With chaining, looking up 24 compares against 10, then 17, then 24: 3 comparison
 
 #### Quick self-check
 
-1. With h(k) = k mod 5 and chaining, which of the keys 3, 8, 13, 4 share a bucket?
+1. *Warm-up.* With h(k) = k mod 5 and chaining, which of the keys 3, 8, 13, 4 share a bucket?
 
 <details><summary>Show answer</summary>
 
@@ -407,7 +495,7 @@ With chaining, looking up 24 compares against 10, then 17, then 24: 3 comparison
 
 </details>
 
-2. What is the worst-case lookup cost in a hash table with n keys?
+2. *Warm-up.* What is the worst-case lookup cost in a hash table with n keys?
 
 <details><summary>Show answer</summary>
 
@@ -415,11 +503,23 @@ O(n), when every key collides into the same bucket.
 
 </details>
 
-3. A table has 20 keys in 10 buckets, with chaining. What is the load factor?
+3. *Warm-up.* A table has 20 keys in 10 buckets, with chaining. What is the load factor?
 
 <details><summary>Show answer</summary>
 
 α = 20 / 10 = 2, so the average chain length is 2.
+
+</details>
+
+4. *Exam level.* A table has 10 slots, h(k) = k mod 10, and linear probing. Insert 12, 22, 32, 13 in that order. In which slot does 13 end up, and how many slots does a later lookup of 13 check?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Hash.** 12 → 2, 22 → 2, 32 → 2, 13 → 3.
+
+**Step 2 — Place.** 12 takes slot 2. 22 finds 2 full and takes 3. 32 finds 2 and 3 full and takes 4. 13 finds 3 and 4 full and takes 5.
+
+**Step 3 — Lookup.** Searching for 13 starts at slot 3 and checks 3, 4, 5. **Answer: slot 5, and 3 slots checked.**
 
 </details>
 
@@ -454,9 +554,18 @@ O(n), when every key collides into the same bucket.
 - Quicksort's worst case: a sorted (or reverse-sorted) array with the first or last element as pivot. Each partition removes only one element, giving n + (n − 1) + … = O(n²).
 - Comparison sorts cannot beat O(n log n) in the worst case. Counting sort and radix sort avoid comparisons.
 
+#### Spot it
+
+- **"Array after one pass" and the answer ends in the maximum** → bubble sort. Swap neighbours left to right; the largest value moves to the end.
+- **"After k passes" and the first k + 1 values are sorted, the rest untouched** → insertion sort. Each pass slides one new element into the prefix.
+- **"After k passes" and the first k values are the k smallest** → selection sort. Each pass swaps the minimum of the rest into place.
+- **"Worst case O(n log n)", "stable" or "extra memory"** → read the table: merge sort (stable, O(n) space), heap sort (in place, not stable), quicksort (O(n²) worst).
+
 #### Worked example
 
-**Bubble sort** on [5, 2, 4, 1, 3]. Each row is the array after a full pass. **Bold** values are in their final place.
+**Example 1. Bubble sort on [5, 2, 4, 1, 3].** Each row is the array after a full pass. **Bold** values are in their final place.
+
+**Step 1 — Run the passes.** In each pass, compare neighbours from left to right and swap any pair that is out of order.
 
 | Pass | Swaps in this pass | Array after the pass |
 | --- | --- | --- |
@@ -465,7 +574,11 @@ O(n), when every key collides into the same bucket.
 | 3 | 2↔1 | [1, 2, **3**, **4**, **5**] |
 | 4 | none, so stop early | [1, 2, 3, 4, 5] |
 
-**Insertion sort** on [5, 2, 4, 1, 3]. Pass i inserts the element at index i into the sorted prefix to its left.
+**Step 2 — Read off.** Pass 1 already puts the maximum, 5, at the end. Pass 4 makes no swaps, so the early-exit check stops. **Answer: after pass 1, [2, 4, 1, 3, 5].**
+
+**Example 2. Insertion sort on [5, 2, 4, 1, 3].**
+
+**Step 1 — Run the passes.** Pass i inserts the element at index i into the sorted prefix to its left.
 
 | Pass | Insert | Array after the pass (sorted prefix in bold) |
 | --- | --- | --- |
@@ -474,9 +587,11 @@ O(n), when every key collides into the same bucket.
 | 3 | 1 | [**1, 2, 4, 5**, 3] |
 | 4 | 3 | [**1, 2, 3, 4, 5**] |
 
-Notice the difference: after 1 pass, bubble sort has the **maximum at the end**, while insertion sort has the **first two elements sorted**.
+**Step 2 — Compare with bubble sort.** After 1 pass, bubble sort has the **maximum at the end**, while insertion sort has the **first two elements sorted**. **Answer: after pass 1, [2, 5, 4, 1, 3].**
 
-**Merge sort** on [38, 27, 43, 3, 9, 82, 10], splitting at `mid = len // 2`:
+**Example 3. Merge sort on [38, 27, 43, 3, 9, 82, 10], splitting at `mid = len // 2`.**
+
+**Step 1 — Split until every piece has one element, then merge pairs back up.**
 
 ```
 split:            [38, 27, 43, 3, 9, 82, 10]
@@ -495,7 +610,7 @@ merge:   [27] + [43]            -> [27, 43]
          [27, 38, 43] + [3, 9, 10, 82] -> [3, 9, 10, 27, 38, 43, 82]
 ```
 
-There are about log₂ n levels of splitting, and each level does O(n) merging work, so the total is O(n log n).
+**Step 2 — Count the work.** There are about log₂ n levels of splitting, and each level does O(n) merging work. **Answer: [3, 9, 10, 27, 38, 43, 82], in O(n log n) time.**
 
 #### Exam traps and shortcuts
 
@@ -511,7 +626,7 @@ There are about log₂ n levels of splitting, and each level does O(n) merging w
 
 #### Quick self-check
 
-1. Show [4, 3, 2, 1] after one pass of bubble sort.
+1. *Warm-up.* Show [4, 3, 2, 1] after one pass of bubble sort.
 
 <details><summary>Show answer</summary>
 
@@ -519,7 +634,7 @@ There are about log₂ n levels of splitting, and each level does O(n) merging w
 
 </details>
 
-2. Show [3, 1, 2, 5, 4] after two passes of insertion sort.
+2. *Warm-up.* Show [3, 1, 2, 5, 4] after two passes of insertion sort.
 
 <details><summary>Show answer</summary>
 
@@ -527,11 +642,23 @@ Pass 1 inserts 1, giving [1, 3, 2, 5, 4]. Pass 2 inserts 2, giving [1, 2, 3, 5, 
 
 </details>
 
-3. Is merge sort stable, and what is its best-case time?
+3. *Warm-up.* Is merge sort stable, and what is its best-case time?
 
 <details><summary>Show answer</summary>
 
 It is stable, because the merge takes from the left half when keys are equal. Its best case is still O(n log n).
+
+</details>
+
+4. *Exam level.* Selection sort (ascending) runs on [29, 10, 14, 37, 13]. What is the array after 2 passes?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Pass 1.** The minimum of the whole array is 10. Swap it with 29: [10, 29, 14, 37, 13].
+
+**Step 2 — Pass 2.** The minimum of positions 1–4 is 13. Swap it with 29: [10, 13, 14, 37, 29].
+
+**Step 3 — Check.** The first 2 positions hold the 2 smallest values. **Answer: [10, 13, 14, 37, 29].**
 
 </details>
 
@@ -559,11 +686,20 @@ Binary search finds a value in a **sorted** array by comparing it with the middl
 | `a[mid] < target` | `low = mid + 1` |
 | `a[mid] > target` | `high = mid - 1` |
 | Stop | found, or `low > high` (not present) |
-| Comparisons | ≈ log₂ n: 1,000 → 10, 1,000,000 → 20, 10⁹ → 30 |
+| Comparisons | at most ⌊log₂ n⌋ + 1: 1,000 → 10, 1,000,000 → 20, 10⁹ → 30 |
+
+#### Spot it
+
+- **"At most how many comparisons on N sorted items?"** → find the smallest power of two above N: 2¹⁰ = 1,024 covers 1,000, so 10.
+- **"Sequence of mid indexes" / "which elements are compared?"** → build a low / high / mid table and update it row by row.
+- **The data is unsorted, or is a linked list** → binary search is invalid (unsorted) or no faster than O(n) (linked list).
+- **"Doubling n adds…"** → one comparison. Squaring n doubles the count.
 
 #### Worked example
 
-Search for 23 in `a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]` (indexes 0–9).
+**Example 1. Search for 23, then for 40, in `a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]` (indexes 0–9).**
+
+**Step 1 — Trace the search for 23.**
 
 | Step | low | high | mid | a[mid] | Decision |
 | --- | --- | --- | --- | --- | --- |
@@ -571,7 +707,11 @@ Search for 23 in `a = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]` (indexes 0–9).
 | 2 | 5 | 9 | 7 | 56 | 56 > 23, so high = 6 |
 | 3 | 5 | 6 | 5 | 23 | found at index 5 |
 
-That took 3 comparisons. Searching for 40, which is missing, continues: low = 6, high = 6, mid = 6, a[6] = 38 < 40, so low = 7. Now low > high, so the search stops after 4 comparisons and reports "not found".
+**Step 2 — Count.** 23 is found at index 5 after 3 comparisons.
+
+**Step 3 — Trace the search for 40.** Steps 1 and 2 are the same (16 < 40, then 56 > 40, so high = 6). Then low = 5, high = 6, mid = 5, a[5] = 23 < 40, so low = 6. Next mid = 6, a[6] = 38 < 40, so low = 7.
+
+**Step 4 — Stop.** Now low > high, so the search reports "not found". **Answer: 23 at index 5 after 3 comparisons; 40 not found after 4 comparisons.**
 
 #### Exam traps and shortcuts
 
@@ -586,7 +726,7 @@ That took 3 comparisons. Searching for 40, which is missing, continues: low = 6,
 
 #### Quick self-check
 
-1. Searching `a` above for 91, what is the sequence of mid indexes?
+1. *Warm-up.* Searching `a` above for 91, what is the sequence of mid indexes?
 
 <details><summary>Show answer</summary>
 
@@ -594,7 +734,7 @@ That took 3 comparisons. Searching for 40, which is missing, continues: low = 6,
 
 </details>
 
-2. About how many comparisons does binary search need on 1,000,000 sorted items?
+2. *Warm-up.* About how many comparisons does binary search need on 1,000,000 sorted items?
 
 <details><summary>Show answer</summary>
 
@@ -602,11 +742,25 @@ About 20, since 2²⁰ ≈ 1,048,576.
 
 </details>
 
-3. Can you binary search [9, 2, 7, 4]?
+3. *Warm-up.* Can you binary search [9, 2, 7, 4]?
 
 <details><summary>Show answer</summary>
 
 No. It isn't sorted, so throwing away half the range could discard the target. Sort it first (O(n log n)) or use linear search.
+
+</details>
+
+4. *Exam level.* Binary search for 10 in [1, 4, 6, 9, 12, 15, 20] (indexes 0–6). Which elements are compared with 10, in order?
+
+<details><summary>Show answer</summary>
+
+**Step 1.** low = 0, high = 6, mid = 3, a[3] = 9 < 10, so low = 4.
+
+**Step 2.** low = 4, high = 6, mid = 5, a[5] = 15 > 10, so high = 4.
+
+**Step 3.** low = 4, high = 4, mid = 4, a[4] = 12 > 10, so high = 3. Now low > high: not found.
+
+**Answer: 9, 15, 12**, and 10 is not in the array.
 
 </details>
 
@@ -638,13 +792,22 @@ In a **binary search tree** (BST), every key in a node's left subtree is smaller
 | Fact | Value |
 | --- | --- |
 | BST search / insert | O(h): O(log n) if balanced, O(n) if it degenerates into a chain (for example, after inserting sorted keys) |
-| Maximum nodes in a binary tree of height h | 2^(h+1) − 1 |
+| Maximum nodes in a binary tree of height h (height counted in edges, so one node has h = 0) | 2^(h+1) − 1 |
 | Heap stored in an array (0-based) | children of i are 2i + 1 and 2i + 2. The parent is (i − 1) // 2 |
 | Heap push / pop | O(log n) (sift up / sift down). Peeking at the min is O(1). Building a heap is O(n) |
 
+#### Spot it
+
+- **"Which traversal gives sorted order?"** → inorder, and only for a BST.
+- **A tree described in words, then "preorder / postorder?"** → sketch the tree first. Then check the options: preorder starts with the root, postorder ends with it.
+- **"Insert these keys into a BST"** → walk each key down from the root (smaller left, larger right). Sorted input makes a chain of height n − 1.
+- **"Heap array after pushing / popping"** → push: add at the end and swap up while smaller than the parent. Pop: move the last element to the root and swap down with the smaller child.
+
 #### Worked example
 
-Insert 50, 30, 70, 20, 40, 80 into an empty BST:
+**Example 1. Insert 50, 30, 70, 20, 40, 80 into an empty BST, then list all four traversals.**
+
+**Step 1 — Insert each key.** Compare with each node on the way down: smaller goes left, larger goes right.
 
 | Insert | Path | Placed as |
 | --- | --- | --- |
@@ -670,7 +833,11 @@ Insert 50, 30, 70, 20, 40, 80 into an empty BST:
 | Postorder | 20, 40, 30, 80, 70, 50 |
 | Level order | 50, 30, 70, 20, 40, 80 |
 
-**Min-heap pushes** of 5, 3, 8, 1, shown as the array after each push:
+**Step 2 — Check.** The inorder is sorted, as it must be for a BST. The preorder starts with the root 50, and the postorder ends with it. **Answer: the four orders in the table above.**
+
+**Example 2. Push 5, 3, 8, 1 into an empty min-heap, then pop the minimum.**
+
+**Step 1 — Push and sift up.** Add each value at the end of the array, then swap it with its parent while it is smaller.
 
 | Push | Sift-up swaps | Heap array |
 | --- | --- | --- |
@@ -679,7 +846,7 @@ Insert 50, 30, 70, 20, 40, 80 into an empty BST:
 | 8 | 8 > 3, no swap | [3, 5, 8] |
 | 1 | 1 < 5, swap, then 1 < 3, swap | [1, 3, 8, 5] |
 
-Popping the minimum returns 1 and leaves [3, 5, 8].
+**Step 2 — Pop.** Remove the root 1. Move the last element, 5, to the root: [5, 3, 8]. Its smaller child is 3, and 3 < 5, so swap: [3, 5, 8]. **Answer: pop returns 1 and leaves [3, 5, 8].**
 
 #### Exam traps and shortcuts
 
@@ -694,7 +861,7 @@ Popping the minimum returns 1 and leaves [3, 5, 8].
 
 #### Quick self-check
 
-1. Insert 8, 3, 10, 1, 6 into an empty BST. What is the preorder?
+1. *Warm-up.* Insert 8, 3, 10, 1, 6 into an empty BST. What is the preorder?
 
 <details><summary>Show answer</summary>
 
@@ -702,7 +869,7 @@ Popping the minimum returns 1 and leaves [3, 5, 8].
 
 </details>
 
-2. What is the postorder of the same tree?
+2. *Warm-up.* What is the postorder of the same tree?
 
 <details><summary>Show answer</summary>
 
@@ -710,11 +877,23 @@ Popping the minimum returns 1 and leaves [3, 5, 8].
 
 </details>
 
-3. In a 0-based heap array, what are the indexes of the children of index 2?
+3. *Warm-up.* In a 0-based heap array, what are the indexes of the children of index 2?
 
 <details><summary>Show answer</summary>
 
 2·2 + 1 = 5 and 2·2 + 2 = 6.
+
+</details>
+
+4. *Exam level.* Push 2 into the min-heap [1, 4, 3, 7, 9, 5]. What is the array afterwards?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Add at the end.** 2 goes to index 6: [1, 4, 3, 7, 9, 5, 2].
+
+**Step 2 — Compare with the parent.** The parent of index 6 is (6 − 1) // 2 = 2, which holds 3. 2 < 3, so swap: [1, 4, 2, 7, 9, 5, 3].
+
+**Step 3 — Compare again.** The parent of index 2 is index 0, which holds 1. 2 > 1, so stop. **Answer: [1, 4, 2, 7, 9, 5, 3].**
 
 </details>
 
@@ -748,9 +927,16 @@ Popping the minimum returns 1 and leaves [3, 5, 8].
 - Weighted shortest paths need Dijkstra (no negative weights), not BFS.
 - **Dijkstra** repeatedly takes the unvisited node with the smallest known distance and **finalises** it. That is safe only if no edge is negative: a later path can never come back cheaper. With a negative edge it can, so the finalised distance may be wrong. Use **Bellman–Ford** (O(VE)) instead. If there is a negative **cycle**, no shortest path exists.
 
+#### Spot it
+
+- **"Visit order of BFS"** → queue. Write the queue after every dequeue; nodes come out in order of distance from the start.
+- **"Visit order of DFS"** → go deep: from each node, take the first unvisited neighbour (in the stated order), and backtrack only at a dead end.
+- **"Fewest edges" in an unweighted graph** → BFS. **"Least total weight"** → Dijkstra (non-negative weights) or Bellman–Ford (negative weights allowed).
+- **Two options that both start with the right node** → BFS lists all neighbours of the start before going further; DFS goes to a neighbour's neighbour right away.
+
 #### Worked example
 
-This is an undirected graph with neighbours listed in ascending order. Start at A.
+**Example 1. BFS and DFS on an undirected graph, starting at A.** Neighbours are listed in ascending order.
 
 ```
 A: B, C
@@ -761,7 +947,7 @@ E: B, F
 F: C, E
 ```
 
-**BFS** (queue, front on the left):
+**Step 1 — BFS with a queue** (front on the left).
 
 | Step | Dequeue | Newly enqueued | Queue after |
 | --- | --- | --- | --- |
@@ -773,9 +959,9 @@ F: C, E
 | 5 | E | – (F already queued) | [F] |
 | 6 | F | – | [] |
 
-BFS order: **A, B, C, D, E, F**. The distances from A are B, C = 1; D, E, F = 2.
+**Step 2 — Read the BFS order.** Nodes leave the queue in the order **A, B, C, D, E, F**. The distances from A are B, C = 1; D, E, F = 2.
 
-**DFS** (stack, top on the right):
+**Step 3 — DFS with a stack** (top on the right).
 
 | Step | Pop | Visit? | Push (descending) | Stack after |
 | --- | --- | --- | --- | --- |
@@ -788,9 +974,11 @@ BFS order: **A, B, C, D, E, F**. The distances from A are B, C = 1; D, E, F = 2.
 | 6 | C | visit C | – | [C] |
 | 7 | C | already visited, skip | – | [] |
 
-DFS order: **A, B, D, E, F, C**. A recursive DFS gives the same order: A → B → D, back to B → E → F → C.
+**Step 4 — Read the DFS order.** **A, B, D, E, F, C**. A recursive DFS gives the same order: A → B → D, back to B → E → F → C. **Answer: BFS A, B, C, D, E, F; DFS A, B, D, E, F, C.**
 
-**Why Dijkstra fails with a negative edge.** This is a directed graph: A → B costs 2, A → C costs 5 and C → B costs −4. Start at A.
+**Example 2. Why Dijkstra fails with a negative edge.** This is a directed graph: A → B costs 2, A → C costs 5 and C → B costs −4. Start at A.
+
+**Step 1 — Run Dijkstra.** Each round, take the unfinalised node with the smallest distance.
 
 | Step | Take (smallest distance) | Finalised | Distances after |
 | --- | --- | --- | --- |
@@ -798,7 +986,7 @@ DFS order: **A, B, D, E, F, C**. A recursive DFS gives the same order: A → B �
 | 2 | B (2) | A, B | B = 2, C = 5 |
 | 3 | C (5) | A, B, C | C → B would give 5 − 4 = 1, but B is already final |
 
-Dijkstra reports **B = 2**. The true shortest path is A → C → B, which costs 5 − 4 = **1**.
+**Step 2 — Compare with the truth.** Dijkstra reports B = 2. The true shortest path is A → C → B, which costs 5 − 4 = 1. **Answer: Dijkstra says 2, the correct distance is 1.**
 
 #### Exam traps and shortcuts
 
@@ -814,7 +1002,7 @@ Dijkstra reports **B = 2**. The true shortest path is A → C → B, which costs
 
 #### Quick self-check
 
-1. In the graph above, what is the BFS order starting from F?
+1. *Warm-up.* In the graph above, what is the BFS order starting from F?
 
 <details><summary>Show answer</summary>
 
@@ -822,7 +1010,7 @@ F, C, E, A, B, D. The queue goes [F] → [C, E] → [E, A] → [A, B] → [B] �
 
 </details>
 
-2. What is the DFS order starting from F (neighbours in ascending order)?
+2. *Warm-up.* What is the DFS order starting from F (neighbours in ascending order)?
 
 <details><summary>Show answer</summary>
 
@@ -830,11 +1018,15 @@ F, C, A, B, D, E. The search goes F → C → A → B → D, backtracks to B, th
 
 </details>
 
-3. How many edges are on the shortest path from D to F?
+3. *Exam level.* How many edges are on the shortest path from D to F?
 
 <details><summary>Show answer</summary>
 
-3: D–B–E–F. BFS from D reaches B at distance 1, A and E at distance 2, and C and F at distance 3.
+**Step 1 — BFS from D.** D's only neighbour is B, at distance 1.
+
+**Step 2 — Next ring.** B's new neighbours are A and E, at distance 2.
+
+**Step 3 — Next ring.** A adds C and E adds F, both at distance 3. **Answer: 3 edges**, for example D–B–E–F.
 
 </details>
 
@@ -872,7 +1064,18 @@ A recursive function needs a **base case** and a step that moves towards it. Its
 | T(n) = T(n − 1) + n | O(n²) | quicksort worst case, selection sort |
 | T(n) = 2T(n − 1) + 1 | O(2ⁿ) | Towers of Hanoi |
 
+*In words:* compare the work done outside the recursive calls, f(n), with n^(log_b a). Whichever grows faster wins. If they tie, multiply by log n.
+
+#### Spot it
+
+- **T(n) = a·T(n/b) + f(n)** → Master theorem. Compute log_b a first, then compare n^(log_b a) with f(n).
+- **T(n) = T(n − 1) + something** → no Master theorem. Unroll it: + 1 gives O(n), + n gives O(n²). **2T(n − 1)** doubles each level, giving O(2ⁿ).
+- **"Naive vs memoised" / "same subproblem computed many times"** → dynamic programming. The cost drops to (number of distinct subproblems) × (work per subproblem).
+- **"How many calls does this recursive function make?"** → build a small table from the base cases up, using calls(n) = 1 + calls of each child.
+
 #### Worked example
+
+**Example 1. Count the calls made by naive Fibonacci, then memoise it.**
 
 ```python
 calls = 0
@@ -896,14 +1099,18 @@ def fib_memo(n):
 print(fib_memo(5), sorted(memo.items()))
 ```
 
+**Step 1 — Build the table from the bottom.** The calls made by fib(n) are C(n) = C(n − 1) + C(n − 2) + 1, with C(0) = C(1) = 1.
+
 | n | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- | --- |
 | fib(n) | 0 | 1 | 1 | 2 | 3 | 5 |
 | Naive calls made by fib(n) | 1 | 1 | 3 | 5 | 9 | 15 |
 
-The naive call count obeys C(n) = C(n − 1) + C(n − 2) + 1, which grows exponentially. With the memo, each of fib(2) … fib(5) is computed once and every repeat is a dictionary lookup, so the work is O(n).
+**Step 2 — Naive cost.** C(5) = 9 + 5 + 1 = 15 calls. The count grows like Fibonacci itself, which is exponential: O(2ⁿ).
 
-Printed output:
+**Step 3 — Memoised cost.** Each of fib(2) … fib(5) is computed once and stored; every repeat is a dictionary lookup. So the work is O(n), and the memo ends up holding 2 → 1, 3 → 2, 4 → 3, 5 → 5.
+
+**Step 4 — Write the output.** **Answer:** the program prints
 
 ```
 5 15
@@ -923,23 +1130,27 @@ Printed output:
 
 #### Quick self-check
 
-1. Solve T(n) = 4T(n/2) + n².
+1. *Exam level.* Solve T(n) = 4T(n/2) + n².
 
 <details><summary>Show answer</summary>
 
-n^(log₂ 4) = n², which equals f(n), so this is case 2: O(n² log n).
+**Step 1.** a = 4, b = 2, so n^(log₂ 4) = n².
+
+**Step 2.** f(n) = n² is the same order, so this is case 2.
+
+**Step 3.** Multiply by log n. **Answer: O(n² log n).**
 
 </details>
 
-2. How many calls does the naive `fib(6)` make, counting the first call?
+2. *Exam level.* How many calls does the naive `fib(6)` make, counting the first call?
 
 <details><summary>Show answer</summary>
 
-25. C(6) = C(5) + C(4) + 1 = 15 + 9 + 1.
+25 calls: C(6) = C(5) + C(4) + 1 = 15 + 9 + 1.
 
 </details>
 
-3. Solve T(n) = T(n/2) + n.
+3. *Warm-up.* Solve T(n) = T(n/2) + n.
 
 <details><summary>Show answer</summary>
 

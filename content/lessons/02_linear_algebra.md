@@ -77,9 +77,16 @@ $$
 - $u \cdot v > 0$ means the angle is acute, $= 0$ means $90^\circ$, $< 0$ means obtuse.
 - Projecting onto $v$ gives the same answer for $v$ and any multiple of $v$.
 
+#### Spot it
+
+- **"Perpendicular", "orthogonal" or "at right angles"** → compute only the dot product. 0 means yes; anything else means no.
+- **"Projection of $u$ onto $v$", with options that mix $\sqrt{\ }$ and plain fractions** → first decide: a number (scalar, divide by $\lVert v \rVert$) or an arrow (vector, divide by $v \cdot v$, then times $v$).
+- **"Angle between"** → $\cos\theta = \dfrac{u \cdot v}{\lVert u \rVert\,\lVert v \rVert}$. Expect a friendly angle ($30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$); if you get an ugly cosine, recheck the arithmetic.
+- **A matrix with $\tfrac{1}{\sqrt2}$-type entries and a question about $Q^{-1}$ or $\lVert Qx \rVert$** → test for orthonormal columns. If they pass, the inverse is the transpose and lengths do not change.
+
 #### Worked example
 
-**Angle and projection.** Let $u = (1, 2)$ and $v = (3, 1)$.
+**Example 1. Angle and projection. Let $u = (1, 2)$ and $v = (3, 1)$.**
 
 **Step 1 — Dot product.** $u \cdot v = 1 \cdot 3 + 2 \cdot 1 = 3 + 2 = 5$.
 
@@ -91,13 +98,13 @@ $$
 \cos\theta = \frac{5}{\sqrt5 \cdot \sqrt{10}} = \frac{5}{\sqrt{50}} = \frac{5}{5\sqrt2} = \frac{1}{\sqrt2} \quad\Rightarrow\quad \theta = 45^\circ
 $$
 
-**Step 4 — Scalar projection** (divide by the length of $v$): $\dfrac{5}{\sqrt{10}} = \dfrac{\sqrt{10}}{2} \approx 1.58$.
+**Step 4 — Scalar projection.** Divide by the length of $v$: $\dfrac{5}{\sqrt{10}} = \dfrac{\sqrt{10}}{2} \approx 1.58$.
 
-**Step 5 — Vector projection** (divide by $v \cdot v = 10$, then multiply by $v$): $\dfrac{5}{10}(3, 1) = (1.5,\ 0.5)$.
+**Step 5 — Vector projection.** Divide by $v \cdot v = 10$, then multiply by $v$: $\dfrac{5}{10}(3, 1) = (1.5,\ 0.5)$.
 
-**Step 6 — Check.** The leftover part is $u - (1.5, 0.5) = (-0.5,\ 1.5)$, and $(-0.5, 1.5) \cdot (3, 1) = -1.5 + 1.5 = 0$. *Why check this:* the leftover part of $u$ must be perpendicular to $v$, so a dot product of 0 confirms the projection.
+**Step 6 — Check.** The leftover part is $u - (1.5, 0.5) = (-0.5,\ 1.5)$, and $(-0.5, 1.5) \cdot (3, 1) = -1.5 + 1.5 = 0$. *Why check this:* the leftover part of $u$ must be perpendicular to $v$, so a dot product of 0 confirms the projection. **Answer: $\theta = 45^\circ$, scalar projection $\tfrac{\sqrt{10}}{2} \approx 1.58$, vector projection $(1.5,\ 0.5)$.**
 
-**Orthonormal check.**
+**Example 2. Is $Q$ orthonormal, and what is $Q^{-1}$?**
 
 $$
 Q = \frac{1}{\sqrt2}\begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
@@ -105,13 +112,15 @@ $$
 
 **Step 1 — Column lengths.** Column 1 is $\tfrac{1}{\sqrt2}(1, 1)$, length $\sqrt{\tfrac12 + \tfrac12} = 1$. Column 2 is $\tfrac{1}{\sqrt2}(-1, 1)$, length 1 as well.
 
-**Step 2 — Columns perpendicular?** Column 1 $\cdot$ column 2 $= \tfrac12(-1 + 1) = 0$. Yes.
+**Step 2 — Columns perpendicular.** Column 1 $\cdot$ column 2 $= \tfrac12(-1 + 1) = 0$. Yes.
 
 **Step 3 — Conclude.** So $Q^{\top}Q = I$, and the inverse is just the transpose (Q is a $45^\circ$ rotation):
 
 $$
 Q^{-1} = Q^{\top} = \frac{1}{\sqrt2}\begin{bmatrix} 1 & 1 \\ -1 & 1 \end{bmatrix}
 $$
+
+**Answer: yes, $Q$ is orthonormal, and $Q^{-1}$ is the transpose shown above.**
 
 #### Exam traps and shortcuts
 
@@ -127,7 +136,7 @@ $$
 
 #### Quick self-check
 
-1. Are $(2, -1, 3)$ and $(1, 5, 1)$ orthogonal?
+1. *Warm-up.* Are $(2, -1, 3)$ and $(1, 5, 1)$ orthogonal?
 
 <details><summary>Show answer</summary>
 
@@ -135,7 +144,7 @@ Yes. **Step 1 — Dot product:** $(2)(1) + (-1)(5) + (3)(1) = 2 - 5 + 3 = 0$. **
 
 </details>
 
-2. Find the vector projection of $u = (3, 4)$ onto $v = (1, 1)$.
+2. *Exam level.* Find the vector projection of $u = (3, 4)$ onto $v = (1, 1)$.
 
 <details><summary>Show answer</summary>
 
@@ -143,11 +152,19 @@ Yes. **Step 1 — Dot product:** $(2)(1) + (-1)(5) + (3)(1) = 2 - 5 + 3 = 0$. **
 
 </details>
 
-3. $Q$ is orthogonal and $\lVert x \rVert = 5$. What is $\lVert Qx \rVert$?
+3. *Warm-up.* $Q$ is orthogonal and $\lVert x \rVert = 5$. What is $\lVert Qx \rVert$?
 
 <details><summary>Show answer</summary>
 
 $\lVert Qx \rVert = 5$. Orthogonal matrices only rotate or reflect, so lengths do not change: $\lVert Qx \rVert^2 = x^{\top}Q^{\top}Qx = x^{\top}x = 25$.
+
+</details>
+
+4. *Exam level.* What is the angle between $u = (1, 0, 1)$ and $v = (0, 1, 1)$? Options: $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$.
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Dot product:** $1 \cdot 0 + 0 \cdot 1 + 1 \cdot 1 = 1$. **Step 2 — Lengths:** both are $\sqrt{1 + 0 + 1} = \sqrt2$. **Step 3 — Cosine:** $\cos\theta = \dfrac{1}{\sqrt2 \cdot \sqrt2} = \dfrac12$, so $\theta = 60^\circ$. **Answer: $60^\circ$.** ($45^\circ$ comes from dividing by $\sqrt2$ only once.)
 
 </details>
 
@@ -190,7 +207,16 @@ $$
 | Vectors ($n \times 1$) | $u^{\top}v$ is $1 \times 1$ (a number), $uv^{\top}$ is $n \times n$ (rank 1) |
 | Identity | $AI = IA = A$ |
 
+#### Spot it
+
+- **"Which product is (not) possible / defined?"** → write the shapes side by side and compare only the two inner numbers. No arithmetic needed.
+- **"What is the shape of …?"** → transpose first if there is a $^{\top}$ (it swaps $m \times n$ to $n \times m$), then read the outer numbers.
+- **"Find entry $(i, j)$ of $AB$"** → compute only row $i$ of $A$ times column $j$ of $B$. Never build the whole product.
+- **$(AB)^{\top}$ or $(AB)^{-1}$ among the options** → the order reverses: $B^{\top}A^{\top}$, $B^{-1}A^{-1}$.
+
 #### Worked example
+
+**Example 1. Multiply $A$ (2×3) by $B$ (3×2).**
 
 $$
 A = \begin{bmatrix} 1 & 2 & 0 \\ 0 & 1 & 3 \end{bmatrix} \ (2 \times 3), \qquad B = \begin{bmatrix} 1 & 0 \\ 2 & 1 \\ 0 & 4 \end{bmatrix} \ (3 \times 2)
@@ -198,19 +224,21 @@ $$
 
 **Step 1 — Shapes.** $(2 \times 3)(3 \times 2) = 2 \times 2$, so $AB$ exists. $BA$ is $(3 \times 2)(2 \times 3) = 3 \times 3$.
 
-**Step 2 — Entry (1, 1):** row 1 of $A$ $\cdot$ column 1 of $B$ $= 1 \cdot 1 + 2 \cdot 2 + 0 \cdot 0 = 5$.
+**Step 2 — Entry (1, 1).** Row 1 of $A$ $\cdot$ column 1 of $B$ $= 1 \cdot 1 + 2 \cdot 2 + 0 \cdot 0 = 5$.
 
-**Step 3 — Entry (1, 2):** row 1 $\cdot$ column 2 $= 1 \cdot 0 + 2 \cdot 1 + 0 \cdot 4 = 2$.
+**Step 3 — Entry (1, 2).** Row 1 $\cdot$ column 2 $= 1 \cdot 0 + 2 \cdot 1 + 0 \cdot 4 = 2$.
 
-**Step 4 — Entry (2, 1):** row 2 $\cdot$ column 1 $= 0 \cdot 1 + 1 \cdot 2 + 3 \cdot 0 = 2$.
+**Step 4 — Entry (2, 1).** Row 2 $\cdot$ column 1 $= 0 \cdot 1 + 1 \cdot 2 + 3 \cdot 0 = 2$.
 
-**Step 5 — Entry (2, 2):** row 2 $\cdot$ column 2 $= 0 \cdot 0 + 1 \cdot 1 + 3 \cdot 4 = 13$.
+**Step 5 — Entry (2, 2).** Row 2 $\cdot$ column 2 $= 0 \cdot 0 + 1 \cdot 1 + 3 \cdot 4 = 13$.
 
 **Step 6 — Assemble.**
 
 $$
 AB = \begin{bmatrix} 5 & 2 \\ 2 & 13 \end{bmatrix}
 $$
+
+**Answer: $AB$ is the 2×2 matrix above; $BA$ would be 3×3.**
 
 #### Exam traps and shortcuts
 
@@ -226,7 +254,7 @@ $$
 
 #### Quick self-check
 
-1. $A$ is $3 \times 2$ and $B$ is $3 \times 4$. What is the shape of $A^{\top}B$?
+1. *Warm-up.* $A$ is $3 \times 2$ and $B$ is $3 \times 4$. What is the shape of $A^{\top}B$?
 
 <details><summary>Show answer</summary>
 
@@ -234,7 +262,7 @@ $$
 
 </details>
 
-2. Simplify $(ABC)^{\top}$.
+2. *Warm-up.* Simplify $(ABC)^{\top}$.
 
 <details><summary>Show answer</summary>
 
@@ -242,7 +270,7 @@ $C^{\top}B^{\top}A^{\top}$. Reverse the order and transpose each factor.
 
 </details>
 
-3. $u = (1, 2)$ and $v = (3, 4)$ as column vectors. What are $u^{\top}v$ and $uv^{\top}$?
+3. *Warm-up.* $u = (1, 2)$ and $v = (3, 4)$ as column vectors. What are $u^{\top}v$ and $uv^{\top}$?
 
 <details><summary>Show answer</summary>
 
@@ -251,6 +279,14 @@ $u^{\top}v = 1 \cdot 3 + 2 \cdot 4 = 11$ (a number). For $uv^{\top}$, row $i$ is
 $$
 uv^{\top} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}\begin{bmatrix} 3 & 4 \end{bmatrix} = \begin{bmatrix} 3 & 4 \\ 6 & 8 \end{bmatrix}
 $$
+
+</details>
+
+4. *Exam level.* $A = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 3 & 2 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 1 \\ 0 & 3 \\ 1 & -1 \end{bmatrix}$. What is entry $(2, 1)$ of $(AB)^{\top}$?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Undo the transpose:** entry $(2, 1)$ of $(AB)^{\top}$ is entry $(1, 2)$ of $AB$. **Step 2 — One row times one column:** row 1 of $A$ $\cdot$ column 2 of $B$ $= 1 \cdot 1 + 0 \cdot 3 + 2 \cdot (-1) = -1$. **Answer: $-1$.** (Forgetting the transpose gives entry $(2, 1)$ of $AB$, which is $-2 + 0 + 2 = 0$.)
 
 </details>
 
@@ -300,9 +336,16 @@ The signs follow a checkerboard: $\begin{bmatrix} + & - & + \\ - & + & - \\ + & 
 | Multiply one row by $c$ | $\det$ multiplied by $c$ |
 | Zero row, or two equal / proportional rows | $\det = 0$ |
 
+#### Spot it
+
+- **A 2×2 or 3×3 full of numbers, "find det"** → first scan for shortcuts: triangular (multiply the diagonal), a zero row, or proportional rows ($\det = 0$). Otherwise expand along the row or column with the most zeros.
+- **"$\det A = d$; find $\det(cA)$, $\det(A^{-1})$, $\det(A^{\top})$ or $\det(AB)$"** → no entries are needed; use the property table. Watch the size $n$ in $c^n$.
+- **"For which $k$ is the matrix singular / not invertible?"** → set $\det = 0$ and solve for $k$.
+- **"Area (or volume) scale factor"** → that is $\lvert \det \rvert$.
+
 #### Worked example
 
-**3×3 by cofactor expansion.**
+**Example 1. Find $\det A$ by cofactor expansion.**
 
 $$
 A = \begin{bmatrix} 2 & 1 & 3 \\ 0 & 4 & 1 \\ 1 & 2 & 1 \end{bmatrix}
@@ -316,19 +359,19 @@ $$
 
 **Step 4 — Third term.** Cover row 1 and column 3: $+3 \cdot \begin{vmatrix} 0 & 4 \\ 1 & 2 \end{vmatrix} = 3 \cdot (0 \cdot 2 - 4 \cdot 1) = 3 \cdot (-4) = -12$.
 
-**Step 5 — Add.** $\det A = 4 + 1 - 12 = -7$.
+**Step 5 — Add.** $\det A = 4 + 1 - 12 = -7$. **Answer: $\det A = -7$.**
 
 Tip: expanding along column 1 is just as valid, and it has a zero: $2 \cdot (4 - 2) - 0 + 1 \cdot (1 \cdot 1 - 3 \cdot 4) = 4 - 11 = -7$. Same answer.
 
-**Properties.** $A$ is 3×3 with $\det A = 2$.
+**Example 2. Properties. $A$ is 3×3 with $\det A = 2$.**
 
-**Step 1:** $\det(2A) = 2^3 \cdot 2 = 16$ (not 4). *Why:* all 3 rows are doubled, so the factor is $2 \cdot 2 \cdot 2$.
+**Step 1 — Scale.** $\det(2A) = 2^3 \cdot 2 = 16$ (not 4). *Why:* all 3 rows are doubled, so the factor is $2 \cdot 2 \cdot 2$.
 
-**Step 2:** $\det(A^{-1}) = \tfrac12$.
+**Step 2 — Inverse.** $\det(A^{-1}) = \tfrac12$.
 
-**Step 3:** $\det(A^{\top}A) = 2 \cdot 2 = 4$.
+**Step 3 — Product.** $\det(A^{\top}A) = 2 \cdot 2 = 4$.
 
-**Step 4:** swap two rows of $A$: $\det$ becomes $-2$.
+**Step 4 — Row swap.** Swapping two rows of $A$ flips the sign: $\det$ becomes $-2$. **Answer: $16$, $\tfrac12$, $4$ and $-2$.**
 
 #### Exam traps and shortcuts
 
@@ -344,7 +387,7 @@ Tip: expanding along column 1 is just as valid, and it has a zero: $2 \cdot (4 -
 
 #### Quick self-check
 
-1. $\det\begin{bmatrix} 2 & 5 & 7 \\ 0 & 3 & 1 \\ 0 & 0 & -1 \end{bmatrix} = ?$
+1. *Warm-up.* $\det\begin{bmatrix} 2 & 5 & 7 \\ 0 & 3 & 1 \\ 0 & 0 & -1 \end{bmatrix} = ?$
 
 <details><summary>Show answer</summary>
 
@@ -352,7 +395,7 @@ Everything below the diagonal is 0 (upper triangular), so multiply the diagonal:
 
 </details>
 
-2. $A$ is 2×2 with $\det A = 4$. Find $\det(3A)$.
+2. *Warm-up.* $A$ is 2×2 with $\det A = 4$. Find $\det(3A)$.
 
 <details><summary>Show answer</summary>
 
@@ -360,11 +403,19 @@ $n = 2$, so $\det(3A) = 3^2 \cdot 4 = 9 \cdot 4 = 36$.
 
 </details>
 
-3. $A$ and $B$ are 3×3 with $\det A = 2$ and $\det B = 5$. Find $\det(A^{\top}B^{-1})$.
+3. *Exam level.* $A$ and $B$ are 3×3 with $\det A = 2$ and $\det B = 5$. Find $\det(A^{\top}B^{-1})$.
 
 <details><summary>Show answer</summary>
 
 **Step 1 — Split the product:** $\det(A^{\top}) \cdot \det(B^{-1})$. **Step 2 — Use the rules:** $2 \cdot \tfrac15 = \tfrac25$.
+
+</details>
+
+4. *Exam level.* $A$ is 3×3 with $\det A = 3$. Find $\det(2A^{-1}A^{\top})$. Options: $2$, $6$, $8$, $24$.
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Pull out the scalar:** the matrix is 3×3, so the 2 becomes $2^3 = 8$. **Step 2 — Split the product:** $\det(A^{-1}) \cdot \det(A^{\top}) = \tfrac13 \cdot 3 = 1$. **Step 3 — Combine:** $8 \cdot 1 = 8$. **Answer: 8.** (Using $2$ instead of $2^3$ gives 2.)
 
 </details>
 
@@ -408,11 +459,18 @@ $$
 
 *In words: swap the two diagonal entries, flip the signs of the other two, divide everything by the determinant.*
 
+#### Spot it
+
+- **"Solve …" and the options are four candidate solutions** → plug the options into the equations. One equation usually removes most of them.
+- **"How many solutions?" or "for which $k$ is there a unique / no / infinitely many solution(s)?"** → for a square system, start with $\det$: non-zero means exactly one. If $\det = 0$, eliminate and look at the last row ($0 = c$ means none, $0 = 0$ means infinitely many).
+- **Unknowns hidden inside $\sin$, $\cos$, $\tan$, $e^x$ or $\log$** → rename them as $x, y, z$, solve the ordinary system, then convert back.
+- **"Inverse of a 2×2"** → $\det$ first (0 means no inverse), then swap, negate, divide. Check one entry of $AA^{-1}$.
+
 #### Worked example
 
-**Gaussian elimination.** Solve $x + 2y + z = 8$, $\ 2x + y - z = 1$, $\ x - y + 2z = 5$.
+**Example 1. Gaussian elimination. Solve $x + 2y + z = 8$, $\ 2x + y - z = 1$, $\ x - y + 2z = 5$.**
 
-**Step 1 — Write the augmented matrix** (coefficients, then a bar, then the right-hand sides):
+**Step 1 — Write the augmented matrix.** Coefficients, then a bar, then the right-hand sides:
 
 $$
 \left[\begin{array}{ccc|c} 1 & 2 & 1 & 8 \\ 2 & 1 & -1 & 1 \\ 1 & -1 & 2 & 5 \end{array}\right]
@@ -430,9 +488,9 @@ $$
 
 **Step 7 — Back-substitute into row 1.** $x + 2(2) + 3 = 8$, so $x = 8 - 7 = 1$.
 
-**Step 8 — Check in equation 3.** $1 - 2 + 6 = 5$. Correct. Solution $(1, 2, 3)$.
+**Step 8 — Check in equation 3.** $1 - 2 + 6 = 5$. Correct. **Answer: $(x, y, z) = (1, 2, 3)$.**
 
-**2×2 inverse.** $A = \begin{bmatrix} 3 & 1 \\ 5 & 2 \end{bmatrix}$.
+**Example 2. 2×2 inverse. Invert $A = \begin{bmatrix} 3 & 1 \\ 5 & 2 \end{bmatrix}$.**
 
 **Step 1 — Determinant.** $\det A = 3 \cdot 2 - 1 \cdot 5 = 6 - 5 = 1$.
 
@@ -442,11 +500,13 @@ $$
 A^{-1} = \frac11\begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix}
 $$
 
-**Step 3 — Check** that $AA^{-1} = I$:
+**Step 3 — Check.** Confirm that $AA^{-1} = I$:
 
 $$
 AA^{-1} = \begin{bmatrix} 6 - 5 & -3 + 3 \\ 10 - 10 & -5 + 6 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
 $$
+
+**Answer: $A^{-1} = \begin{bmatrix} 2 & -1 \\ -5 & 3 \end{bmatrix}$.**
 
 #### Exam traps and shortcuts
 
@@ -462,7 +522,7 @@ $$
 
 #### Quick self-check
 
-1. How many solutions does $x + y = 3$, $2x + 2y = 7$ have?
+1. *Warm-up.* How many solutions does $x + y = 3$, $2x + 2y = 7$ have?
 
 <details><summary>Show answer</summary>
 
@@ -470,7 +530,7 @@ None. **Step 1:** doubling the first equation gives $2x + 2y = 6$. **Step 2:** t
 
 </details>
 
-2. Find the inverse of $\begin{bmatrix} 2 & 1 \\ 3 & 2 \end{bmatrix}$.
+2. *Warm-up.* Find the inverse of $\begin{bmatrix} 2 & 1 \\ 3 & 2 \end{bmatrix}$.
 
 <details><summary>Show answer</summary>
 
@@ -482,7 +542,7 @@ $$
 
 </details>
 
-3. For which $k$ does $x + ky = 1$, $2x + 4y = 3$ have exactly one solution?
+3. *Exam level.* For which $k$ does $x + ky = 1$, $2x + 4y = 3$ have exactly one solution?
 
 <details><summary>Show answer</summary>
 
@@ -537,9 +597,16 @@ $$
 
 *In words: a matrix can never create independence. An invertible matrix keeps it, because you could undo the map with $A^{-1}$. A singular matrix squashes some direction to zero and can lose it.*
 
+#### Spot it
+
+- **"Rank of" a small matrix** → look for a row that is a multiple or a sum of other rows first. Only eliminate and count pivots if nothing jumps out.
+- **"Dimension of the nullspace", "nullity" or "number of free variables", given the size and rank** → columns − rank. Ignore the number of rows.
+- **"$AB = I$", "can $AB$ be the identity?" or "rank of $AB$"** → use $\text{rank}(AB) \le \min(\text{rank } A, \text{rank } B) \le$ the smallest dimension involved.
+- **"Are $Av_1, \dots, Av_k$ independent?"** → check whether the $v_i$ are independent and whether $A$ is invertible ($\det \neq 0$).
+
 #### Worked example
 
-Find the rank and nullspace of
+**Example 1. Find the rank and nullspace of $A$.**
 
 $$
 A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 5 & 3 \\ 3 & 7 & 4 \end{bmatrix}
@@ -557,7 +624,7 @@ $$
 
 **Step 6 — Solve with a free variable.** $z$ has no pivot, so let $z = t$. Then $x = t$, $y = -t$. Nullspace = all multiples of $(1, -1, 1)$.
 
-**Step 7 — Check.** $A(1, -1, 1) = (1 - 2 + 1,\ 2 - 5 + 3,\ 3 - 7 + 4) = (0, 0, 0)$.
+**Step 7 — Check.** $A(1, -1, 1) = (1 - 2 + 1,\ 2 - 5 + 3,\ 3 - 7 + 4) = (0, 0, 0)$. **Answer: rank 2; nullspace = all multiples of $(1, -1, 1)$.**
 
 #### Exam traps and shortcuts
 
@@ -575,7 +642,7 @@ $$
 
 #### Quick self-check
 
-1. $A$ is 4×6 with rank 3. What is the dimension of its nullspace?
+1. *Warm-up.* $A$ is 4×6 with rank 3. What is the dimension of its nullspace?
 
 <details><summary>Show answer</summary>
 
@@ -583,7 +650,7 @@ Use columns: $6 - 3 = 3$.
 
 </details>
 
-2. A 5×5 matrix has nullity 0. Is it invertible?
+2. *Warm-up.* A 5×5 matrix has nullity 0. Is it invertible?
 
 <details><summary>Show answer</summary>
 
@@ -591,7 +658,7 @@ Yes. Rank $= 5 - 0 = 5$, which is full rank, so $\det \neq 0$.
 
 </details>
 
-3. What is the rank of $uv^{\top}$ for $u = (1, 2, 3)$ and $v = (4, 5)$?
+3. *Warm-up.* What is the rank of $uv^{\top}$ for $u = (1, 2, 3)$ and $v = (4, 5)$?
 
 <details><summary>Show answer</summary>
 
@@ -599,19 +666,19 @@ Rank 1. Every row is a multiple of $v^{\top}$: the rows are $1 \cdot (4, 5)$, $2
 
 </details>
 
-5. $A$ is $2 \times 5$, $B$ is $5 \times 2$ and $AB = I_2$. What are $\text{rank } A$ and $\text{rank } B$?
+4. *Exam level.* $v_1 = (1, 0)$ and $v_2 = (0, 1)$ are independent. For $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$, are $Av_1$ and $Av_2$ independent?
 
 <details><summary>Show answer</summary>
 
-Both are 2. $\text{rank}(AB) = \text{rank}(I_2) = 2$, and that is at most each rank. No rank can exceed the smaller dimension, 2.
+No. **Step 1 — Multiply:** $Av_1 = (1, 2)$ and $Av_2 = (2, 4) = 2 \cdot (1, 2)$. **Step 2 — Explain:** $\det A = 4 - 4 = 0$, and a singular matrix can turn independent vectors into dependent ones.
 
 </details>
 
-4. $v_1 = (1, 0)$ and $v_2 = (0, 1)$ are independent. For $A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}$, are $Av_1$ and $Av_2$ independent?
+5. *Exam level.* $A$ is $2 \times 5$, $B$ is $5 \times 2$ and $AB = I_2$. What are $\text{rank } A$ and $\text{rank } B$?
 
 <details><summary>Show answer</summary>
 
-No. $Av_1 = (1, 2)$ and $Av_2 = (2, 4) = 2 \cdot (1, 2)$. That matches $\det A = 4 - 4 = 0$: a singular matrix can turn independent vectors into dependent ones.
+Both are 2. **Step 1:** $\text{rank}(AB) = \text{rank}(I_2) = 2$, and that is at most each rank. **Step 2:** no rank can exceed the smaller dimension, 2. So both are exactly 2 (not 5).
 
 </details>
 
@@ -665,17 +732,24 @@ $$
 
 *In words: translate from new coordinates to old ($B$), apply the map ($A$), translate back ($B^{-1}$). Read right to left.*
 
+#### Spot it
+
+- **"Rotate / reflect / scale the vector …"** → use the standard matrix from the table, or a shortcut such as $90^\circ$ anticlockwise: $(x, y) \to (-y, x)$.
+- **"The map sends $(1, 0)$ to … and $(0, 1)$ to …; find its matrix"** → write the two images as columns, in that order.
+- **"Apply $A$, then $B$" or "first …, then …"** → the matrix is $BA$: the first map sits on the right.
+- **"$B^{-1}AB$", "similar matrices" or "in the new basis"** → trace, determinant and eigenvalues stay the same. For coordinates use $x = B[x]_B$.
+
 #### Worked example
 
-**Rotation.** Rotate $(2, 1)$ by $90^\circ$ anticlockwise.
+**Example 1. Rotate $(2, 1)$ by $90^\circ$ anticlockwise.**
 
 **Step 1 — Build the matrix.** $\cos 90^\circ = 0$ and $\sin 90^\circ = 1$, so $R(90^\circ) = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$.
 
 **Step 2 — Multiply.** $R\,(2, 1) = (0 \cdot 2 - 1 \cdot 1,\ 1 \cdot 2 + 0 \cdot 1) = (-1, 2)$.
 
-**Step 3 — Check.** $(2, 1) \cdot (-1, 2) = 0$ (perpendicular), and both have length $\sqrt5$. A $90^\circ$ turn, as expected.
+**Step 3 — Check.** $(2, 1) \cdot (-1, 2) = 0$ (perpendicular), and both have length $\sqrt5$. A $90^\circ$ turn, as expected. **Answer: $(-1, 2)$.**
 
-**Change of basis.** $A = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$. New basis $b_1 = (1, 0)$, $b_2 = (1, -1)$, so $B = \begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix}$ (the new vectors as columns).
+**Example 2. Change of basis. $A = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$ and the new basis is $b_1 = (1, 0)$, $b_2 = (1, -1)$, so $B = \begin{bmatrix} 1 & 1 \\ 0 & -1 \end{bmatrix}$ (the new vectors as columns).**
 
 **Step 1 — Invert $B$.** $\det B = 1 \cdot (-1) - 1 \cdot 0 = -1$, so
 
@@ -697,7 +771,7 @@ $$
 
 **Step 4 — Interpret.** In this basis the map just stretches $b_1$ by 3 and $b_2$ by 2. (These $b$'s are eigenvectors of $A$; see the next sections.)
 
-**Step 5 — Coordinates.** The vector with new coordinates $[2, 3]$ is $x = 2(1, 0) + 3(1, -1) = (2, 0) + (3, -3) = (5, -3)$.
+**Step 5 — Coordinates.** The vector with new coordinates $[2, 3]$ is $x = 2(1, 0) + 3(1, -1) = (2, 0) + (3, -3) = (5, -3)$. **Answer: $A' = \operatorname{diag}(3, 2)$, and new coordinates $[2, 3]$ mean $x = (5, -3)$.**
 
 #### Exam traps and shortcuts
 
@@ -713,7 +787,7 @@ $$
 
 #### Quick self-check
 
-1. A linear map sends $(1, 0)$ to $(2, 1)$ and $(0, 1)$ to $(0, 3)$. What is its matrix, and its area scale factor?
+1. *Exam level.* A linear map sends $(1, 0)$ to $(2, 1)$ and $(0, 1)$ to $(0, 3)$. What is its matrix, and its area scale factor?
 
 <details><summary>Show answer</summary>
 
@@ -721,7 +795,7 @@ $$
 
 </details>
 
-2. Where does rotation by $180^\circ$ send $(4, -1)$?
+2. *Warm-up.* Where does rotation by $180^\circ$ send $(4, -1)$?
 
 <details><summary>Show answer</summary>
 
@@ -729,11 +803,19 @@ $R(180^\circ) = \begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix}$ flips both signs
 
 </details>
 
-3. $A$ has trace 5 and det 6. What are the trace and det of $B^{-1}AB$?
+3. *Warm-up.* $A$ has trace 5 and det 6. What are the trace and det of $B^{-1}AB$?
 
 <details><summary>Show answer</summary>
 
 Also 5 and 6. Similar matrices are the same map in different coordinates, so they share trace, determinant and eigenvalues.
+
+</details>
+
+4. *Exam level.* First reflect $(1, 2)$ in the line $y = x$, then rotate the result $90^\circ$ anticlockwise. Where does it end up?
+
+<details><summary>Show answer</summary>
+
+**Step 1 — Reflect in $y = x$:** swap the coordinates, $(1, 2) \to (2, 1)$. **Step 2 — Rotate $90^\circ$:** $(x, y) \to (-y, x)$, so $(2, 1) \to (-1, 2)$. **Step 3 — Check with matrices:** "reflect, then rotate" is $RS = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} = \begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$ (a reflection in the $y$-axis), and it sends $(1, 2)$ to $(-1, 2)$. **Answer: $(-1, 2)$.** (Doing the steps in the wrong order gives $(-2, 1) \to (1, -2)$.)
 
 </details>
 
@@ -779,9 +861,18 @@ $$
 | Triangular or diagonal | eigenvalues = diagonal entries |
 | Singular matrix | $\det = 0 \iff 0$ is an eigenvalue |
 
+*In words: whatever you do to $A$ (power, invert, shift, scale), do the same to each eigenvalue.*
+
+#### Spot it
+
+- **"Eigenvalues of" a 2×2 with numbers** → trace and det, then find two numbers with that sum and product.
+- **"Which vector is an eigenvector?" with four vectors as options** → multiply $A$ by each option and see which comes back as a multiple of itself. No characteristic equation needed.
+- **"$A$ has eigenvalues …; find the eigenvalues of $A^2$, $A^{-1}$, $A + cI$ or $cA$"** → apply that operation to each eigenvalue. For $\det$ or trace, multiply or add the results.
+- **A triangular or diagonal matrix** → the eigenvalues are the diagonal entries. Do not expand anything.
+
 #### Worked example
 
-Find the eigenvalues and eigenvectors of $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.
+**Example 1. Find the eigenvalues and eigenvectors of $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$.**
 
 **Step 1 — Trace and det.** trace $= 4 + 3 = 7$. $\det = 4 \cdot 3 - 1 \cdot 2 = 12 - 2 = 10$.
 
@@ -801,7 +892,7 @@ $$
 
 **Step 6 — Eigenvector for $\lambda = 2$.** $A - 2I = \begin{bmatrix} 2 & 1 \\ 2 & 1 \end{bmatrix}$. Row 1 says $2x + y = 0$, so $y = -2x$. Eigenvector $(1, -2)$.
 
-**Step 7 — Check.** $A(1, -2) = (4 - 2,\ 2 - 6) = (2, -4) = 2(1, -2)$.
+**Step 7 — Check.** $A(1, -2) = (4 - 2,\ 2 - 6) = (2, -4) = 2(1, -2)$. **Answer: $\lambda = 5$ with eigenvector $(1, 1)$, and $\lambda = 2$ with eigenvector $(1, -2)$.**
 
 Follow-ups for the same $A$: $A^2$ has eigenvalues $5^2 = 25$ and $2^2 = 4$. $A^{-1}$ has $\tfrac15$ and $\tfrac12$. $A + 3I$ has $8$ and $5$.
 
@@ -819,7 +910,7 @@ Follow-ups for the same $A$: $A^2$ has eigenvalues $5^2 = 25$ and $2^2 = 4$. $A^
 
 #### Quick self-check
 
-1. Eigenvalues of $\begin{bmatrix} 5 & 0 & 0 \\ 2 & 3 & 0 \\ 1 & 4 & -1 \end{bmatrix}$?
+1. *Warm-up.* Eigenvalues of $\begin{bmatrix} 5 & 0 & 0 \\ 2 & 3 & 0 \\ 1 & 4 & -1 \end{bmatrix}$?
 
 <details><summary>Show answer</summary>
 
@@ -827,7 +918,7 @@ Everything above the diagonal is 0 (lower triangular), so read the diagonal: $5,
 
 </details>
 
-2. $A$ is 2×2 with eigenvalues 2 and 3. Find the eigenvalues of $A^{-1} + I$ and $\det(A^3)$.
+2. *Exam level.* $A$ is 2×2 with eigenvalues 2 and 3. Find the eigenvalues of $A^{-1} + I$ and $\det(A^3)$.
 
 <details><summary>Show answer</summary>
 
@@ -835,7 +926,7 @@ Everything above the diagonal is 0 (lower triangular), so read the diagonal: $5,
 
 </details>
 
-3. Is $(1, -1)$ an eigenvector of $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$? If so, for which $\lambda$?
+3. *Exam level.* Is $(1, -1)$ an eigenvector of $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$? If so, for which $\lambda$?
 
 <details><summary>Show answer</summary>
 
@@ -883,11 +974,18 @@ $$
 
 - 2×2 symmetric test for positive definite: top-left entry $a > 0$ and $\det > 0$.
 
+#### Spot it
+
+- **"$\text{trace}(A^k)$", "$\det(A^k)$" or "$A = PDP^{-1}$ with $D$ given"** → power the eigenvalues, then add (trace) or multiply (det). You never need $P$.
+- **"Is $A$ diagonalisable?"** → distinct eigenvalues means yes. A repeated eigenvalue means count the independent eigenvectors; symmetric means always yes.
+- **A named matrix (nilpotent, idempotent, orthogonal, symmetric) and "which statement must be true?"** → recall its eigenvalue fact from the table: nilpotent all 0, idempotent 0 or 1, orthogonal $\lvert\lambda\rvert = 1$, symmetric real.
+- **"Positive definite?" for a 2×2 symmetric matrix** → top-left entry $> 0$ and $\det > 0$.
+
 #### Worked example
 
-**Using $A = PDP^{-1}$.** $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ from the last section. Eigenvalues 5 and 2 with eigenvectors $(1, 1)$ and $(1, -2)$.
+**Example 1. Use $A = PDP^{-1}$ to find $A^2$ for $A = \begin{bmatrix} 4 & 1 \\ 2 & 3 \end{bmatrix}$ (from the last section: eigenvalues 5 and 2, eigenvectors $(1, 1)$ and $(1, -2)$).**
 
-**Step 1 — Build $P$ and $D$** (same order in both):
+**Step 1 — Build $P$ and $D$.** Use the same order in both:
 
 $$
 P = \begin{bmatrix} 1 & 1 \\ 1 & -2 \end{bmatrix}, \qquad D = \begin{bmatrix} 5 & 0 \\ 0 & 2 \end{bmatrix}
@@ -915,13 +1013,15 @@ $$
 A^2 = \begin{bmatrix} 16 + 2 & 4 + 3 \\ 8 + 6 & 2 + 9 \end{bmatrix} = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix}
 $$
 
-**Hermitian matrix.** $H = \begin{bmatrix} 2 & 1 - i \\ 1 + i & 3 \end{bmatrix}$.
+**Answer: $A^2 = \begin{bmatrix} 18 & 7 \\ 14 & 11 \end{bmatrix}$.**
 
-**Step 1 — Is it Hermitian?** $H^{H}$: transpose, then conjugate. Entry $(1, 2)$ becomes $\overline{1 + i} = 1 - i$, which matches. So $H^{H} = H$. Hermitian.
+**Example 2. Hermitian matrix. Check $H = \begin{bmatrix} 2 & 1 - i \\ 1 + i & 3 \end{bmatrix}$ and find its eigenvalues.**
+
+**Step 1 — Hermitian test.** $H^{H}$: transpose, then conjugate. Entry $(1, 2)$ becomes $\overline{1 + i} = 1 - i$, which matches. So $H^{H} = H$. Hermitian.
 
 **Step 2 — Trace and det.** trace $= 2 + 3 = 5$. $\det = 2 \cdot 3 - (1 - i)(1 + i) = 6 - (1 + 1) = 4$. *Why $(1 - i)(1 + i) = 2$:* it is $1 - i^2 = 1 - (-1)$.
 
-**Step 3 — Eigenvalues.** $\lambda^2 - 5\lambda + 4 = 0$, so $(\lambda - 1)(\lambda - 4) = 0$ and $\lambda = 1$ or $4$. Both real, as promised.
+**Step 3 — Eigenvalues.** $\lambda^2 - 5\lambda + 4 = 0$, so $(\lambda - 1)(\lambda - 4) = 0$ and $\lambda = 1$ or $4$. Both real, as promised. **Answer: $H$ is Hermitian, with eigenvalues 1 and 4.**
 
 #### Exam traps and shortcuts
 
@@ -938,7 +1038,7 @@ $$
 
 #### Quick self-check
 
-1. Is $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ diagonalisable?
+1. *Exam level.* Is $\begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ diagonalisable?
 
 <details><summary>Show answer</summary>
 
@@ -946,7 +1046,7 @@ No. **Step 1:** it is triangular, so $\lambda = 1$ twice. **Step 2:** $A - I = \
 
 </details>
 
-2. $N$ is a nilpotent 3×3 matrix. Find $\det(I + N)$ and $\text{trace}(N)$.
+2. *Warm-up.* $N$ is a nilpotent 3×3 matrix. Find $\det(I + N)$ and $\text{trace}(N)$.
 
 <details><summary>Show answer</summary>
 
@@ -954,7 +1054,7 @@ All eigenvalues of $N$ are 0, so $I + N$ has eigenvalues $1, 1, 1$. $\det(I + N)
 
 </details>
 
-3. Which is positive definite: $\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ or $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$?
+3. *Exam level.* Which is positive definite: $\begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ or $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$?
 
 <details><summary>Show answer</summary>
 
